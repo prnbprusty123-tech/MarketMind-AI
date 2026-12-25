@@ -1,0 +1,366 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketMind — Stock Insight Terminal | by Pranab Krishna Prusty</title>
+  <meta name="author" content="Pranab Krishna Prusty" />
+  <meta name="description" content="MarketMind Stock Insight Terminal by Pranab Krishna Prusty — Real-Time NSE & BSE Equity Intelligence, 16 Indian Sectors, Foreign Spillover, Commodities & Multi-AI 12-Desk Consensus." />
+  <!-- OpenGraph & Social Share Metadata (Shows MarketMind when shared on WhatsApp/LinkedIn/X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MarketMind — Stock Insight Terminal by Pranab Krishna Prusty" />
+  <meta property="og:description" content="Real-Time NSE & BSE Intelligence • 16 Sectors • Commodities & Foreign Spillover • Multi-AI 12-Desk Consensus Arena" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MarketMind — Stock Insight Terminal" />
+  <meta name="twitter:description" content="Built by Pranab Krishna Prusty • Next-Gen Indian Stock Market Intelligence" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Space Grotesk + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cosmic: '#091034',
+            sapphire: '#14134B',
+            royal: '#20104E',
+            cyberCyan: '#00F0FF',
+            neonViolet: '#A855F7',
+            magentaPop: '#E879F9',
+            mktGreen: '#00FF9D',
+            mktRed: '#FF3B6B',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg-start: #091034;
+      --bg-mid: #14134B;
+      --bg-end: #20104E;
+      --card-glass: rgba(18, 22, 68, 0.68);
+      --border-glow: rgba(0, 240, 255, 0.22);
+      --border-violet: rgba(168, 85, 247, 0.32);
+    }
+
+    body {
+      background: linear-gradient(135deg, #091034 0%, #14134B 48%, #20104E 100%);
+      background-attachment: fixed;
+      color: #F4F7FF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+    /* Futuristic Cyber-Grid + Floating Ambient Orbs (GOC Tech Vibe) */
+    .cyber-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.045) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at 50% 35%, black 45%, transparent 92%);
+    }
+
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: -1;
+      opacity: 0.42;
+      animation: orbFloat 15s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 460px; height: 460px; top: -110px; left: -80px; background: radial-gradient(circle, #00F0FF, transparent 70%); }
+    .orb-2 { width: 520px; height: 520px; top: 12%; right: -140px; background: radial-gradient(circle, #A855F7, transparent 70%); animation-delay: -5s; }
+    .orb-3 { width: 480px; height: 480px; bottom: -140px; left: 32%; background: radial-gradient(circle, #E879F9, transparent 70%); animation-delay: -9s; }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(28px, -22px) scale(1.09); }
+    }
+
+    /* Glassmorphic Luminous Cards */
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(139, 92, 246, 0.32);
+      box-shadow: 0 10px 30px -12px rgba(6, 10, 42, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .glass-card-hover:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 240, 255, 0.65);
+      box-shadow: 0 18px 40px -12px rgba(0, 240, 255, 0.26), 0 0 24px -6px rgba(168, 85, 247, 0.35);
+    }
+
+    /* Top Indices Marquee Ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+      background: rgba(9, 14, 48, 0.92);
+      border-bottom: 1px solid rgba(0, 240, 255, 0.24);
+      backdrop-filter: blur(12px);
+    }
+    .ticker-track {
+      display: inline-flex;
+      gap: 1.75rem;
+      animation: marquee 48s linear infinite;
+    }
+    .ticker-wrap:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Live Beacon Pulse */
+    .live-dot {
+      box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.75);
+      animation: livePulse 1.8s infinite;
+    }
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0.75); }
+      70% { box-shadow: 0 0 0 8px rgba(0, 255, 157, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(0, 255, 157, 0); }
+    }
+
+    /* Price Flash Animations */
+    @keyframes flashGreen {
+      0% { background-color: rgba(0, 255, 157, 0.32); }
+      100% { background-color: transparent; }
+    }
+    @keyframes flashRed {
+      0% { background-color: rgba(255, 59, 107, 0.32); }
+      100% { background-color: transparent; }
+    }
+    .flash-up { animation: flashGreen 0.85s ease-out; border-radius: 6px; }
+    .flash-down { animation: flashRed 0.85s ease-out; border-radius: 6px; }
+
+    /* Staggered Slide-Up Entrance */
+    @keyframes slideUpIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in { animation: slideUpIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .stagger-1 { animation-delay: 40ms; }
+    .stagger-2 { animation-delay: 95ms; }
+    .stagger-3 { animation-delay: 150ms; }
+    .stagger-4 { animation-delay: 205ms; }
+
+    /* Holographic Cyber-Scan Lock-On Overlay */
+    @keyframes spinCW { to { transform: rotate(360deg); } }
+    @keyframes spinCCW { to { transform: rotate(-360deg); } }
+    @keyframes scanFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .radar-ring-outer { animation: spinCW 2.2s linear infinite; }
+    .radar-ring-inner { animation: spinCCW 1.4s linear infinite; }
+    .scan-bar-fill { animation: scanFill 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+    /* Animated Dashed Ripple Lines */
+    .ripple-dash {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 1.5s linear infinite;
+    }
+    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
+
+    /* Custom Cyber Cyan-Violet Slider */
+    input[type="range"].cyber-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #00F0FF, #A855F7, #E879F9);
+      outline: none;
+    }
+    input[type="range"].cyber-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 3px solid #00F0FF;
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.85);
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #091034; }
+    ::-webkit-scrollbar-thumb { background: rgba(0, 240, 255, 0.32); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(168, 85, 247, 0.7); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-cyberCyan/30 selection:text-white">
+  <!-- Futuristic Cyber Grid & Floating Orbs -->
+  <div class="cyber-backdrop"></div>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+  <div class="ambient-orb orb-3"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-[#050820]/80 backdrop-blur-sm z-40 hidden lg:hidden"></div>
+
+  <!-- ==================== HOLOGRAPHIC CYBER-SCAN TRANSITION OVERLAY (~650ms) ==================== -->
+  <div id="cyberScanOverlay" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#070B29]/90 backdrop-blur-xl transition-opacity duration-200">
+    <div class="flex flex-col items-center gap-5 px-6 text-center">
+      <div class="relative w-44 h-44 flex items-center justify-center">
+        <!-- Outer Cyan Radar Ring -->
+        <div class="radar-ring-outer absolute inset-0 rounded-full border-2 border-dashed border-cyberCyan/75 shadow-[0_0_30px_rgba(0,240,255,0.4)]"></div>
+        <!-- Middle Neon Violet Ring -->
+        <div class="radar-ring-inner absolute inset-3 rounded-full border-2 border-t-neonViolet border-r-magentaPop border-b-transparent border-l-transparent shadow-[0_0_25px_rgba(168,85,247,0.45)]"></div>
+        <!-- Inner Glowing Core -->
+        <div class="w-28 h-28 rounded-full bg-gradient-to-br from-sapphire via-royal to-cosmic border border-cyberCyan/50 flex flex-col items-center justify-center shadow-[0_0_40px_rgba(0,240,255,0.28)]">
+          <span class="text-[10px] font-display uppercase tracking-widest text-cyberCyan">LOCKED</span>
+          <span id="scanSymbolText" class="font-display text-lg font-bold text-white tracking-wide mt-0.5">RELIANCE</span>
+        </div>
+      </div>
+      <div class="space-y-2 w-72 sm:w-80">
+        <p class="font-display text-[11px] font-bold tracking-[0.18em] text-cyberCyan uppercase">
+          LOCKING NSE/BSE TELEMETRY • MAPPING S/R &amp; RIPPLE WEB
+        </p>
+        <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden border border-cyberCyan/30">
+          <div id="scanProgressBar" class="h-full bg-gradient-to-r from-cyberCyan via-neonViolet to-magentaPop rounded-full"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. TOP SCROLLING MARKET INDICES TICKER TAPE ==================== -->
+  <div class="ticker-wrap sticky top-0 z-40">
+    <div class="flex items-center">
+      <div class="hidden sm:flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-cyberCyan/20 to-neonViolet/20 border-r border-cyberCyan/30 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-mktGreen live-dot"></span>
+        <span class="font-display text-[10px] font-bold tracking-wider text-cyberCyan uppercase">INDICES LIVE</span>
+      </div>
+      <div class="overflow-hidden flex-1 py-2 px-2 text-xs font-display">
+        <div id="indicesTickerTrack" class="ticker-track"></div>
+      </div>
+      <div class="hidden xl:flex items-center px-3 py-2 bg-[#091034]/95 border-l border-neonViolet/30 text-[10px] text-cyberCyan/90 font-semibold shrink-0">
+        MarketMind • Stock Insight by Pranab Krishna Prusty
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. APP SHELL ==================== -->
+  <div class="flex flex-1 w-full min-w-0">
+
+    <!-- LEFT SIDEBAR (3 CLEAN GROUPS, STRICT 2-STEP FLOW) -->
+    <aside id="sidebar" class="fixed lg:sticky top-9 left-0 z-50 h-[calc(100vh-2.25rem)] w-72 shrink-0 bg-[#0B123C]/92 backdrop-blur-xl border-r border-cyan-400/20 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
+      <div class="p-4 border-b border-indigo-400/20 space-y-3">
+        <div class="flex items-center justify-between lg:hidden">
+          <span class="font-display font-bold text-base bg-gradient-to-r from-cyberCyan via-white to-magentaPop bg-clip-text text-transparent">MarketMind</span>
+          <button onclick="toggleMobileSidebar(false)" class="p-1.5 rounded-lg text-cyan-200 hover:bg-cyan-400/15">✕</button>
+        </div>
+
+        <!-- Live 5s Pulse Toggle -->
+        <div class="flex items-center justify-between px-3 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500/10 to-violet-500/15 border border-cyberCyan/30">
+          <div class="flex items-center gap-2.5">
+            <span id="sidebarPulseDot" class="w-2.5 h-2.5 rounded-full bg-mktGreen live-dot"></span>
+            <div>
+              <p class="text-xs font-bold text-white leading-tight">Live 5s Pulse</p>
+              <p id="pulseStatusText" class="text-[10px] text-mktGreen font-semibold">Telemetry Active</p>
+            </div>
+          </div>
+          <button id="livePulseToggle" onclick="toggleLivePulse()" class="relative inline-flex h-6 w-11 items-center rounded-full bg-mktGreen/25 border border-mktGreen/60 transition">
+            <span id="livePulseKnob" class="inline-block h-4 w-4 transform translate-x-6 rounded-full bg-mktGreen transition"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- GROUP A: MARKET PULSE -->
+        <div class="space-y-1">
+          <p class="px-2.5 text-[10px] font-display font-bold uppercase tracking-[0.16em] text-cyberCyan/80">A. Market Pulse &amp; Global</p>
+          <button onclick="openCategoryChooser('marketPulse')" data-side-cat="marketPulse" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>📡</span><span>Market Pulse &amp; Foreign</span></span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-cyberCyan/15 text-cyberCyan font-display">8</span>
+          </button>
+        </div>
+
+        <!-- GROUP B: STOCK DISCOVERY -->
+        <div class="space-y-1">
+          <p class="px-2.5 text-[10px] font-display font-bold uppercase tracking-[0.16em] text-neonViolet">B. Stock Discovery</p>
+          <button onclick="openCategoryChooser('marketCap')" data-side-cat="marketCap" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>💎</span><span>Market Capitalization</span></span>
+            <span class="text-[10px] text-indigo-300">3 Caps ›</span>
+          </button>
+          <button onclick="openCategoryChooser('sectorWise')" data-side-cat="sectorWise" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🧩</span><span>Sector-Wise</span></span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-neonViolet/25 text-magentaPop font-display">16</span>
+          </button>
+          <button onclick="openCategoryChooser('mostBuying')" data-side-cat="mostBuying" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🔥</span><span>Most Buying Today</span></span>
+            <span class="text-[10px] text-indigo-300">›</span>
+          </button>
+          <button onclick="openCategoryChooser('mostSelling')" data-side-cat="mostSelling" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>📉</span><span>Most Selling Today</span></span>
+            <span class="text-[10px] text-indigo-300">›</span>
+          </button>
+          <button onclick="openCategoryChooser('topGainers')" data-side-cat="topGainers" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🚀</span><span>Most Profitable (Gainers)</span></span>
+            <span class="text-[10px] text-indigo-300">›</span>
+          </button>
+          <button onclick="openCategoryChooser('topLosers')" data-side-cat="topLosers" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🔻</span><span>Most Loss (Losers)</span></span>
+            <span class="text-[10px] text-indigo-300">›</span>
+          </button>
+          <button onclick="openCategoryChooser('smartSignals')" data-side-cat="smartSignals" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>⚡</span><span>Smart Signals</span></span>
+            <span class="text-[10px] text-indigo-300">›</span>
+          </button>
+        </div>
+
+        <!-- GROUP C: ETFS & COMMODITIES -->
+        <div class="space-y-1">
+          <p class="px-2.5 text-[10px] font-display font-bold uppercase tracking-[0.16em] text-magentaPop">C. Commodities &amp; ETFs</p>
+          <button onclick="openCategoryChooser('commodities')" data-side-cat="commodities" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🛢️</span><span>Commodities (MCX &amp; Global)</span></span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-display">4</span>
+          </button>
+          <button onclick="openCategoryChooser('etfs')" data-side-cat="etfs" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🪙</span><span>ETFs &amp; Gold / Silver</span></span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 font-display">4</span>
+          </button>
+        </div>
+
+        <!-- WATCHLIST & 10-AI HUB QUICK ACCESS -->
+        <div class="pt-3 border-t border-indigo-400/20 space-y-1.5">
+          <button onclick="openWatchlistView()" data-side-cat="watchlist" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>⭐</span><span>My Watchlist</span></span>
+            <span id="watchlistCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-cyberCyan/20 text-cyberCyan font-display font-bold">0</span>
+          </button>
+          <button onclick="openAiHubView()" data-side-cat="aihub" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🔌</span><span>10-AI Engine Vault</span></span>
+            <span id="aiConnectedBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-mktGreen/15 text-mktGreen font-display font-bold">LIVE</span>
+          </button>
+          <button onclick="openScorecardView()" data-side-cat="scorecard" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition">
+            <span class="flex items-center gap-2"><span>🎯</span><span>Accuracy Scorecard</span></span>
+            <span id="scorecardCountBadge" class="text-[10px] px-2 py-0.5 rounded-full bg-cyberCyan/20 text-cyberCyan font-display font-bold">0</span>
+          </button>
+          <button onclick="openEdgeView()" data-side-cat="edge" class="side-nav-btn w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-
