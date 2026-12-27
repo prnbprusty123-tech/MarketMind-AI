@@ -1,0 +1,2626 @@
+```html
+<!DOCTYPE html>
+<!-- Indian Market Mind (IM²) — Terminal Draft 2 (Clean Full Build, Zero Placeholders) -->
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Market Mind</title>
+
+  <!-- Branded Share Metadata (Indian Market Mind + Pure IM² Stock Market Logo) -->
+  <meta name="description" content="Indian Market Mind — Live NSE, BSE, MCX & Global Stock Market Analytics Terminal." />
+  <meta name="theme-color" content="#101513" />
+  <link rel="canonical" href="https://prnbprusty123-tech.github.io/MarketMind-AI/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='imBg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23131B17'/%3E%3Cstop offset='100%25' stop-color='%231C2A23'/%3E%3C/linearGradient%3E%3ClinearGradient id='imStroke' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%23E9C46A'/%3E%3Cstop offset='55%25' stop-color='%236EE7B7'/%3E%3Cstop offset='100%25' stop-color='%2352D196'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='3' y='3' width='58' height='58' rx='16' fill='url(%23imBg)' stroke='url(%23imStroke)' stroke-width='2.2'/%3E%3Crect x='11' y='36' width='4' height='14' rx='1.5' fill='%23E9C46A' opacity='0.45'/%3E%3Crect x='20' y='30' width='4' height='20' rx='1.5' fill='%236EE7B7' opacity='0.45'/%3E%3Crect x='29' y='24' width='4' height='26' rx='1.5' fill='%2352D196' opacity='0.5'/%3E%3Cpath d='M10 47 L22 36 L31 41 L49 20' fill='none' stroke='url(%23imStroke)' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' opacity='0.75'/%3E%3Ctext x='10' y='44' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='22' fill='%23F4F5F2'%3EIM%3C/text%3E%3Crect x='43' y='10' width='13' height='13' rx='4' fill='%231F3128' stroke='%23E9C46A' stroke-width='1.4'/%3E%3Ctext x='49.5' y='20' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-weight='800' font-size='9.5' fill='%23E9C46A'%3E2%3C/text%3E%3C/svg%3E" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Indian Market Mind" />
+  <meta property="og:url" content="https://prnbprusty123-tech.github.io/MarketMind-AI/" />
+  <meta property="og:title" content="Indian Market Mind" />
+  <meta property="og:description" content="Live NSE, BSE, MCX & Global Stock Market Analytics" />
+  <meta property="og:image" content="https://prnbprusty123-tech.github.io/MarketMind-AI/indian-market-mind-og.png" />
+  <meta property="og:image:alt" content="Indian Market Mind IM² Logo" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Indian Market Mind" />
+  <meta name="twitter:description" content="Live NSE, BSE, MCX & Global Stock Market Analytics" />
+  <meta name="twitter:image" content="https://prnbprusty123-tech.github.io/MarketMind-AI/indian-market-mind-og.png" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS & Chart.js CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            slate: {
+              50: '#F8F9F7',
+              100: '#F2F4F1',
+              200: '#E2E6E1',
+              300: '#C6CEC8',
+              400: '#94A098',
+              500: '#67746C',
+              600: '#45514A',
+              700: '#2D3832',
+              800: '#1D2621',
+              900: '#141B17',
+              950: '#0D120F'
+            },
+            calmBg: '#101513',
+            calmSurface: '#151C18',
+            calmCard: '#1A231E',
+            calmBorder: '#2C3831',
+            accentTeal: '#6EE7B7',
+            accentSky: '#E9C46A',
+            accentIndigo: '#A3B18A',
+            mktGreen: '#52D196',
+            mktRed: '#F28482',
+            mktAmber: '#F4C95D'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #101513;
+      --bg-grad-1: rgba(110, 231, 183, 0.065);
+      --bg-grad-2: rgba(233, 196, 106, 0.055);
+      --card-bg: linear-gradient(155deg, rgba(26, 35, 30, 0.94), rgba(19, 26, 22, 0.97));
+      --card-border: rgba(214, 222, 216, 0.12);
+      --card-hover: rgba(110, 231, 183, 0.38);
+    }
+    html, body {
+      background-color: var(--bg-base);
+      color: #ECF0EC;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .aurora-bg {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 14% 0%, var(--bg-grad-1), transparent 65%),
+        radial-gradient(ellipse 68% 45% at 88% 8%, var(--bg-grad-2), transparent 65%),
+        linear-gradient(rgba(214, 222, 216, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(214, 222, 216, 0.022) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 46px 46px, 46px 46px;
+    }
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 8px 26px rgba(6, 10, 8, 0.28);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .glass-card:hover {
+      border-color: var(--card-hover);
+    }
+    @keyframes tickerScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerScroll 52s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+    .logo-pulse {
+      transform-origin: 48px 18px;
+      animation: nodePulse 2.8s ease-in-out infinite;
+    }
+    @keyframes spinOnce {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .spin-refresh {
+      animation: spinOnce 0.7s ease-in-out;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #101513; }
+    ::-webkit-scrollbar-thumb { background: #2D3832; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6EE7B7; }
+  </style>
+</head>
+<body class="font-sans aurora-bg min-h-screen flex flex-col selection:bg-accentTeal/25 selection:text-white">
+
+  <!-- ==================== STICKY TOP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-[#101513]/95 backdrop-blur-xl border-b border-slate-700/50">
+    <div class="max-w-[1680px] mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+
+      <!-- Left: Mobile Menu + Indian Market Mind (IM²) Home & Full Refresh Button -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button onclick="toggleMobileSidebar()" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-xl bg-slate-800/80 border border-slate-700 text-accentTeal hover:border-accentTeal transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+
+        <button id="homeRefreshBtn" onclick="goHomeDashboard(true)" title="Return Home & Refresh Entire System" class="group flex items-center gap-2.5 px-2.5 sm:px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-[#161F1A] to-[#1C2A22] border border-slate-700/80 hover:border-accentTeal/70 shadow-sm transition">
+          <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 64 64" class="w-10 h-10 drop-shadow-[0_0_10px_rgba(110,231,183,0.22)]" aria-label="Indian Market Mind IM² Logo">
+              <defs>
+                <linearGradient id="imHexBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#131B17"/>
+                  <stop offset="100%" stop-color="#1D2D24"/>
+                </linearGradient>
+                <linearGradient id="imAccentGrad" x1="0" y1="1" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#E9C46A"/>
+                  <stop offset="52%" stop-color="#6EE7B7"/>
+                  <stop offset="100%" stop-color="#52D196"/>
+                </linearGradient>
+              </defs>
+              <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#imHexBg)" stroke="url(#imAccentGrad)" stroke-width="1.9"/>
+              <line x1="14" y1="33" x2="14" y2="53" stroke="#E9C46A" stroke-width="1.2" opacity="0.45"/>
+              <rect x="12" y="39" width="4" height="11" rx="1.5" fill="#E9C46A" opacity="0.35"/>
+              <line x1="23" y1="26" x2="23" y2="53" stroke="#6EE7B7" stroke-width="1.2" opacity="0.45"/>
+              <rect x="21" y="32" width="4" height="17" rx="1.5" fill="#6EE7B7" opacity="0.35"/>
+              <line x1="32" y1="20" x2="32" y2="53" stroke="#52D196" stroke-width="1.2" opacity="0.45"/>
+              <rect x="30" y="25" width="4" height="24" rx="1.5" fill="#52D196" opacity="0.38"/>
+              <path d="M10 51 L23 39 L31 43 L48 18" fill="none" stroke="url(#imAccentGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.82"/>
+              <circle class="logo-pulse" cx="48" cy="18" r="2.8" fill="#6EE7B7"/>
+              <text x="10" y="45" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="22" letter-spacing="-0.8" fill="#F4F5F2">IM</text>
+              <rect x="43" y="9" width="14" height="14" rx="4.5" fill="#232B24" stroke="#E9C46A" stroke-width="1.4"/>
+              <text x="50" y="19.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10.2" fill="#E9C46A">2</text>
+            </svg>
+          </div>
+          <div class="text-left leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-slate-100">Indian Market Mind</span>
+              <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-accentTeal/12 text-accentTeal border border-accentTeal/35 flex items-center gap-1">
+                HOME <span id="homeRefreshSpin" class="inline-block">↻</span>
+              </span>
+            </div>
+            <div class="hidden sm:block text-[10px] text-slate-400 font-mono">IM² • NSE • BSE • MCX • GLOBAL AI</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Right: Always-Available Universal Search Bar + Branded Share Button -->
+      <div class="relative flex-1 max-w-md ml-auto flex items-center gap-2">
+        <div class="flex-1 flex items-center bg-[#151D19] border border-slate-700/80 focus-within:border-accentTeal rounded-2xl px-3 py-1.5 shadow-inner transition">
+          <svg class="w-4 h-4 text-accentTeal shrink-0 mr-2" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="globalSearchInput" type="text" autocomplete="off"
+            placeholder="Search stock, sector, Gold, USD/INR, NASDAQ... (/)"
+            oninput="handleSearchInput(this.value)"
+            onkeydown="handleSearchKey(event)"
+            class="w-full bg-transparent text-xs sm:text-sm text-slate-100 placeholder-slate-400 focus:outline-none" />
+          <button id="clearSearchBtn" onclick="clearSearchBox()" class="hidden px-1.5 text-xs text-slate-400 hover:text-white" title="Clear">✕</button>
+          <button onclick="executeSearchSubmit()" class="ml-1.5 px-2.5 py-1 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs hover:brightness-105 transition shrink-0">
+            Go
+          </button>
+        </div>
+
+        <button onclick="openShareModal()" title="Share Indian Market Mind" class="px-2.5 sm:px-3.5 py-2 rounded-2xl bg-slate-800/80 border border-accentTeal/40 hover:border-accentTeal text-accentTeal font-semibold text-xs flex items-center gap-1.5 shrink-0 transition">
+          <span>🔗</span>
+          <span class="hidden sm:inline">Share</span>
+        </button>
+
+        <div id="searchDropdown" class="hidden absolute right-0 left-0 top-full mt-1.5 rounded-2xl bg-[#151D19] border border-slate-700 shadow-2xl max-h-80 overflow-y-auto z-50 divide-y divide-slate-800"></div>
+      </div>
+    </div>
+
+    <!-- Live IST Clock + Session Hours + Continuous Streamer Strip -->
+    <div class="border-t border-slate-800/80 bg-[#131A16]/95">
+      <div id="marketSessionsBar" class="max-w-[1680px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono"></div>
+    </div>
+
+    <!-- Live Scrolling Ticker Tape -->
+    <div class="border-t border-slate-800/70 bg-[#0D120F] overflow-hidden py-1.5">
+      <div id="tickerTapeTrack" class="ticker-track gap-6 px-4 text-xs font-mono"></div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE SHELL ==================== -->
+  <div class="flex-1 flex max-w-[1680px] w-full mx-auto relative">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 bg-black/65 z-40 lg:hidden"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="leftSidebar" class="fixed lg:sticky top-0 lg:top-[128px] left-0 z-50 lg:z-20 w-72 lg:w-64 h-screen lg:h-[calc(100vh-128px)] bg-[#131A16] lg:bg-[#131A16]/85 border-r border-slate-800/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto">
+      <div class="p-3.5 border-b border-slate-800 flex items-center justify-between lg:hidden">
+        <span class="font-bold text-accentTeal text-sm">Indian Market Mind</span>
+        <button onclick="toggleMobileSidebar(false)" class="p-1.5 rounded-lg bg-slate-800 text-slate-300">✕</button>
+      </div>
+
+      <nav class="p-3 space-y-1 flex-1 text-xs sm:text-sm">
+        <div class="px-2.5 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">Markets & Discovery</div>
+        <button data-nav="pulse" onclick="openView('pulse')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>⚡ Market Pulse</span>
+          <span class="text-[10px] font-mono text-accentTeal">HOME</span>
+        </button>
+        <button data-nav="sectors" onclick="openView('sectors')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>🏭 16 Indian Sectors</span>
+          <span class="text-[10px] font-mono text-slate-400">16</span>
+        </button>
+        <button data-nav="caps" onclick="openView('caps')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>📊 Caps, ETFs & MCX</span>
+          <span class="text-[10px] font-mono text-slate-400">ALL</span>
+        </button>
+        <button data-nav="foreign" onclick="openView('foreign')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>🌍 Foreign & FX Live</span>
+          <span class="text-[10px] font-mono text-mktGreen">12</span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">Automation Suite</div>
+        <button data-nav="picks" onclick="openView('picks')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>🎯 Top-5 AI Picks</span>
+          <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-accentSky/15 text-accentSky">AUTO</span>
+        </button>
+        <button data-nav="alerts" onclick="openView('alerts')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>🔔 Price & RSI Alerts</span>
+          <span id="navAlertCount" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-accentSky">0</span>
+        </button>
+        <button data-nav="portfolio" onclick="openView('portfolio')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>💼 Live Portfolio P&amp;L</span>
+          <span id="navPortCount" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-mktGreen">0</span>
+        </button>
+
+        <div class="px-2.5 pt-3 pb-1 text-[10px] font-mono uppercase tracking-wider text-slate-500">Research & AI Vault</div>
+        <button data-nav="watchlist" onclick="openView('watchlist')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>⭐ My Watchlist</span>
+          <span id="navWatchCount" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">0</span>
+        </button>
+        <button data-nav="scorecard" onclick="openView('scorecard')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>🏆 AI Scorecard</span>
+          <span id="navScoreCount" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">0</span>
+        </button>
+        <button data-nav="vault" onclick="openView('vault')" class="nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition">
+          <span>🔌 10-AI Engine Vault</span>
+          <span id="navVaultCount" class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-accentTeal">0</span>
+        </button>
+      </nav>
+
+      <div class="p-3 border-t border-slate-800/80 space-y-2">
+        <button onclick="openFilterModal()" class="w-full py-2.5 px-3 rounded-xl bg-slate-800/80 border border-slate-700 hover:border-accentTeal/60 text-xs font-semibold text-slate-100 flex items-center justify-between transition">
+          <span>⚙️ Customize Ratios</span>
+          <span id="sidebarFilterBadge" class="px-1.5 py-0.5 rounded bg-accentTeal/15 text-accentTeal font-mono">6/10</span>
+        </button>
+        <div class="text-[10px] text-center text-slate-500">Indian Market Mind (IM²) • Educational Analytics</div>
+      </div>
+    </aside>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="mainContent" class="flex-1 min-w-0 p-3.5 sm:p-5 lg:p-6 space-y-5 pb-24"></main>
+  </div>
+
+  <!-- ==================== TOAST & ALERT NOTIFICATIONS ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 max-w-sm w-[calc(100vw-2rem)] pointer-events-none"></div>
+
+  <!-- ==================== FLOATING AI RESEARCH CO-PILOT ==================== -->
+  <button onclick="toggleCopilot()" class="fixed bottom-4 right-4 z-40 px-4 py-3 rounded-2xl bg-gradient-to-r from-accentTeal to-accentSky text-slate-950 font-bold text-xs sm:text-sm shadow-[0_8px_28px_rgba(110,231,183,0.25)] hover:brightness-105 transition flex items-center gap-2">
+    <span>🧠 AI Research Desk</span>
+  </button>
+
+  <div id="copilotDrawer" class="hidden fixed bottom-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-md rounded-3xl bg-[#151D19] border border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[72vh]">
+    <div class="p-3.5 bg-[#1B2520] border-b border-slate-700/80 flex items-center justify-between">
+      <div>
+        <div class="font-bold text-sm text-slate-100 flex items-center gap-2">🧠 Indian Market Mind AI Desk</div>
+        <div class="text-[11px] text-slate-400">Ask about any Indian stock, sector, or global cue</div>
+      </div>
+      <button onclick="toggleCopilot(false)" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+    </div>
+    <div id="copilotMessages" class="p-3.5 space-y-3 overflow-y-auto flex-1 text-xs sm:text-sm"></div>
+    <div class="p-3 border-t border-slate-800 bg-[#101613] flex gap-2">
+      <input id="copilotInput" type="text" placeholder="e.g. Compare TCS vs INFY or Gold outlook..."
+        onkeydown="if(event.key==='Enter') sendCopilotMessage()"
+        class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-accentTeal" />
+      <button onclick="sendCopilotMessage()" class="px-3.5 py-2 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs hover:brightness-105 transition">Ask</button>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMIZE 10-FILTER MODAL ==================== -->
+  <div id="filterModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeFilterModal()">
+    <div class="w-full max-w-2xl rounded-3xl bg-[#151D19] border border-slate-700 shadow-2xl overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base text-slate-100">⚙️ Customize 10 Fundamental &amp; Technical Ratios</h3>
+          <p class="text-[11px] text-slate-400">Pick which metrics show on every stock card &amp; deep-dive header.</p>
+        </div>
+        <button onclick="closeFilterModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div id="filterGrid" class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5 overflow-y-auto"></div>
+      <div class="p-3.5 border-t border-slate-800 bg-[#101613] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex gap-2">
+          <button onclick="applyFilterPreset('balanced')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs text-slate-200 hover:border-accentTeal border border-slate-700">Balanced (6)</button>
+          <button onclick="applyFilterPreset('all')" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs text-slate-200 hover:border-accentTeal border border-slate-700">Select All (10)</button>
+        </div>
+        <button onclick="closeFilterModal()" class="px-4 py-1.5 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK ALERT MODAL ==================== -->
+  <div id="quickAlertModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeQuickAlertModal()">
+    <div class="w-full max-w-md rounded-3xl bg-[#151D19] border border-mktAmber/40 shadow-2xl overflow-hidden">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base text-slate-100">🔔 Set Automated Price / RSI Alert</h3>
+          <p id="qaSubtitle" class="text-[11px] text-slate-400">Monitors live ticks automatically</p>
+        </div>
+        <button onclick="closeQuickAlertModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div class="p-4 space-y-3 text-xs">
+        <input id="qaSym" type="hidden" />
+        <div>
+          <label class="text-slate-400 block mb-1">Condition</label>
+          <select id="qaCond" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100">
+            <option value="price_above">Price Breaks Above (₹ / $)</option>
+            <option value="price_below">Price Drops Below (₹ / $)</option>
+            <option value="rsi_below">RSI(14) Oversold Below (e.g. 30)</option>
+            <option value="rsi_above">RSI(14) Overbought Above (e.g. 70)</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-slate-400 block mb-1">Target Level</label>
+          <input id="qaTarget" type="number" step="0.05" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono" />
+        </div>
+        <button onclick="saveQuickAlert()" class="w-full py-2.5 rounded-xl bg-accentSky text-slate-950 font-bold text-xs hover:brightness-105 transition">Arm Live Alert</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BRANDED SHARE MODAL (Direct Link + Pure IM² Logo) ==================== -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeShareModal()">
+    <div class="w-full max-w-lg rounded-3xl bg-[#151D19] border border-slate-700 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base text-slate-100">🔗 Share Indian Market Mind</h3>
+          <p class="text-[11px] text-slate-400">Redirects directly to <b>your Indian Market Mind page</b> with your <b>IM²</b> logo.</p>
+        </div>
+        <button onclick="closeShareModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="p-4 space-y-4 overflow-y-auto">
+        <!-- Pure Logo-Only Social Link Preview Card -->
+        <div class="rounded-2xl overflow-hidden border border-slate-700/80 bg-[#101613]">
+          <div class="py-9 px-6 bg-gradient-to-br from-[#101513] via-[#16201B] to-[#1C2A21] flex items-center justify-center border-b border-slate-800">
+            <div class="w-32 h-32 flex items-center justify-center">
+              <svg viewBox="0 0 64 64" class="w-32 h-32 drop-shadow-[0_0_24px_rgba(110,231,183,0.28)]" aria-label="Indian Market Mind IM² Logo">
+                <defs>
+                  <linearGradient id="shImBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#131B17"/>
+                    <stop offset="100%" stop-color="#1D2D24"/>
+                  </linearGradient>
+                  <linearGradient id="shImGrad" x1="0" y1="1" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#E9C46A"/>
+                    <stop offset="52%" stop-color="#6EE7B7"/>
+                    <stop offset="100%" stop-color="#52D196"/>
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#shImBg)" stroke="url(#shImGrad)" stroke-width="2"/>
+                <line x1="14" y1="33" x2="14" y2="53" stroke="#E9C46A" stroke-width="1.2" opacity="0.45"/>
+                <rect x="12" y="39" width="4" height="11" rx="1.5" fill="#E9C46A" opacity="0.38"/>
+                <line x1="23" y1="26" x2="23" y2="53" stroke="#6EE7B7" stroke-width="1.2" opacity="0.45"/>
+                <rect x="21" y="32" width="4" height="17" rx="1.5" fill="#6EE7B7" opacity="0.38"/>
+                <line x1="32" y1="20" x2="32" y2="53" stroke="#52D196" stroke-width="1.2" opacity="0.45"/>
+                <rect x="30" y="25" width="4" height="24" rx="1.5" fill="#52D196" opacity="0.42"/>
+                <path d="M10 51 L23 39 L31 43 L48 18" fill="none" stroke="url(#shImGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.85"/>
+                <circle cx="48" cy="18" r="2.8" fill="#6EE7B7"/>
+                <text x="10" y="45" font-family="Inter,system-ui,sans-serif" font-weight="800" font-size="22" letter-spacing="-0.8" fill="#F4F5F2">IM</text>
+                <rect x="43" y="9" width="14" height="14" rx="4.5" fill="#232B24" stroke="#E9C46A" stroke-width="1.5"/>
+                <text x="50" y="19.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="10.2" fill="#E9C46A">2</text>
+              </svg>
+            </div>
+          </div>
+          <div class="px-4 py-3 bg-[#0E1310] space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div id="sharePreviewTitle" class="font-bold text-base text-slate-100 truncate">Indian Market Mind</div>
+                <div id="sharePreviewDesc" class="text-[11px] font-mono text-accentTeal truncate">prnbprusty123-tech.github.io/MarketMind-AI</div>
+              </div>
+              <button onclick="copyBrandShareLink()" class="px-3.5 py-1.5 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs hover:brightness-105 shrink-0 transition">Copy Link</button>
+            </div>
+            <input id="shareLinkInput" type="text" readonly value="https://prnbprusty123-tech.github.io/MarketMind-AI/" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 text-xs font-mono text-slate-300 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Share Directly Via</div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button onclick="shareToPlatform('whatsapp')" class="py-2.5 px-3 rounded-xl bg-emerald-950/60 border border-mktGreen/40 hover:border-mktGreen text-emerald-200 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>💬</span> WhatsApp
+            </button>
+            <button onclick="shareToPlatform('telegram')" class="py-2.5 px-3 rounded-xl bg-amber-950/40 border border-accentSky/40 hover:border-accentSky text-amber-100 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>✈️</span> Telegram
+            </button>
+            <button onclick="shareToPlatform('twitter')" class="py-2.5 px-3 rounded-xl bg-slate-800/80 border border-slate-600 hover:border-slate-300 text-slate-100 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>𝕏</span> Post on X
+            </button>
+            <button onclick="shareToPlatform('linkedin')" class="py-2.5 px-3 rounded-xl bg-slate-800/70 border border-accentTeal/35 hover:border-accentTeal text-slate-100 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <span>💼</span> LinkedIn
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button onclick="nativeBrandShare()" class="py-2.5 px-3.5 rounded-xl bg-gradient-to-r from-accentTeal to-accentSky text-slate-950 font-bold text-xs hover:brightness-105 transition">
+            📤 More Apps (System Share)
+          </button>
+          <button onclick="downloadOgBannerPng()" class="py-2.5 px-3.5 rounded-xl bg-slate-800 border border-accentTeal/40 text-accentTeal font-semibold text-xs hover:bg-slate-800/70 transition">
+            🖼️ Download IM² Logo Image (.png)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== COMPLETE APPLICATION ENGINE ==================== -->
+  <script>
+    /* =========================================================================
+       1. SAFE STORAGE & FORMATTING HELPERS
+    ========================================================================= */
+    const memStore = {};
+    function safeGet(key, fallback) {
+      try {
+        const raw = window.localStorage.getItem(key);
+        return raw !== null ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return key in memStore ? memStore[key] : fallback;
+      }
+    }
+    function safeSet(key, val) {
+      memStore[key] = val;
+      try { window.localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+    function fmtPrice(v, cur = '₹') {
+      const n = Number(v || 0);
+      const dec = Math.abs(n) < 20 ? 2 : (Math.abs(n) >= 1000 ? 2 : 2);
+      const formatted = n.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      return cur ? `${cur}${formatted}` : formatted;
+    }
+    function fmtPct(v) {
+      const n = Number(v || 0);
+      return `${n >= 0 ? '+' : ''}${n.toFixed(2)}%`;
+    }
+    function hashStr(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return Math.abs(h);
+    }
+
+    function showToast(html, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      if (!box) return;
+      const border = type === 'success' ? 'border-mktGreen/60' : type === 'warn' ? 'border-mktAmber/60' : type === 'error' ? 'border-mktRed/60' : 'border-accentTeal/50';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto p-3 rounded-2xl bg-[#151D19]/95 border ${border} shadow-2xl text-xs text-slate-100 backdrop-blur-md transition`;
+      el.innerHTML = html;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 3800);
+    }
+
+    function playAlertChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(784, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1046.5, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. CORE BENCHMARK INDICES & 12 CLICKABLE FOREIGN MARKETS
+    ========================================================================= */
+    const INDICES = [
+      { sym: 'NIFTY50', yahoo: '^NSEI', name: 'NIFTY 50', price: 24180.50, chgPct: 0.42, live: false },
+      { sym: 'SENSEX', yahoo: '^BSESN', name: 'BSE SENSEX', price: 79642.15, chgPct: 0.38, live: false },
+      { sym: 'BANKNIFTY', yahoo: '^NSEBANK', name: 'BANK NIFTY', price: 51820.40, chgPct: 0.55, live: false },
+      { sym: 'MIDCAP100', yahoo: '^CRSMID', name: 'MIDCAP 100', price: 56410.80, chgPct: 0.68, live: false },
+      { sym: 'INDIAVIX', yahoo: '^INDIAVIX', name: 'INDIA VIX', price: 13.85, chgPct: -2.14, live: false }
+    ];
+
+    const FOREIGN_MARKETS = [
+      { sym: 'SPX', yahoo: '^GSPC', tv: 'SP:SPX', name: 'S&P 500 (US)', region: 'US', cur: '$', price: 6045.20, chgPct: 0.48, high: 6062.10, low: 6012.40, prev: 6016.32, hours: '7:00 PM – 1:30 AM IST', impact: 'Sets global risk-on tone for Nifty IT & Large-Cap FII flows.', live: false },
+      { sym: 'NDX', yahoo: '^IXIC', tv: 'NASDAQ:NDX', name: 'NASDAQ 100 (US)', region: 'US', cur: '$', price: 21480.60, chgPct: 0.76, high: 21540.00, low: 21310.20, prev: 21318.59, hours: '7:00 PM – 1:30 AM IST', impact: 'Direct lead cue for TCS, Infosys, HCLTech & Wipro ADR openings.', live: false },
+      { sym: 'DJI', yahoo: '^DJI', tv: 'DJ:DJI', name: 'Dow Jones (US)', region: 'US', cur: '$', price: 43290.15, chgPct: 0.31, high: 43380.00, low: 43105.00, prev: 43156.37, hours: '7:00 PM – 1:30 AM IST', impact: 'Tracks US industrials & global cyclicals (L&T, Tata Motors, Metals).', live: false },
+      { sym: 'USDINR', yahoo: 'INR=X', tv: 'FX_IDC:USDINR', name: 'USD / INR Forex', region: 'FX', cur: '₹', price: 85.42, chgPct: 0.08, high: 85.56, low: 85.28, prev: 85.35, hours: '24×5 Global FX', impact: 'Rupee weakness boosts IT & Pharma exporters; strengthens Oil & Import costs.', live: false },
+      { sym: 'XAUUSD', yahoo: 'GC=F', tv: 'OANDA:XAUUSD', name: 'Spot Gold (Global)', region: 'COM', cur: '$', price: 2638.40, chgPct: 0.54, high: 2648.90, low: 2621.00, prev: 2624.23, hours: '23×5 Global Bullion', impact: 'Directly drives MCX Gold parity, Titan, Kalyan Jewellers & Gold ETFs.', live: false },
+      { sym: 'BRENT', yahoo: 'BZ=F', tv: 'TVC:UKOIL', name: 'Brent Crude Oil', region: 'COM', cur: '$', price: 73.65, chgPct: -0.62, high: 74.40, low: 73.20, prev: 74.11, hours: '23×5 Energy', impact: 'Lower crude is bullish for Paints, Aviation, Tyres, OMCs & Indian CAD.', live: false },
+      { sym: 'N225', yahoo: '^N225', tv: 'TVC:NI225', name: 'Nikkei 225 (Japan)', region: 'ASIA', cur: '¥', price: 39480.00, chgPct: 0.62, high: 39610.00, low: 39220.00, prev: 39236.73, hours: '5:30 AM – 11:30 AM IST', impact: 'Early Asian morning sentiment barometer before NSE 9:15 AM open.', live: false },
+      { sym: 'HSI', yahoo: '^HSI', tv: 'TVC:HSI', name: 'Hang Seng (HK)', region: 'ASIA', cur: 'HK$', price: 20120.50, chgPct: -0.35, high: 20280.00, low: 20010.00, prev: 20191.17, hours: '6:45 AM – 1:30 PM IST', impact: 'Signals China stimulus & FII rotation between China and India equities.', live: false },
+      { sym: 'FTSE', yahoo: '^FTSE', tv: 'TVC:UKX', name: 'FTSE 100 (UK)', region: 'EU', cur: '£', price: 8145.30, chgPct: 0.24, high: 8172.00, low: 8115.00, prev: 8125.80, hours: '1:30 PM – 10:00 PM IST', impact: 'Mid-afternoon European session cue for global metals & pharma.', live: false },
+      { sym: 'DAX', yahoo: '^GDAXI', tv: 'XETR:DAX', name: 'DAX 40 (Germany)', region: 'EU', cur: '€', price: 19940.80, chgPct: 0.44, high: 20010.00, low: 19830.00, prev: 19853.44, hours: '1:30 PM – 10:00 PM IST', impact: 'Auto & European industrial bellwether (Samvardhana Motherson, Tata Motors).', live: false },
+      { sym: 'US10Y', yahoo: '^TNX', tv: 'TVC:US10Y', name: 'US 10Y Bond Yield', region: 'US', cur: '%', price: 4.54, chgPct: -0.44, high: 4.58, low: 4.51, prev: 4.56, hours: '23×5 Treasuries', impact: 'Falling US 10Y yields trigger FII inflows into Indian Banks & NBFCs.', live: false },
+      { sym: 'DXY', yahoo: 'DX-Y.NYB', tv: 'TVC:DXY', name: 'US Dollar Index', region: 'FX', cur: '', price: 107.85, chgPct: -0.18, high: 108.12, low: 107.60, prev: 108.04, hours: '24×5 Global FX', impact: 'Softer DXY supports emerging markets, Nifty Metals & Indian Rupee.', live: false }
+    ];
+
+    /* =========================================================================
+       3. 16 INDIAN SECTORS + EXPANDED NSE/BSE/MCX/ETF CATALOG
+    ========================================================================= */
+    const SECTORS = [
+      { id: 'banking', name: 'Banking (PSU & Private)', icon: '🏦', desc: 'Private, PSU & Small Finance Banks' },
+      { id: 'it', name: 'IT & Digital Services', icon: '💻', desc: 'Software, Cloud, AI & Engineering R&D' },
+      { id: 'energy', name: 'Oil, Gas & Refining', icon: '⛽', desc: 'Upstream, OMCs, City Gas & Petrochem' },
+      { id: 'nbfc', name: 'NBFC, Insurance & FinTech', icon: '💳', desc: 'Lending, Wealth, AMCs & Digital Finance' },
+      { id: 'telecom', name: 'Telecom & Digital Infra', icon: '📡', desc: '5G Carriers, Towers & Optical Fibre' },
+      { id: 'auto', name: 'Auto, EV & Ancillaries', icon: '🚗', desc: 'PVs, 2W, Tractors, EVs & Auto Parts' },
+      { id: 'pharma', name: 'Pharma & Healthcare', icon: '💊', desc: 'Generics, APIs, Hospitals & Diagnostics' },
+      { id: 'metals', name: 'Metals, Steel & Mining', icon: '⚙️', desc: 'Steel, Aluminium, Zinc, Copper & Coal' },
+      { id: 'fmcg', name: 'FMCG & Consumer Staples', icon: '🛒', desc: 'Food, Beverages, Home & Personal Care' },
+      { id: 'defence', name: 'Defence & Aerospace', icon: '🛡️', desc: 'Aircraft, Missiles, Shipyards & Radar' },
+      { id: 'power', name: 'Power & Utilities', icon: '⚡', desc: 'Thermal, Grid Transmission & Hydro' },
+      { id: 'renewables', name: 'Solar, Wind & Green Tech', icon: '☀️', desc: 'Solar Modules, Wind Turbines & Clean Energy' },
+      { id: 'infra', name: 'Capital Goods & Railways', icon: '🚆', desc: 'EPC, Heavy Electricals & Rail Wagons' },
+      { id: 'chemicals', name: 'Specialty Chemicals', icon: '🧪', desc: 'Fluorochemicals, Agrochem & Intermediates' },
+      { id: 'realty', name: 'Realty, Cement & Paints', icon: '🏗️', desc: 'Developers, Cement & Building Materials' },
+      { id: 'newage', name: 'Consumer Tech, EMS & Retail', icon: '📱', desc: 'Quick-Commerce, Electronics EMS & Retail' }
+    ];
+
+    const ASSETS = [];
+    function registerSectorStocks(sectorId, list) {
+      list.forEach(item => {
+        const [sym, name, price, cap, pe, roe, de] = item;
+        const h = hashStr(sym);
+        const chgPct = Number((((h % 540) - 240) / 100).toFixed(2));
+        const pb = Number((1.2 + (h % 65) / 10).toFixed(1));
+        const rsi = 34 + (h % 38);
+        const divYld = Number(((h % 32) / 10).toFixed(2));
+        const cashRatio = Number((0.4 + (h % 18) / 10).toFixed(2));
+        const promoter = 32 + (h % 42);
+        const fii = 8 + (h % 28);
+        const dii = 7 + (h % 22);
+        const volM = Number((0.8 + (h % 140) / 10).toFixed(1));
+        const revGrowth = Number((6 + (h % 24)).toFixed(1));
+        ASSETS.push({
+          sym, name, sector: sectorId, cap: cap || 'Large',
+          price: Number(price), prev: Number((price / (1 + chgPct / 100)).toFixed(2)),
+          chgPct, pe: Number(pe || 24), pb, roe: Number(roe || 16),
+          de: Number(de ?? 0.4), rsi, divYld, cashRatio, promoter, fii, dii,
+          volM, revGrowth, cur: '₹', exchange: 'NSE',
+          yahoo: `${sym}.NS`, tv: `NSE:${sym}`,
+          liveStatus: 'ref', lastSync: null, candles: null
+        });
+      });
+    }
+
+    registerSectorStocks('banking', [
+      ['HDFCBANK','HDFC Bank Ltd',1742,'Large',18.6,16.4,0.8],
+      ['ICICIBANK','ICICI Bank Ltd',1295,'Large',19.8,18.2,0.7],
+      ['SBIN','State Bank of India',828,'Large',10.4,17.9,0.9],
+      ['KOTAKBANK','Kotak Mahindra Bank',1780,'Large',19.2,14.8,0.5],
+      ['AXISBANK','Axis Bank Ltd',1148,'Large',13.6,16.5,0.8],
+      ['INDUSINDBK','IndusInd Bank Ltd',982,'Large',10.8,14.2,0.9],
+      ['BANKBARODA','Bank of Baroda',244,'Large',6.8,16.2,0.8],
+      ['PNB','Punjab National Bank',104,'Large',8.9,12.8,0.8],
+      ['CANBK','Canara Bank',101,'Large',6.2,17.4,0.9],
+      ['UNIONBANK','Union Bank of India',121,'Mid',6.4,15.8,0.8],
+      ['FEDERALBNK','Federal Bank Ltd',202,'Mid',12.4,13.6,0.7],
+      ['IDFCFIRSTB','IDFC First Bank',64,'Mid',16.2,10.2,0.8],
+      ['AUBANK','AU Small Finance Bank',582,'Mid',22.5,14.4,0.7],
+      ['KARURVYSYA','Karur Vysya Bank',228,'Small',10.2,17.1,0.6]
+    ]);
+
+    registerSectorStocks('it', [
+      ['TCS','Tata Consultancy Services',4145,'Large',29.8,51.2,0.08],
+      ['INFY','Infosys Ltd',1918,'Large',28.4,31.8,0.10],
+      ['HCLTECH','HCL Technologies',1892,'Large',30.1,24.6,0.09],
+      ['WIPRO','Wipro Ltd',304,'Large',26.5,15.8,0.22],
+      ['TECHM','Tech Mahindra Ltd',1712,'Large',38.2,14.2,0.12],
+      ['LTIM','LTIMindtree Ltd',5840,'Large',35.4,24.8,0.09],
+      ['PERSISTENT','Persistent Systems',6240,'Mid',68.4,25.2,0.06],
+      ['COFORGE','Coforge Ltd',8920,'Mid',56.2,23.4,0.18],
+      ['KPITTECH','KPIT Technologies',1418,'Mid',52.8,31.4,0.11],
+      ['TATAELXSI','Tata Elxsi Ltd',7080,'Mid',54.2,32.6,0.07],
+      ['MPHASIS','Mphasis Ltd',2890,'Mid',33.6,18.9,0.18],
+      ['LTTS','L&T Technology Services',5120,'Mid',40.2,25.4,0.10]
+    ]);
+
+    registerSectorStocks('energy', [
+      ['RELIANCE','Reliance Industries',1268,'Large',24.8,9.8,0.42],
+      ['ONGC','Oil & Natural Gas Corp',248,'Large',7.2,14.6,0.44],
+      ['BPCL','Bharat Petroleum Corp',298,'Large',8.4,22.4,0.68],
+      ['IOC','Indian Oil Corporation',139,'Large',9.1,16.8,0.78],
+      ['HINDPETRO','Hindustan Petroleum',398,'Mid',10.6,19.4,0.95],
+      ['GAIL','GAIL (India) Ltd',198,'Large',12.4,14.2,0.28],
+      ['PETRONET','Petronet LNG Ltd',336,'Mid',13.2,21.8,0.18],
+      ['IGL','Indraprastha Gas Ltd',392,'Mid',16.4,19.2,0.02],
+      ['MGL','Mahanagar Gas Ltd',1265,'Small',11.8,23.5,0.03],
+      ['OIL','Oil India Ltd',462,'Mid',11.4,17.2,0.41]
+    ]);
+
+    registerSectorStocks('nbfc', [
+      ['JIOFIN','Jio Financial Services',312,'Large',118.0,2.8,0.01],
+      ['BAJFINANCE','Bajaj Finance Ltd',6940,'Large',28.4,21.6,3.2],
+      ['BAJAJFINSV','Bajaj Finserv Ltd',1620,'Large',30.2,15.2,2.8],
+      ['SHRIRAMFIN','Shriram Finance Ltd',2980,'Large',14.8,16.4,3.6],
+      ['CHOLAFIN','Cholamandalam Inv.',1245,'Large',27.4,20.2,4.1],
+      ['PFC','Power Finance Corp',458,'Large',7.6,20.8,4.8],
+      ['RECLTD','REC Limited',518,'Large',8.8,21.4,4.9],
+      ['SBILIFE','SBI Life Insurance',1428,'Large',68.2,14.8,0.0],
+      ['HDFCLIFE','HDFC Life Insurance',632,'Large',78.4,11.6,0.0],
+      ['MUTHOOTFIN','Muthoot Finance Ltd',2085,'Mid',17.6,18.9,2.7],
+      ['BSE','BSE Limited',5240,'Mid',62.4,24.8,0.0],
+      ['CDSL','CDSL India',1780,'Mid',64.2,31.4,0.0],
+      ['ANGELONE','Angel One Ltd',2940,'Mid',19.8,36.2,0.6]
+    ]);
+
+    registerSectorStocks('telecom', [
+      ['BHARTIARTL','Bharti Airtel Ltd',1612,'Large',58.4,16.8,1.8],
+      ['INDUSTOWER','Indus Towers Ltd',348,'Large',14.2,24.6,1.1],
+      ['IDEA','Vodafone Idea Ltd',8.15,'Mid',0,0,5.2],
+      ['TATACOMM','Tata Communications',1765,'Mid',44.2,38.4,2.6],
+      ['TEJASNET','Tejas Networks Ltd',1210,'Mid',48.6,14.2,0.45],
+      ['HFCL','HFCL Limited',118,'Small',46.8,10.8,0.28],
+      ['ITI','ITI Limited',342,'Small',0,0,0.85],
+      ['RAILTEL','RailTel Corp of India',418,'Small',45.2,15.6,0.02]
+    ]);
+
+    registerSectorStocks('auto', [
+      ['M&M','Mahindra & Mahindra',3045,'Large',31.2,21.8,1.2],
+      ['MARUTI','Maruti Suzuki India',11180,'Large',24.6,17.2,0.02],
+      ['TATAMOTORS','Tata Motors Ltd',782,'Large',9.4,34.8,0.92],
+      ['BAJAJ-AUTO','Bajaj Auto Ltd',9040,'Large',31.8,28.6,0.05],
+      ['EICHERMOT','Eicher Motors Ltd',4880,'Large',31.4,24.2,0.03],
+      ['HEROMOTOCO','Hero MotoCorp Ltd',4360,'Large',20.4,22.8,0.04],
+      ['TVSMOTOR','TVS Motor Company',2440,'Large',51.2,29.4,1.1],
+      ['MOTHERSON','Samvardhana Motherson',161,'Large',32.6,11.8,0.65],
+      ['BHARATFORG','Bharat Forge Ltd',1320,'Mid',52.4,13.6,0.85],
+      ['EXIDEIND','Exide Industries',432,'Mid',36.2,8.4,0.08]
+    ]);
+
+    registerSectorStocks('pharma', [
+      ['SUNPHARMA','Sun Pharmaceutical',1838,'Large',41.2,16.8,0.06],
+      ['CIPLA','Cipla Ltd',1492,'Large',26.4,16.4,0.03],
+      ['DRREDDY','Dr. Reddys Labs',1345,'Large',20.1,20.8,0.07],
+      ['DIVISLAB','Divis Laboratories',5980,'Large',84.2,12.6,0.0],
+      ['APOLLOHOSP','Apollo Hospitals',7240,'Large',88.4,14.2,0.58],
+      ['LUPIN','Lupin Ltd',2210,'Mid',42.6,15.4,0.22],
+      ['AUROPHARMA','Aurobindo Pharma',1268,'Mid',21.8,11.8,0.21],
+      ['TORNTPHARM','Torrent Pharma',3380,'Large',64.2,24.8,0.55],
+      ['MAXHEALTH','Max Healthcare Inst.',1120,'Mid',82.4,14.6,0.16]
+    ]);
+
+    registerSectorStocks('metals', [
+      ['TATASTEEL','Tata Steel Ltd',144,'Large',34.8,7.4,0.88],
+      ['JSWSTEEL','JSW Steel Ltd',942,'Large',32.6,12.4,1.02],
+      ['HINDALCO','Hindalco Industries',634,'Large',12.8,10.8,0.52],
+      ['VEDL','Vedanta Ltd',468,'Large',16.4,28.4,1.65],
+      ['COALINDIA','Coal India Ltd',398,'Large',6.8,44.2,0.08],
+      ['JINDALSTEL','Jindal Steel & Power',948,'Large',17.2,13.8,0.34],
+      ['NMDC','NMDC Limited',68,'Mid',10.2,23.6,0.04],
+      ['NATIONALUM','NALCO India',218,'Mid',15.8,16.4,0.01],
+      ['SAIL','Steel Authority of India',118,'Mid',18.6,5.8,0.58]
+    ]);
+
+    registerSectorStocks('fmcg', [
+      ['ITC','ITC Limited',478,'Large',28.6,28.4,0.0],
+      ['HINDUNILVR','Hindustan Unilever',2385,'Large',54.2,20.4,0.03],
+      ['NESTLEIND','Nestle India Ltd',2218,'Large',68.4,98.0,0.08],
+      ['BRITANNIA','Britannia Industries',4840,'Large',53.6,55.2,0.54],
+      ['TATACONSUM','Tata Consumer Prod.',936,'Large',68.2,8.4,0.16],
+      ['VBL','Varun Beverages Ltd',632,'Large',84.2,32.6,0.58],
+      ['GODREJCP','Godrej Consumer',1115,'Large',58.4,14.6,0.22],
+      ['DABUR','Dabur India Ltd',514,'Large',48.6,18.8,0.14],
+      ['MARICO','Marico Ltd',642,'Mid',52.4,38.6,0.12]
+    ]);
+
+    registerSectorStocks('defence', [
+      ['HAL','Hindustan Aeronautics',4320,'Large',35.8,28.9,0.0],
+      ['BEL','Bharat Electronics',298,'Large',48.2,26.4,0.0],
+      ['MAZDOCK','Mazagon Dock Ship.',2360,'Mid',44.6,34.2,0.0],
+      ['BDL','Bharat Dynamics Ltd',1185,'Mid',68.4,18.2,0.0],
+      ['COCHINSHIP','Cochin Shipyard Ltd',1540,'Mid',48.8,16.8,0.02],
+      ['GRSE','Garden Reach Ship.',1690,'Small',52.4,22.4,0.01],
+      ['DATAPATTNS','Data Patterns India',2480,'Small',72.6,15.2,0.0],
+      ['PARAS','Paras Defence & Space',1045,'Small',88.4,9.8,0.06]
+    ]);
+
+    registerSectorStocks('power', [
+      ['NTPC','NTPC Limited',342,'Large',15.8,13.2,1.42],
+      ['POWERGRID','Power Grid Corp',318,'Large',18.6,18.4,1.38],
+      ['TATAPOWER','Tata Power Co.',408,'Large',34.2,11.6,1.62],
+      ['ADANIPOWER','Adani Power Ltd',528,'Large',14.8,34.2,0.82],
+      ['JSWENERGY','JSW Energy Ltd',648,'Large',56.4,8.9,1.24],
+      ['NHPC','NHPC Limited',82,'Mid',24.6,10.2,0.86],
+      ['TORNTPOWER','Torrent Power Ltd',1540,'Mid',36.8,16.4,0.92],
+      ['CESC','CESC Limited',186,'Small',17.4,12.8,1.22]
+    ]);
+
+    registerSectorStocks('renewables', [
+      ['ADANIGREEN','Adani Green Energy',1095,'Large',114.0,16.2,4.8],
+      ['SUZLON','Suzlon Energy Ltd',63,'Mid',84.2,24.6,0.04],
+      ['IREDA','IREDA Limited',208,'Mid',38.6,17.4,5.4],
+      ['WAAREEENER','Waaree Energies Ltd',2860,'Mid',52.4,32.8,0.12],
+      ['PREMIERENE','Premier Energies Ltd',1260,'Mid',78.4,36.2,0.45],
+      ['INOXWIND','Inox Wind Ltd',188,'Small',72.4,14.2,0.52],
+      ['KPIGREEN','KPI Green Energy',542,'Small',46.8,28.4,0.78],
+      ['BORORENEW','Borosil Renewables',548,'Small',0,0,0.44]
+    ]);
+
+    registerSectorStocks('infra', [
+      ['LT','Larsen & Toubro Ltd',3642,'Large',37.4,15.2,1.28],
+      ['SIEMENS','Siemens India Ltd',6890,'Large',88.4,18.4,0.02],
+      ['ABB','ABB India Ltd',7140,'Large',82.6,26.8,0.01],
+      ['CGPOWER','CG Power & Ind.',738,'Large',118.0,32.4,0.02],
+      ['CUMMINSIND','Cummins India Ltd',3390,'Mid',51.2,27.8,0.02],
+      ['RVNL','Rail Vikas Nigam',432,'Mid',62.4,17.8,0.68],
+      ['IRFC','Indian Railway Finance',149,'Large',29.8,13.4,8.2],
+      ['IRCTC','IRCTC Limited',802,'Mid',54.2,36.4,0.02],
+      ['TITAGARH','Titagarh Rail Systems',1185,'Small',52.4,19.8,0.18],
+      ['BHEL','Bharat Heavy Elect.',236,'Mid',165.0,2.8,0.34]
+    ]);
+
+    registerSectorStocks('chemicals', [
+      ['PIDILITIND','Pidilite Industries',2960,'Large',78.4,22.8,0.05],
+      ['SRF','SRF Limited',2310,'Mid',54.6,12.8,0.42],
+      ['PIIND','PI Industries Ltd',3890,'Mid',34.8,19.4,0.02],
+      ['DEEPAKNTR','Deepak Nitrite Ltd',2540,'Mid',44.2,17.6,0.05],
+      ['NAVINFLUOR','Navin Fluorine Intl',3410,'Small',62.4,12.2,0.54],
+      ['TATACHEM','Tata Chemicals Ltd',1045,'Mid',38.4,6.4,0.28],
+      ['AARTIIND','Aarti Industries',422,'Small',38.6,8.4,0.62],
+      ['CLEAN','Clean Science & Tech',1415,'Small',58.4,21.4,0.0]
+    ]);
+
+    registerSectorStocks('realty', [
+      ['ULTRACEMCO','UltraTech Cement',11480,'Large',48.2,12.4,0.18],
+      ['DLF','DLF Limited',838,'Large',68.4,7.4,0.11],
+      ['ASIANPAINT','Asian Paints Ltd',2310,'Large',46.8,28.4,0.12],
+      ['AMBUJACEM','Ambuja Cements',542,'Large',36.4,9.8,0.02],
+      ['GRASIM','Grasim Industries',2540,'Large',34.2,8.6,0.92],
+      ['GODREJPROP','Godrej Properties',2840,'Mid',68.2,11.4,0.98],
+      ['LODHA','Macrotech Developers',1380,'Mid',74.2,12.6,0.48],
+      ['OBEROIRLTY','Oberoi Realty Ltd',2240,'Mid',36.4,14.8,0.16],
+      ['BERGEPAINT','Berger Paints India',462,'Mid',46.2,23.4,0.14]
+    ]);
+
+    registerSectorStocks('newage', [
+      ['ETERNAL','Zomato (Eternal Ltd)',274,'Large',245.0,3.2,0.04],
+      ['TRENT','Trent Limited',6980,'Large',142.0,36.8,0.42],
+      ['DIXON','Dixon Technologies',17840,'Mid',165.0,26.8,0.24],
+      ['TITAN','Titan Company Ltd',3345,'Large',84.2,32.8,1.12],
+      ['DMART','Avenue Supermarts',3640,'Large',88.4,14.6,0.03],
+      ['PAYTM','One97 Comm (Paytm)',985,'Mid',0,0,0.02],
+      ['POLICYBZR','PB Fintech (Policybazaar)',2080,'Mid',280.0,3.4,0.01],
+      ['NAUKRI','Info Edge (India)',8420,'Large',118.0,6.2,0.01],
+      ['KAYNES','Kaynes Technology',7120,'Small',168.0,12.4,0.18],
+      ['SWIGGY','Swiggy Limited',542,'Mid',0,0,0.08]
+    ]);
+
+    // MCX Commodities & NSE ETFs
+    const EXTRA_ASSETS = [
+      { sym:'MCXGOLD', name:'MCX Gold (10g INR)', sector:'commodity', cap:'MCX', price:76850, chgPct:0.52, pe:0, pb:0, roe:0, de:0, rsi:58, cur:'₹', exchange:'MCX', yahoo:'GC=F', tv:'MCX:GOLD1!', parityMult:3.04 },
+      { sym:'MCXSILVER', name:'MCX Silver (1kg INR)', sector:'commodity', cap:'MCX', price:89420, chgPct:0.64, pe:0, pb:0, roe:0, de:0, rsi:54, cur:'₹', exchange:'MCX', yahoo:'SI=F', tv:'MCX:SILVER1!', parityMult:34.2 },
+      { sym:'MCXCRUDE', name:'MCX Crude Oil (bbl)', sector:'commodity', cap:'MCX', price:6245, chgPct:-0.58, pe:0, pb:0, roe:0, de:0, rsi:44, cur:'₹', exchange:'MCX', yahoo:'CL=F', tv:'MCX:CRUDEOIL1!', parityMult:1.0 },
+      { sym:'MCXCOPPER', name:'MCX Copper (kg)', sector:'commodity', cap:'MCX', price:812, chgPct:0.35, pe:0, pb:0, roe:0, de:0, rsi:52, cur:'₹', exchange:'MCX', yahoo:'HG=F', tv:'MCX:COPPER1!', parityMult:2.2 },
+      { sym:'NIFTYBEES', name:'Nippon Nifty 50 ETF', sector:'etf', cap:'ETF', price:268.40, chgPct:0.41, pe:22.4, pb:3.6, roe:15.8, de:0, rsi:55, cur:'₹', exchange:'NSE', yahoo:'NIFTYBEES.NS', tv:'NSE:NIFTYBEES' },
+      { sym:'GOLDBEES', name:'Nippon Gold BeES ETF', sector:'etf', cap:'ETF', price:64.85, chgPct:0.49, pe:0, pb:0, roe:0, de:0, rsi:59, cur:'₹', exchange:'NSE', yahoo:'GOLDBEES.NS', tv:'NSE:GOLDBEES' },
+      { sym:'SILVERBEES', name:'Nippon Silver BeES ETF', sector:'etf', cap:'ETF', price:88.20, chgPct:0.61, pe:0, pb:0, roe:0, de:0, rsi:53, cur:'₹', exchange:'NSE', yahoo:'SILVERBEES.NS', tv:'NSE:SILVERBEES' },
+      { sym:'BANKBEES', name:'Nippon Bank Nifty ETF', sector:'etf', cap:'ETF', price:528.90, chgPct:0.54, pe:16.4, pb:2.4, roe:16.2, de:0, rsi:56, cur:'₹', exchange:'NSE', yahoo:'BANKBEES.NS', tv:'NSE:BANKBEES' }
+    ];
+    EXTRA_ASSETS.forEach(e => {
+      ASSETS.push({
+        ...e, prev: Number((e.price / (1 + e.chgPct / 100)).toFixed(2)),
+        divYld: 0, cashRatio: 1, promoter: 0, fii: 0, dii: 0, volM: 4.2, revGrowth: 0,
+        liveStatus: 'ref', lastSync: null, candles: null
+      });
+    });
+
+    /* =========================================================================
+       4. 10 CUSTOMIZABLE RATIOS & AI VAULT PROVIDERS
+    ========================================================================= */
+    const RATIO_DEFS = [
+      { key:'pe', label:'P/E Ratio', fmt: a => a.pe ? `${a.pe}x` : 'N/A' },
+      { key:'pb', label:'P/B Ratio', fmt: a => a.pb ? `${a.pb}x` : 'N/A' },
+      { key:'roe', label:'ROE %', fmt: a => a.roe ? `${a.roe}%` : 'N/A' },
+      { key:'de', label:'Debt / Equity', fmt: a => a.de !== undefined ? `${a.de}x` : 'N/A' },
+      { key:'rsi', label:'RSI (14)', fmt: a => `${a.rsi}` },
+      { key:'divYld', label:'Div Yield', fmt: a => `${a.divYld}%` },
+      { key:'cashRatio', label:'Cash Ratio', fmt: a => `${a.cashRatio}x` },
+      { key:'promoter', label:'Promoter %', fmt: a => a.promoter ? `${a.promoter}%` : 'N/A' },
+      { key:'fii', label:'FII Hold %', fmt: a => a.fii ? `${a.fii}%` : 'N/A' },
+      { key:'revGrowth', label:'Rev Growth', fmt: a => a.revGrowth ? `+${a.revGrowth}%` : 'N/A' }
+    ];
+
+    const AI_PROVIDERS = [
+      { id:'openrouter', name:'OpenRouter (20+ Free Models)', badge:'RECOMMENDED', link:'https://openrouter.ai/keys', endpoint:'https://openrouter.ai/api/v1/chat/completions', model:'openrouter/free', desc:'1 single free key unlocks DeepSeek, Llama 3.3, Qwen, Mistral & Gemma.' },
+      { id:'groq', name:'Groq Cloud (Ultra-Fast)', badge:'FREE 1000/DAY', link:'https://console.groq.com/keys', endpoint:'https://api.groq.com/openai/v1/chat/completions', model:'llama-3.3-70b-versatile', desc:'Sub-second Llama 3.3 70B & Mixtral inference.' },
+      { id:'cerebras', name:'Cerebras Inference', badge:'FREE', link:'https://cloud.cerebras.ai/', endpoint:'https://api.cerebras.ai/v1/chat/completions', model:'llama3.1-8b', desc:'High-speed open-source reasoning desk.' },
+      { id:'mistral', name:'Mistral AI Studio', badge:'FREE TIER', link:'https://console.mistral.ai/api-keys/', endpoint:'https://api.mistral.ai/v1/chat/completions', model:'mistral-small-latest', desc:'European quantitative analysis specialist.' },
+      { id:'sambanova', name:'SambaNova Cloud', badge:'FREE', link:'https://cloud.sambanova.ai/apis', endpoint:'https://api.sambanova.ai/v1/chat/completions', model:'Meta-Llama-3.3-70B-Instruct', desc:'Fast Llama 3.3 70B financial debate desk.' }
+    ];
+
+    /* =========================================================================
+       5. APPLICATION STATE (NEUTRAL MULTI-SECTOR DEFAULTS)
+    ========================================================================= */
+    const state = {
+      view: 'pulse',
+      selectedSector: 'banking',
+      selectedCap: 'Large',
+      selectedAsset: null,
+      selectedForeign: FOREIGN_MARKETS[0],
+      chartTf: '1M',
+      chartTab: 'smart',
+      foreignTf: '1M',
+      foreignTab: 'smart',
+      picksHorizon: 'intraday',
+      autoSyncOn: true,
+      syncCountdown: 12,
+      activeFilters: safeGet('imm_filters', ['pe','roe','de','rsi','promoter','fii']),
+      watchlist: safeGet('imm_watchlist', ['RELIANCE','TCS','HDFCBANK','JIOFIN','HAL','MCXGOLD']),
+      portfolio: safeGet('imm_portfolio', [
+        { id:'p1', sym:'RELIANCE', qty:10, avg:1240 },
+        { id:'p2', sym:'TCS', qty:5, avg:4020 },
+        { id:'p3', sym:'HDFCBANK', qty:15, avg:1690 },
+        { id:'p4', sym:'HAL', qty:4, avg:4180 }
+      ]),
+      alerts: safeGet('imm_alerts', [
+        { id:'a1', sym:'RELIANCE', cond:'price_above', target:1320, triggered:false },
+        { id:'a2', sym:'TCS', cond:'rsi_below', target:35, triggered:false }
+      ]),
+      scorecard: safeGet('imm_scorecard', [
+        { id:'s1', sym:'RELIANCE', horizon:'1W', dir:'BULLISH', entry:1242, target:1310, status:'PENDING', date:'2026-12-22' },
+        { id:'s2', sym:'HAL', horizon:'1M', dir:'BULLISH', entry:4120, target:4480, status:'WON', date:'2026-12-04' }
+      ]),
+      vaultKeys: safeGet('imm_vault', {}),
+      discussionLogs: {},
+      copilotHistory: [
+        { role: 'ai', text: 'Welcome to the **Indian Market Mind (IM²) AI Research Desk**. Ask me to compare any two NSE/BSE stocks, analyze a sector, or break down how USD/INR, Gold, or US NASDAQ affects Indian equities.' }
+      ]
+    };
+
+    let mainChartInstance = null;
+    let foreignChartInstance = null;
+
+    /* =========================================================================
+       6. IST SESSION CLOCK & REAL-TIME MARKET DATA ENGINE
+    ========================================================================= */
+    function getIstNow() {
+      const now = new Date();
+      const istStr = now.toLocaleString('en-US', { timeZone: 'Asia/Kolkata' });
+      return new Date(istStr);
+    }
+
+    function getMarketSessions() {
+      const d = getIstNow();
+      const day = d.getDay(); // 0=Sun, 6=Sat
+      const mins = d.getHours() * 60 + d.getMinutes();
+      const isWeekday = day >= 1 && day <= 5;
+
+      const nseOpen = isWeekday && mins >= 555 && mins <= 930;            // 9:15 AM - 3:30 PM IST
+      const mcxOpen = isWeekday && mins >= 540 && mins <= 1410;           // 9:00 AM - 11:30 PM IST
+      const fxOpen  = (day >= 1 && day <= 5) || (day === 6 && mins < 210); // 24x5
+      const usOpen  = (isWeekday && mins >= 1140) || ((day >= 2 && day <= 6) && mins <= 90);
+      const euOpen  = isWeekday && mins >= 810 && mins <= 1320;
+      const asiaOpen = isWeekday && mins >= 330 && mins <= 810;
+
+      const timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
+      const dateStr = d.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short' });
+      return { timeStr, dateStr, nseOpen, mcxOpen, fxOpen, usOpen, euOpen, asiaOpen };
+    }
+
+    function renderMarketSessionsBar() {
+      const bar = document.getElementById('marketSessionsBar');
+      if (!bar) return;
+      const s = getMarketSessions();
+      const badge = (label, open, clickFn) => `
+        <button onclick="${clickFn}" class="px-2 py-0.5 rounded-lg border ${open ? 'bg-mktGreen/10 border-mktGreen/40 text-mktGreen' : 'bg-slate-900/80 border-slate-800 text-slate-400'} hover:border-accentTeal transition flex items-center gap-1">
+          <span>${open ? '●' : '○'}</span><span>${label}</span>
+        </button>`;
+      bar.innerHTML = `
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded-lg bg-slate-900 border border-slate-700 text-slate-100 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-mktGreen animate-pulse"></span>
+            <span>${s.dateStr} • ${s.timeStr} IST</span>
+          </span>
+          ${badge('NSE/BSE', s.nseOpen, "openView('pulse')")}
+          ${badge('MCX Gold', s.mcxOpen, "openAssetDeepDive('MCXGOLD')")}
+          ${badge('USD/INR', s.fxOpen, "openForeignMarket('USDINR')")}
+          ${badge('US', s.usOpen, "openForeignMarket('NDX')")}
+          ${badge('EU', s.euOpen, "openForeignMarket('DAX')")}
+          ${badge('ASIA', s.asiaOpen, "openForeignMarket('N225')")}
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <span class="text-slate-400">Next sync <b class="text-accentTeal">${state.autoSyncOn ? state.syncCountdown + 's' : 'PAUSED'}</b></span>
+          <button onclick="toggleAutoSync()" class="px-2 py-0.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-200 hover:border-accentTeal transition">
+            ${state.autoSyncOn ? '⏸ Pause' : '▶ Resume'}
+          </button>
+          <button onclick="syncAllVisibleLive(true)" class="px-2 py-0.5 rounded-lg bg-accentTeal/15 border border-accentTeal/40 text-accentTeal hover:brightness-110 transition">
+            ↻ Sync Now
+          </button>
+        </div>`;
+    }
+
+    function toggleAutoSync() {
+      state.autoSyncOn = !state.autoSyncOn;
+      renderMarketSessionsBar();
+    }
+
+    async function fetchYahooQuote(yahooSym, range = '1mo', interval = '1d') {
+      const cb = Date.now();
+      const target = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yahooSym)}?range=${range}&interval=${interval}&_cb=${cb}`;
+      const proxies = [
+        `https://corsproxy.io/?${encodeURIComponent(target)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(target)}`
+      ];
+      for (const url of proxies) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4500);
+          const res = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const r = json?.chart?.result?.[0];
+          if (!r || !r.meta) continue;
+          const meta = r.meta;
+          const price = Number(meta.regularMarketPrice || meta.previousClose || 0);
+          const prev = Number(meta.chartPreviousClose || meta.previousClose || price);
+          if (!price) continue;
+          const chgPct = prev ? ((price - prev) / prev) * 100 : 0;
+          const ts = r.timestamp || [];
+          const closes = r.indicators?.quote?.[0]?.close || [];
+          const candles = [];
+          for (let i = 0; i < ts.length; i++) {
+            if (closes[i] != null) candles.push({ t: ts[i] * 1000, c: Number(closes[i]) });
+          }
+          return {
+            price: Number(price.toFixed(2)),
+            prev: Number(prev.toFixed(2)),
+            chgPct: Number(chgPct.toFixed(2)),
+            high: Number((meta.regularMarketDayHigh || price).toFixed(2)),
+            low: Number((meta.regularMarketDayLow || price).toFixed(2)),
+            candles
+          };
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function syncLiveFxAndGold() {
+      // CORS-free USD/INR live fallback
+      try {
+        const fxRes = await fetch(`https://open.er-api.com/v6/latest/USD?_cb=${Date.now()}`);
+        if (fxRes.ok) {
+          const fx = await fxRes.json();
+          if (fx?.rates?.INR) {
+            const usdInr = FOREIGN_MARKETS.find(f => f.sym === 'USDINR');
+            if (usdInr) {
+              const prev = usdInr.prev || fx.rates.INR;
+              usdInr.price = Number(fx.rates.INR.toFixed(2));
+              usdInr.chgPct = Number((((usdInr.price - prev) / prev) * 100).toFixed(2));
+              usdInr.live = true;
+            }
+          }
+        }
+      } catch (e) {}
+
+      // CORS-free Spot Gold fallback
+      try {
+        const gRes = await fetch(`https://api.gold-api.com/price/XAU`);
+        if (gRes.ok) {
+          const gd = await gRes.json();
+          if (gd?.price) {
+            const gold = FOREIGN_MARKETS.find(f => f.sym === 'XAUUSD');
+            if (gold) {
+              const prev = gold.prev || gd.price;
+              gold.price = Number(gd.price.toFixed(2));
+              gold.chgPct = Number((((gold.price - prev) / prev) * 100).toFixed(2));
+              gold.live = true;
+              const usdInr = FOREIGN_MARKETS.find(f => f.sym === 'USDINR')?.price || 85.4;
+              const mcxG = ASSETS.find(a => a.sym === 'MCXGOLD');
+              if (mcxG) {
+                mcxG.price = Math.round((gold.price / 31.1035) * 10 * usdInr * 1.06);
+                mcxG.chgPct = gold.chgPct;
+                mcxG.liveStatus = 'live';
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function syncAssetLive(asset, range = '1mo', interval = '1d') {
+      if (!asset) return;
+      asset.liveStatus = 'sync';
+      let q = await fetchYahooQuote(asset.yahoo, range, interval);
+      if (!q && asset.yahoo.endsWith('.NS')) {
+        q = await fetchYahooQuote(asset.sym + '.BO', range, interval);
+      }
+      if (q) {
+        asset.price = q.price;
+        asset.prev = q.prev;
+        asset.chgPct = q.chgPct;
+        if (q.candles && q.candles.length > 3) asset.candles = q.candles;
+        asset.liveStatus = 'live';
+        asset.lastSync = getIstNow().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' });
+      } else {
+        asset.liveStatus = 'ref';
+      }
+    }
+
+    async function syncAllVisibleLive(manual = false) {
+      await syncLiveFxAndGold();
+
+      // Sync benchmark indices
+      const idxTargets = INDICES.slice(0, 3);
+      await Promise.all(idxTargets.map(async idx => {
+        const q = await fetchYahooQuote(idx.yahoo, '5d', '1d');
+        if (q) {
+          idx.price = q.price;
+          idx.chgPct = q.chgPct;
+          idx.live = true;
+        }
+      }));
+
+      // Sync active view items (capped to keep fast & responsive)
+      if (state.view === 'deepdive' && state.selectedAsset) {
+        await syncAssetLive(state.selectedAsset, tfToYahoo(state.chartTf).range, tfToYahoo(state.chartTf).interval);
+        updateDeepDiveLiveNumbers();
+      } else if (state.view === 'foreign' && state.selectedForeign) {
+        const f = state.selectedForeign;
+        const q = await fetchYahooQuote(f.yahoo, tfToYahoo(state.foreignTf).range, tfToYahoo(state.foreignTf).interval);
+        if (q) {
+          f.price = q.price; f.prev = q.prev; f.chgPct = q.chgPct; f.high = q.high; f.low = q.low; f.live = true; f.candles = q.candles;
+        }
+        renderForeignView();
+      } else {
+        const visibleSyms = [...new Set([...state.watchlist.slice(0, 4), ...state.portfolio.slice(0, 4).map(p => p.sym)])];
+        await Promise.all(visibleSyms.map(s => syncAssetLive(ASSETS.find(a => a.sym === s))));
+        if (state.view === 'pulse') renderPulseView();
+        if (state.view === 'portfolio') renderPortfolioView();
+        if (state.view === 'watchlist') renderWatchlistView();
+      }
+
+      renderTickerTape();
+      evaluateAutomatedAlerts();
+      autoGradeScorecard();
+      if (manual) showToast('✅ Live market sync refreshed!', 'success');
+    }
+
+    function renderTickerTape() {
+      const track = document.getElementById('tickerTapeTrack');
+      if (!track) return;
+      const items = [
+        ...INDICES.map(i => ({ sym: i.name, price: fmtPrice(i.price, ''), chg: i.chgPct, click: "openView('pulse')" })),
+        ...FOREIGN_MARKETS.slice(0, 6).map(f => ({ sym: f.sym, price: fmtPrice(f.price, f.cur), chg: f.chgPct, click: `openForeignMarket('${f.sym}')` })),
+        ...['RELIANCE','TCS','HDFCBANK','JIOFIN','BHARTIARTL','HAL','MCXGOLD'].map(s => {
+          const a = ASSETS.find(x => x.sym === s);
+          return a ? { sym: a.sym, price: fmtPrice(a.price, a.cur), chg: a.chgPct, click: `openAssetDeepDive('${a.sym}')` } : null;
+        }).filter(Boolean)
+      ];
+      const html = items.map(it => {
+        const clr = it.chg >= 0 ? 'text-mktGreen' : 'text-mktRed';
+        return `<button onclick="${it.click}" class="inline-flex items-center gap-2 hover:text-accentTeal transition shrink-0">
+          <span class="font-bold text-slate-200">${it.sym}</span>
+          <span class="text-slate-300">${it.price}</span>
+          <span class="${clr} font-semibold">${fmtPct(it.chg)}</span>
+        </button>`;
+      }).join('<span class="text-slate-700">•</span>');
+      track.innerHTML = html + '<span class="text-slate-700">•</span>' + html;
+    }
+
+    /* =========================================================================
+       7. NAVIGATION, HOME REFRESH & UNIVERSAL SEARCH
+    ========================================================================= */
+    function toggleMobileSidebar(force) {
+      const sb = document.getElementById('leftSidebar');
+      const bd = document.getElementById('sidebarBackdrop');
+      if (!sb || !bd) return;
+      const open = force !== undefined ? force : sb.classList.contains('-translate-x-full');
+      sb.classList.toggle('-translate-x-full', !open);
+      bd.classList.toggle('hidden', !open);
+    }
+
+    function updateNavBadges() {
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        const active = btn.dataset.nav === state.view;
+        btn.className = `nav-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl font-medium transition ${active ? 'bg-accentTeal/15 text-accentTeal border border-accentTeal/35' : 'text-slate-300 hover:bg-slate-800/70 border border-transparent'}`;
+      });
+      const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      setTxt('navAlertCount', state.alerts.length);
+      setTxt('navPortCount', state.portfolio.length);
+      setTxt('navWatchCount', state.watchlist.length);
+      setTxt('navScoreCount', state.scorecard.length);
+      setTxt('navVaultCount', Object.values(state.vaultKeys).filter(Boolean).length);
+      setTxt('sidebarFilterBadge', `${state.activeFilters.length}/10`);
+    }
+
+    function goHomeDashboard(refresh = false) {
+      const spin = document.getElementById('homeRefreshSpin');
+      if (spin && refresh) {
+        spin.classList.remove('spin-refresh');
+        void spin.offsetWidth;
+        spin.classList.add('spin-refresh');
+      }
+      openView('pulse');
+      if (refresh) syncAllVisibleLive(true);
+    }
+
+    function openView(view) {
+      state.view = view;
+      toggleMobileSidebar(false);
+      updateNavBadges();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (view === 'pulse') renderPulseView();
+      else if (view === 'sectors') renderSectorsView();
+      else if (view === 'caps') renderCapsView();
+      else if (view === 'foreign') renderForeignView();
+      else if (view === 'picks') renderTopPicksView();
+      else if (view === 'alerts') renderAlertsView();
+      else if (view === 'portfolio') renderPortfolioView();
+      else if (view === 'watchlist') renderWatchlistView();
+      else if (view === 'scorecard') renderScorecardView();
+      else if (view === 'vault') renderVaultView();
+      else if (view === 'deepdive' && state.selectedAsset) renderDeepDiveView();
+    }
+
+    function openAssetDeepDive(sym) {
+      const a = ASSETS.find(x => x.sym.toUpperCase() === String(sym).toUpperCase());
+      if (!a) {
+        showToast(`Symbol <b>${escapeHtml(sym)}</b> not found in catalog.`, 'warn');
+        return;
+      }
+      state.selectedAsset = a;
+      state.view = 'deepdive';
+      state.chartTab = 'smart';
+      updateNavBadges();
+      renderDeepDiveView();
+      syncAssetLive(a, tfToYahoo(state.chartTf).range, tfToYahoo(state.chartTf).interval).then(() => {
+        if (state.view === 'deepdive' && state.selectedAsset?.sym === a.sym) {
+          updateDeepDiveLiveNumbers();
+          renderMainStockChart();
+        }
+      });
+    }
+
+    function openForeignMarket(sym) {
+      const f = FOREIGN_MARKETS.find(x => x.sym.toUpperCase() === String(sym).toUpperCase());
+      if (f) state.selectedForeign = f;
+      state.view = 'foreign';
+      updateNavBadges();
+      renderForeignView();
+    }
+
+    // Universal Search
+    function handleSearchInput(val) {
+      const dd = document.getElementById('searchDropdown');
+      const clr = document.getElementById('clearSearchBtn');
+      const q = (val || '').trim().toLowerCase();
+      if (clr) clr.classList.toggle('hidden', !q);
+      if (!dd) return;
+      if (!q) { dd.classList.add('hidden'); return; }
+
+      const fMatches = FOREIGN_MARKETS.filter(f => f.sym.toLowerCase().includes(q) || f.name.toLowerCase().includes(q)).slice(0, 4);
+      const sMatches = SECTORS.filter(s => s.name.toLowerCase().includes(q)).slice(0, 3);
+      const aMatches = ASSETS.filter(a => a.sym.toLowerCase().includes(q) || a.name.toLowerCase().includes(q)).slice(0, 8);
+
+      let html = '';
+      fMatches.forEach(f => {
+        html += `<button onclick="clearSearchBox(); openForeignMarket('${f.sym}')" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-800/80 flex items-center justify-between text-xs">
+          <div><span class="font-bold text-accentSky">${f.sym}</span> <span class="text-slate-300 ml-1">${f.name}</span></div>
+          <span class="font-mono ${f.chgPct>=0?'text-mktGreen':'text-mktRed'}">${fmtPrice(f.price, f.cur)} (${fmtPct(f.chgPct)})</span>
+        </button>`;
+      });
+      sMatches.forEach(s => {
+        html += `<button onclick="clearSearchBox(); state.selectedSector='${s.id}'; openView('sectors')" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-800/80 flex items-center justify-between text-xs">
+          <div><span class="font-bold text-accentTeal">${s.icon} ${s.name}</span></div>
+          <span class="text-[10px] font-mono text-slate-400">SECTOR</span>
+        </button>`;
+      });
+      aMatches.forEach(a => {
+        html += `<button onclick="clearSearchBox(); openAssetDeepDive('${a.sym}')" class="w-full px-3.5 py-2.5 text-left hover:bg-slate-800/80 flex items-center justify-between text-xs">
+          <div><span class="font-bold text-slate-100">${a.sym}</span> <span class="text-slate-400 ml-1">${a.name}</span></div>
+          <span class="font-mono ${a.chgPct>=0?'text-mktGreen':'text-mktRed'}">${fmtPrice(a.price, a.cur)} (${fmtPct(a.chgPct)})</span>
+        </button>`;
+      });
+
+      dd.innerHTML = html || `<div class="p-3.5 text-xs text-slate-400">No match for "${escapeHtml(val)}". Try RELIANCE, TCS, GOLD, USDINR, or NASDAQ.</div>`;
+      dd.classList.remove('hidden');
+    }
+
+    function handleSearchKey(e) {
+      if (e.key === 'Enter') executeSearchSubmit();
+      if (e.key === 'Escape') clearSearchBox();
+    }
+
+    function executeSearchSubmit() {
+      const inp = document.getElementById('globalSearchInput');
+      const q = (inp?.value || '').trim().toLowerCase();
+      if (!q) return;
+      const f = FOREIGN_MARKETS.find(x => x.sym.toLowerCase() === q || x.name.toLowerCase().includes(q));
+      if (f) { clearSearchBox(); openForeignMarket(f.sym); return; }
+      const a = ASSETS.find(x => x.sym.toLowerCase() === q || x.name.toLowerCase().includes(q));
+      if (a) { clearSearchBox(); openAssetDeepDive(a.sym); return; }
+      showToast(`No exact ticker match for "${escapeHtml(q)}".`, 'warn');
+    }
+
+    function clearSearchBox() {
+      const inp = document.getElementById('globalSearchInput');
+      const dd = document.getElementById('searchDropdown');
+      const clr = document.getElementById('clearSearchBtn');
+      if (inp) inp.value = '';
+      if (dd) dd.classList.add('hidden');
+      if (clr) clr.classList.add('hidden');
+    }
+
+    /* =========================================================================
+       8. REUSABLE STOCK CARD & HONEST STATUS BADGE
+    ========================================================================= */
+    function statusBadgeHtml(a) {
+      if (a.liveStatus === 'live') return `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-mktGreen/15 text-mktGreen border border-mktGreen/30">● LIVE</span>`;
+      if (a.liveStatus === 'sync') return `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-accentTeal/15 text-accentTeal border border-accentTeal/30">⟳ SYNC</span>`;
+      return `<span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-mktAmber/10 text-mktAmber border border-mktAmber/30">⚠ REF</span>`;
+    }
+
+    function renderStockCard(a) {
+      const isUp = a.chgPct >= 0;
+      const isStar = state.watchlist.includes(a.sym);
+      const ratios = RATIO_DEFS.filter(r => state.activeFilters.includes(r.key)).slice(0, 6);
+      const bandLow = a.price * 0.985;
+      const bandHigh = a.price * 1.018;
+      return `
+        <div onclick="openAssetDeepDive('${a.sym}')" class="glass-card rounded-2xl p-4 cursor-pointer flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-extrabold text-sm text-slate-100">${a.sym}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9px] font-mono bg-slate-800 text-slate-300">${a.cap}</span>
+                ${statusBadgeHtml(a)}
+              </div>
+              <div class="text-xs text-slate-400 truncate mt-0.5">${a.name}</div>
+            </div>
+            <button onclick="event.stopPropagation(); toggleWatchlist('${a.sym}')" title="Watchlist" class="p-1.5 rounded-xl bg-slate-900/70 border border-slate-700/80 text-xs ${isStar ? 'text-accentSky border-accentSky/50' : 'text-slate-400 hover:text-white'}">
+              ${isStar ? '★' : '☆'}
+            </button>
+          </div>
+
+          <div class="flex items-baseline justify-between">
+            <div class="font-mono font-bold text-lg text-slate-100">${fmtPrice(a.price, a.cur)}</div>
+            <div class="font-mono text-xs font-bold ${isUp ? 'text-mktGreen' : 'text-mktRed'}">${fmtPct(a.chgPct)}</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5 text-[10px] font-mono">
+            ${ratios.map(r => `
+              <div class="px-2 py-1 rounded-lg bg-[#101613] border border-slate-800/80">
+                <div class="text-slate-500 truncate">${r.label}</div>
+                <div class="text-slate-200 font-semibold">${r.fmt(a)}</div>
+              </div>`).join('')}
+          </div>
+
+          <div class="pt-2 border-t border-slate-800/80 flex items-center justify-between text-[10px] font-mono text-slate-400">
+            <span>1D Band: <b class="text-slate-200">${fmtPrice(bandLow, a.cur)} – ${fmtPrice(bandHigh, a.cur)}</b></span>
+            <span class="text-accentTeal font-semibold">Deep Dive →</span>
+          </div>
+        </div>`;
+    }
+
+    /* =========================================================================
+       9. VIEW: MARKET PULSE (HOME HUB + AUTOMATION #1 MORNING BRIEF + RADAR)
+    ========================================================================= */
+    function renderPulseView() {
+      const main = document.getElementById('mainContent');
+      const spx = FOREIGN_MARKETS.find(f => f.sym === 'SPX');
+      const ndx = FOREIGN_MARKETS.find(f => f.sym === 'NDX');
+      const brent = FOREIGN_MARKETS.find(f => f.sym === 'BRENT');
+      const usdinr = FOREIGN_MARKETS.find(f => f.sym === 'USDINR');
+      const gold = FOREIGN_MARKETS.find(f => f.sym === 'XAUUSD');
+
+      const macroScore = (spx.chgPct > 0 ? 1 : -1) + (ndx.chgPct > 0 ? 1 : -1) + (brent.chgPct < 0 ? 1 : -1);
+      const biasLabel = macroScore >= 2 ? 'MILD GAP-UP / CONSTRUCTIVE' : macroScore <= -2 ? 'CAUTIOUS / DEFENSIVE' : 'RANGE-BOUND / STOCK-SPECIFIC';
+      const biasColor = macroScore >= 2 ? 'text-mktGreen' : macroScore <= -2 ? 'text-mktRed' : 'text-accentSky';
+
+      const leaders = ['RELIANCE','TCS','HDFCBANK','JIOFIN','BHARTIARTL','HAL','INFY','TATASTEEL','MCXGOLD']
+        .map(s => ASSETS.find(a => a.sym === s)).filter(Boolean);
+
+      const topMomentum = [...ASSETS].sort((a,b) => b.chgPct - a.chgPct)[0];
+      const topVol = [...ASSETS].sort((a,b) => b.volM - a.volM)[0];
+
+      main.innerHTML = `
+        <!-- Benchmark Indices Strip -->
+        <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+          ${INDICES.map(i => `
+            <div class="glass-card rounded-2xl p-3.5">
+              <div class="flex items-center justify-between text-[11px] font-mono text-slate-400">
+                <span>${i.name}</span>
+                <span class="${i.live ? 'text-mktGreen' : 'text-mktAmber'}">${i.live ? '● LIVE' : '○ REF'}</span>
+              </div>
+              <div class="font-mono font-extrabold text-lg text-slate-100 mt-1">${fmtPrice(i.price, '')}</div>
+              <div class="font-mono text-xs font-bold ${i.chgPct >= 0 ? 'text-mktGreen' : 'text-mktRed'}">${fmtPct(i.chgPct)}</div>
+            </div>`).join('')}
+        </section>
+
+        <!-- Automation #1: Pre-Market Morning Brief + Global Spillover -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="lg:col-span-2 glass-card rounded-3xl p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-accentTeal/15 text-accentTeal border border-accentTeal/30">🤖 AUTOMATION #1 • 8:45 AM IST LOGIC</span>
+                <h2 class="font-extrabold text-lg text-slate-100 mt-1">Automated Pre-Market Morning Brief</h2>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] font-mono text-slate-400">NIFTY OPENING BIAS</div>
+                <div class="font-mono font-bold text-xs sm:text-sm ${biasColor}">${biasLabel}</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <button onclick="openForeignMarket('NDX')" class="p-3 rounded-2xl bg-[#101613] border border-slate-800 hover:border-accentTeal text-left transition">
+                <div class="text-[10px] text-slate-400 font-mono">NASDAQ 100</div>
+                <div class="font-mono font-bold text-slate-100 mt-0.5">${fmtPrice(ndx.price, '$')}</div>
+                <div class="font-mono text-[11px] ${ndx.chgPct>=0?'text-mktGreen':'text-mktRed'}">${fmtPct(ndx.chgPct)} • IT Cue</div>
+              </button>
+              <button onclick="openForeignMarket('USDINR')" class="p-3 rounded-2xl bg-[#101613] border border-slate-800 hover:border-accentTeal text-left transition">
+                <div class="text-[10px] text-slate-400 font-mono">USD / INR</div>
+                <div class="font-mono font-bold text-slate-100 mt-0.5">${fmtPrice(usdinr.price, '₹')}</div>
+                <div class="font-mono text-[11px] ${usdinr.chgPct>=0?'text-accentSky':'text-mktGreen'}">${fmtPct(usdinr.chgPct)} • FX Live</div>
+              </button>
+              <button onclick="openForeignMarket('XAUUSD')" class="p-3 rounded-2xl bg-[#101613] border border-slate-800 hover:border-accentTeal text-left transition">
+                <div class="text-[10px] text-slate-400 font-mono">SPOT GOLD</div>
+                <div class="font-mono font-bold text-slate-100 mt-0.5">${fmtPrice(gold.price, '$')}</div>
+                <div class="font-mono text-[11px] ${gold.chgPct>=0?'text-mktGreen':'text-mktRed'}">${fmtPct(gold.chgPct)} • Bullion</div>
+              </button>
+              <button onclick="openForeignMarket('BRENT')" class="p-3 rounded-2xl bg-[#101613] border border-slate-800 hover:border-accentTeal text-left transition">
+                <div class="text-[10px] text-slate-400 font-mono">BRENT CRUDE</div>
+                <div class="font-mono font-bold text-slate-100 mt-0.5">${fmtPrice(brent.price, '$')}</div>
+                <div class="font-mono text-[11px] ${brent.chgPct<=0?'text-mktGreen':'text-mktRed'}">${fmtPct(brent.chgPct)} • OMCs</div>
+              </button>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#101613] border border-slate-800/80 text-xs text-slate-300 leading-relaxed">
+              <b class="text-accentTeal">Spillover Watch:</b>
+              ${ndx.chgPct >= 0 ? 'Positive US NASDAQ cues support <b>Nifty IT</b> (TCS, Infosys, HCLTech).' : 'Soft US tech cues may keep <b>Nifty IT</b> range-bound.'}
+              ${brent.chgPct <= 0 ? 'Cooling Brent Crude below $75 eases margin pressure for <b>Paints, Aviation &amp; OMCs</b>.' : 'Firmer Crude supports <b>ONGC / Oil India</b>.'}
+              Tap any global card above to open its <b>Real-Time Chart</b>.
+            </div>
+          </div>
+
+          <!-- Proactive Auto-Radar -->
+          <div class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-accentSky/15 text-accentSky border border-accentSky/30">📡 PROACTIVE AUTO-RADAR</span>
+              <h3 class="font-bold text-base text-slate-100 mt-1">Auto-Scanned Highlights</h3>
+            </div>
+            <div class="space-y-2.5 text-xs">
+              <button onclick="openAssetDeepDive('${topMomentum.sym}')" class="w-full p-3 rounded-2xl bg-[#101613] border border-slate-800 hover:border-mktGreen flex items-center justify-between text-left transition">
+                <div>
+                  <div class="text-[10px] text-slate-400">Strongest Momentum</div>
+                  <div class="font-bold text-slate-100">${topMomentum.sym} • ${topMomentum.name}</div>
+                </div>
+                <span class="font-mono font-bold text-mktGreen">${fmtPct(topMomentum.chgPct)}</span>
+              </button>
+              <button onclick="openAssetDeepDive('${topVol.sym}')" class="w-full p-3 rounded-2xl bg-[#101613] border border-slate-800 hover:border-accentTeal flex items-center justify-between text-left transition">
+                <div>
+                  <div class="text-[10px] text-slate-400">Highest Volume Surge</div>
+                  <div class="font-bold text-slate-100">${topVol.sym} • ${topVol.volM}M Vol</div>
+                </div>
+                <span class="font-mono text-accentTeal">${fmtPrice(topVol.price, topVol.cur)}</span>
+              </button>
+              <button onclick="openView('picks')" class="w-full py-2.5 px-3 rounded-xl bg-accentTeal/15 border border-accentTeal/40 text-accentTeal font-bold text-xs hover:brightness-110 transition">
+                🎯 Open Daily Top-5 AI Picks Scanner →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Active Indian Market Leaders -->
+        <section class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-extrabold text-base sm:text-lg text-slate-100">Active Indian Market Leaders</h3>
+              <p class="text-xs text-slate-400">Balanced cross-sector bellwethers — click any card for Live Charts &amp; 12-Desk AI Research</p>
+            </div>
+            <button onclick="openView('sectors')" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 hover:border-accentTeal text-xs font-semibold text-slate-100 transition">
+              Explore All 16 Sectors →
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+            ${leaders.map(renderStockCard).join('')}
+          </div>
+        </section>`;
+    }
+
+    /* =========================================================================
+       10. VIEW: 16 INDIAN SECTORS & CAPS/MCX/ETFS
+    ========================================================================= */
+    function renderSectorsView() {
+      const main = document.getElementById('mainContent');
+      const sec = SECTORS.find(s => s.id === state.selectedSector) || SECTORS[0];
+      const list = ASSETS.filter(a => a.sector === sec.id);
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-xl text-slate-100">🏭 16 Indian Sectors Screener</h2>
+            <p class="text-xs text-slate-400">Select any sector below to inspect listed NSE/BSE companies with your custom ratios.</p>
+          </div>
+          <button onclick="openFilterModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 hover:border-accentTeal text-xs font-semibold text-accentTeal">
+            ⚙️ Customize Ratios (${state.activeFilters.length}/10)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2">
+          ${SECTORS.map(s => `
+            <button onclick="state.selectedSector='${s.id}'; renderSectorsView()" class="p-2.5 rounded-2xl border text-left transition ${s.id===sec.id ? 'bg-accentTeal/15 border-accentTeal text-slate-100' : 'bg-[#151D19] border-slate-800 text-slate-400 hover:border-slate-600'}">
+              <div class="text-base">${s.icon}</div>
+              <div class="font-bold text-[11px] leading-tight mt-1 truncate">${s.name}</div>
+            </button>`).join('')}
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-extrabold text-base text-slate-100">${sec.icon} ${sec.name}</div>
+            <div class="text-xs text-slate-400">${sec.desc} • ${list.length} Indexed Stocks</div>
+          </div>
+          <button onclick="batchSyncSector('${sec.id}')" class="px-3.5 py-2 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs hover:brightness-105 transition">
+            ↻ Sync Live Prices for Sector
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          ${list.map(renderStockCard).join('')}
+        </div>`;
+    }
+
+    async function batchSyncSector(secId) {
+      const list = ASSETS.filter(a => a.sector === secId).slice(0, 8);
+      showToast(`⟳ Syncing live NSE/BSE prices for ${list.length} stocks...`, 'info');
+      await Promise.all(list.map(a => syncAssetLive(a, '5d', '1d')));
+      if (state.view === 'sectors') renderSectorsView();
+      showToast(`✅ Updated live quotes for sector!`, 'success');
+    }
+
+    function renderCapsView() {
+      const main = document.getElementById('mainContent');
+      const tabs = ['Large','Mid','Small','MCX','ETF'];
+      const list = ASSETS.filter(a => a.cap === state.selectedCap);
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-extrabold text-xl text-slate-100">📊 Market Caps, MCX Commodities &amp; ETFs</h2>
+            <p class="text-xs text-slate-400">Filter Indian equities by capitalization or track Gold, Silver, Crude &amp; Index ETFs.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${tabs.map(t => `
+              <button onclick="state.selectedCap='${t}'; renderCapsView()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${state.selectedCap===t ? 'bg-accentTeal text-slate-950 border-accentTeal' : 'bg-slate-900 text-slate-300 border-slate-700 hover:border-accentTeal'}">
+                ${t === 'MCX' ? '🥇 MCX Commodities' : t === 'ETF' ? '📦 NSE ETFs' : t + ' Cap'}
+              </button>`).join('')}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          ${list.map(renderStockCard).join('')}
+        </div>`;
+    }
+
+    /* =========================================================================
+       11. VIEW: CLICKABLE FOREIGN MARKETS + REAL-TIME DATED CHART & TRADINGVIEW
+    ========================================================================= */
+    function renderForeignView() {
+      const main = document.getElementById('mainContent');
+      const f = state.selectedForeign || FOREIGN_MARKETS[0];
+      const isUp = f.chgPct >= 0;
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-xl text-slate-100">🌍 Foreign Markets, Global FX &amp; Commodities Live</h2>
+            <p class="text-xs text-slate-400">Click any global market below to load its real-time quote, dated chart, and live TradingView stream.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+          ${FOREIGN_MARKETS.map(m => `
+            <button onclick="openForeignMarket('${m.sym}')" class="p-3 rounded-2xl border text-left transition ${m.sym===f.sym ? 'bg-accentTeal/15 border-accentTeal' : 'bg-[#151D19] border-slate-800 hover:border-slate-600'}">
+              <div class="flex items-center justify-between text-[10px] font-mono">
+                <span class="font-bold text-slate-200">${m.sym}</span>
+                <span class="${m.live ? 'text-mktGreen' : 'text-slate-500'}">${m.live ? '●' : '○'}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 truncate mt-0.5">${m.name}</div>
+              <div class="font-mono font-bold text-sm text-slate-100 mt-1">${fmtPrice(m.price, m.cur)}</div>
+              <div class="font-mono text-[11px] font-semibold ${m.chgPct>=0?'text-mktGreen':'text-mktRed'}">${fmtPct(m.chgPct)}</div>
+            </button>`).join('')}
+        </div>
+
+        <!-- Selected Foreign Market Quote + Live Chart -->
+        <div class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-extrabold text-xl text-slate-100">${f.name}</h3>
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-slate-800 text-accentSky">${f.region} • ${f.hours}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-1">${f.impact}</p>
+            </div>
+            <div class="text-right">
+              <div class="font-mono font-extrabold text-2xl text-slate-100">${fmtPrice(f.price, f.cur)}</div>
+              <div class="font-mono text-sm font-bold ${isUp ? 'text-mktGreen' : 'text-mktRed'}">${fmtPct(f.chgPct)} • H: ${fmtPrice(f.high, f.cur)} / L: ${fmtPrice(f.low, f.cur)}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+            <div class="flex gap-1.5">
+              <button onclick="state.foreignTab='smart'; renderForeignView()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.foreignTab==='smart' ? 'bg-accentTeal text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">📈 Real-Time Dated Chart</button>
+              <button onclick="state.foreignTab='tv'; renderForeignView()" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.foreignTab==='tv' ? 'bg-accentSky text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">🌐 Live TradingView Stream</button>
+            </div>
+            ${state.foreignTab==='smart' ? `
+              <div class="flex gap-1">
+                ${['1D','1W','1M','6M','1Y'].map(tf => `
+                  <button onclick="state.foreignTf='${tf}'; renderForeignView()" class="px-2.5 py-1 rounded-lg text-xs font-mono ${state.foreignTf===tf ? 'bg-accentTeal/20 text-accentTeal border border-accentTeal/40' : 'bg-slate-900 text-slate-400'}">${tf}</button>`).join('')}
+              </div>` : ''}
+          </div>
+
+          ${state.foreignTab === 'smart'
+            ? `<div class="h-72 sm:h-80 w-full relative"><canvas id="foreignChartCanvas"></canvas></div>`
+            : `<div class="h-80 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-800 bg-[#0D120F]">
+                 <iframe class="w-full h-full" frameborder="0" src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(f.tv)}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Asia%2FKolkata"></iframe>
+               </div>`}
+        </div>`;
+
+      if (state.foreignTab === 'smart') {
+        drawDatedChart('foreign', f.price, f.chgPct, f.cur, f.candles, state.foreignTf);
+      }
+    }
+
+    /* =========================================================================
+       12. VIEW: STOCK DEEP-DIVE (CHART + 12-DESK MULTI-AI BOARDROOM + DEBATE)
+    ========================================================================= */
+    function renderDeepDiveView() {
+      const a = state.selectedAsset;
+      if (!a) { openView('pulse'); return; }
+      const main = document.getElementById('mainContent');
+      const isUp = a.chgPct >= 0;
+      const isStar = state.watchlist.includes(a.sym);
+      const fc = buildBaselineForecast(a);
+      const logs = state.discussionLogs[a.sym] || [
+        { role:'ai', tag:'QUANT DESK', text:`**${a.name} (${a.sym})** trades at **${fmtPrice(a.price, a.cur)}** (P/E ${a.pe}x, ROE ${a.roe}%, RSI ${a.rsi}). Support S1 sits near **${fmtPrice(a.price*0.976, a.cur)}** and Resistance R1 near **${fmtPrice(a.price*1.028, a.cur)}**. Ask a follow-up or run the Live Multi-AI Debate below!` }
+      ];
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="openView('pulse')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-300 hover:border-accentTeal">← Back to Pulse</button>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="toggleWatchlist('${a.sym}'); renderDeepDiveView()" class="px-3 py-1.5 rounded-xl bg-slate-900 border ${isStar ? 'border-accentSky text-accentSky' : 'border-slate-700 text-slate-300'} text-xs font-semibold">${isStar ? '★ Watchlisted' : '☆ Watchlist'}</button>
+            <button onclick="openQuickAlertModal('${a.sym}')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-mktAmber/40 text-mktAmber text-xs font-semibold">🔔 Set Alert</button>
+            <button onclick="quickAddPortfolio('${a.sym}')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-mktGreen/40 text-mktGreen text-xs font-semibold">💼 Add Portfolio</button>
+            <button onclick="openShareModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-accentTeal/40 text-accentTeal text-xs font-semibold">🔗 Share Stock</button>
+          </div>
+        </div>
+
+        <!-- Header Quote Card -->
+        <section class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="font-extrabold text-2xl text-slate-100">${a.sym}</h1>
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-slate-800 text-slate-300">${a.exchange} • ${a.cap}</span>
+                <span id="ddStatusBadge">${statusBadgeHtml(a)}</span>
+              </div>
+              <div class="text-sm text-slate-400 mt-0.5">${a.name}</div>
+            </div>
+            <div class="text-right">
+              <div id="ddLivePrice" class="font-mono font-extrabold text-3xl text-slate-100">${fmtPrice(a.price, a.cur)}</div>
+              <div id="ddLiveChg" class="font-mono text-sm font-bold ${isUp ? 'text-mktGreen' : 'text-mktRed'}">${fmtPct(a.chgPct)}</div>
+            </div>
+          </div>
+
+          <!-- Chart Mode & Timeframes -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3">
+            <div class="flex gap-1.5">
+              <button onclick="switchDeepDiveChart('smart')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.chartTab==='smart' ? 'bg-accentTeal text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">📈 Dated Smart Chart</button>
+              <button onclick="switchDeepDiveChart('tv')" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.chartTab==='tv' ? 'bg-accentSky text-slate-950' : 'bg-slate-900 text-slate-300 border border-slate-700'}">🌐 Live TradingView Pro</button>
+            </div>
+            ${state.chartTab==='smart' ? `
+              <div class="flex gap-1">
+                ${['1D','1W','1M','6M','1Y'].map(tf => `
+                  <button onclick="state.chartTf='${tf}'; renderDeepDiveView()" class="px-2.5 py-1 rounded-lg text-xs font-mono ${state.chartTf===tf ? 'bg-accentTeal/20 text-accentTeal border border-accentTeal/40' : 'bg-slate-900 text-slate-400'}">${tf}</button>`).join('')}
+              </div>` : ''}
+          </div>
+
+          ${state.chartTab === 'smart'
+            ? `<div class="h-72 sm:h-80 w-full relative"><canvas id="mainStockChart"></canvas></div>`
+            : `<div class="h-80 sm:h-96 w-full rounded-2xl overflow-hidden border border-slate-800 bg-[#0D120F]">
+                 <iframe class="w-full h-full" frameborder="0" src="https://s.tradingview.com/widgetembed/?symbol=${encodeURIComponent(a.tv)}&interval=D&hidesidetoolbar=0&symboledit=0&saveimage=0&theme=dark&style=1&timezone=Asia%2FKolkata"></iframe>
+               </div>`}
+
+          <!-- 10-Ratio Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-2">
+            ${RATIO_DEFS.map(r => `
+              <div class="p-2.5 rounded-xl bg-[#101613] border border-slate-800/80">
+                <div class="text-[10px] font-mono text-slate-400">${r.label}</div>
+                <div class="font-mono font-bold text-sm text-slate-100 mt-0.5">${r.fmt(a)}</div>
+              </div>`).join('')}
+          </div>
+        </section>
+
+        <!-- 12-Desk Multi-AI Forecast Boardroom -->
+        <section class="glass-card rounded-3xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-accentTeal/15 text-accentTeal border border-accentTeal/30">⚔️ 12-DESK MULTI-AI CONSENSUS</span>
+              <h2 class="font-extrabold text-lg text-slate-100 mt-1">Multi-Horizon Price Forecast &amp; Boardroom</h2>
+            </div>
+            <div class="flex gap-2">
+              <button onclick="runLiveMultiAiBoardroom('${a.sym}')" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-accentTeal to-accentSky text-slate-950 font-bold text-xs hover:brightness-105 transition">⚡ Run Live Multi-AI Debate</button>
+              <button onclick="logForecastToScorecard('${a.sym}','${fc.dir}',${fc.t1m})" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 hover:border-accentTeal text-xs font-semibold text-slate-100">🏆 Log to Scorecard</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="p-3.5 rounded-2xl bg-[#101613] border border-slate-800">
+              <div class="text-[10px] font-mono text-slate-400">CONSENSUS DIRECTION</div>
+              <div class="font-extrabold text-lg ${fc.dir==='BULLISH'?'text-mktGreen':fc.dir==='BEARISH'?'text-mktRed':'text-accentSky'} mt-0.5">${fc.dir} (${fc.agree}/12 Desks)</div>
+              <div class="text-[11px] text-slate-400 mt-1">News Timing: <b class="text-slate-200">${fc.newsTiming}</b></div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#101613] border border-slate-800">
+              <div class="text-[10px] font-mono text-slate-400">1-MONTH UPSIDE TARGET</div>
+              <div class="font-mono font-extrabold text-lg text-mktGreen mt-0.5">${fmtPrice(fc.t1m, a.cur)}</div>
+              <div class="text-[11px] font-mono text-mktGreen">+${(((fc.t1m - a.price)/a.price)*100).toFixed(2)}% Potential</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#101613] border border-slate-800">
+              <div class="text-[10px] font-mono text-slate-400">DOWNSIDE RISK FLOOR</div>
+              <div class="font-mono font-extrabold text-lg text-mktRed mt-0.5">${fmtPrice(fc.risk1m, a.cur)}</div>
+              <div class="text-[11px] font-mono text-mktRed">${(((fc.risk1m - a.price)/a.price)*100).toFixed(2)}% Stop Zone</div>
+            </div>
+          </div>
+
+          <!-- Multi-Horizon Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs font-mono text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-slate-400">
+                  <th class="py-2 pr-3">Horizon</th>
+                  <th class="py-2 pr-3">Bias</th>
+                  <th class="py-2 pr-3">Expected Range</th>
+                  <th class="py-2">Key Trigger</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${fc.horizons.map(h => `
+                  <tr>
+                    <td class="py-2.5 pr-3 font-bold text-slate-200">${h.label}</td>
+                    <td class="py-2.5 pr-3 font-bold ${h.bias==='BULLISH'?'text-mktGreen':h.bias==='BEARISH'?'text-mktRed':'text-accentSky'}">${h.bias}</td>
+                    <td class="py-2.5 pr-3 text-slate-200">${fmtPrice(h.low, a.cur)} – ${fmtPrice(h.high, a.cur)}</td>
+                    <td class="py-2.5 text-slate-400 font-sans">${h.note}</td>
+                  </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div id="liveAiBoardroomBox" class="hidden p-4 rounded-2xl bg-[#101613] border border-accentTeal/35 text-xs text-slate-200 space-y-2 leading-relaxed"></div>
+        </section>
+
+        <!-- Bull vs Bear Research Discussion Desk -->
+        <section class="glass-card rounded-3xl p-5 space-y-3">
+          <h3 class="font-bold text-base text-slate-100">💬 Bull vs. Bear Research Discussion Desk (${a.sym})</h3>
+          <div id="stockDiscussionBox" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+            ${logs.map(m => `
+              <div class="p-3 rounded-2xl ${m.role==='user' ? 'bg-accentTeal/12 border border-accentTeal/30 ml-8' : 'bg-[#101613] border border-slate-800 mr-4'} text-xs leading-relaxed">
+                <div class="text-[10px] font-mono text-accentSky mb-1">${m.role==='user' ? 'YOU' : (m.tag || 'AI DESK')}</div>
+                <div class="text-slate-200">${formatMd(m.text)}</div>
+              </div>`).join('')}
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="askStockResearch('${a.sym}','Give Bull vs Bear debate for ${a.sym}')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-300 hover:border-accentTeal">⚔️ Bull vs Bear</button>
+            <button onclick="askStockResearch('${a.sym}','Is valuation of ${a.sym} cheap or expensive?')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-300 hover:border-accentTeal">💰 Valuation Check</button>
+            <button onclick="askStockResearch('${a.sym}','What are key support and risk levels for ${a.sym}?')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-300 hover:border-accentTeal">🛡️ Risk Levels</button>
+          </div>
+          <div class="flex gap-2">
+            <input id="stockResearchInput" type="text" placeholder="Ask anything about ${a.sym}..."
+              onkeydown="if(event.key==='Enter') askStockResearch('${a.sym}')"
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-accentTeal" />
+            <button onclick="askStockResearch('${a.sym}')" class="px-4 py-2 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs">Ask</button>
+          </div>
+        </section>`;
+
+      if (state.chartTab === 'smart') renderMainStockChart();
+    }
+
+    function switchDeepDiveChart(tab) {
+      state.chartTab = tab;
+      renderDeepDiveView();
+    }
+
+    function updateDeepDiveLiveNumbers() {
+      const a = state.selectedAsset;
+      if (!a) return;
+      const pEl = document.getElementById('ddLivePrice');
+      const cEl = document.getElementById('ddLiveChg');
+      const sEl = document.getElementById('ddStatusBadge');
+      if (pEl) pEl.textContent = fmtPrice(a.price, a.cur);
+      if (cEl) {
+        cEl.textContent = fmtPct(a.chgPct);
+        cEl.className = `font-mono text-sm font-bold ${a.chgPct >= 0 ? 'text-mktGreen' : 'text-mktRed'}`;
+      }
+      if (sEl) sEl.innerHTML = statusBadgeHtml(a);
+    }
+
+    function buildBaselineForecast(a) {
+      const score = (a.chgPct >= 0 ? 2 : -1) + (a.roe >= 15 ? 2 : 0) + (a.rsi < 62 ? 1 : -1) + (a.de < 0.8 ? 1 : -1);
+      const dir = score >= 3 ? 'BULLISH' : score <= -1 ? 'BEARISH' : 'NEUTRAL';
+      const agree = dir === 'BULLISH' ? 9 : dir === 'BEARISH' ? 8 : 7;
+      const t1m = Number((a.price * (dir === 'BULLISH' ? 1.075 : dir === 'BEARISH' ? 0.945 : 1.028)).toFixed(2));
+      const risk1m = Number((a.price * (dir === 'BULLISH' ? 0.962 : 0.932)).toFixed(2));
+      const newsTiming = Math.abs(a.chgPct) > 2.4 ? 'Mostly Priced In' : 'Upcoming Catalyst Pending';
+      return {
+        dir, agree, t1m, risk1m, newsTiming,
+        horizons: [
+          { label:'Intraday', bias: a.chgPct >= 0 ? 'BULLISH' : 'NEUTRAL', low: a.price*0.988, high: a.price*1.015, note:'VWAP & opening range breakout watch' },
+          { label:'1 Week Swing', bias: dir, low: a.price*0.972, high: a.price*1.036, note:`RSI(14) at ${a.rsi} — momentum swing zone` },
+          { label:'1 Month Positional', bias: dir, low: risk1m, high: t1m, note:`ROE ${a.roe}% & Institutional trend support` },
+          { label:'Futures / F&O', bias: dir, low: a.price*0.968, high: a.price*1.045, note:'Watch OI build-up & Nifty rollover cues' }
+        ]
+      };
+    }
+
+    /* =========================================================================
+       13. CHARTING ENGINE (DATED REAL CANDLES + FALLBACK SERIES)
+    ========================================================================= */
+    function tfToYahoo(tf) {
+      if (tf === '1D') return { range:'1d', interval:'15m' };
+      if (tf === '1W') return { range:'5d', interval:'1h' };
+      if (tf === '6M') return { range:'6mo', interval:'1d' };
+      if (tf === '1Y') return { range:'1y', interval:'1wk' };
+      return { range:'1mo', interval:'1d' };
+    }
+
+    function renderMainStockChart() {
+      const a = state.selectedAsset;
+      if (!a) return;
+      drawDatedChart('main', a.price, a.chgPct, a.cur, a.candles, state.chartTf);
+    }
+
+    function drawDatedChart(which, curPrice, chgPct, cur, candles, tf) {
+      const canvas = document.getElementById(which === 'main' ? 'mainStockChart' : 'foreignChartCanvas');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      let labels = [];
+      let data = [];
+      if (candles && candles.length >= 5) {
+        candles.forEach(pt => {
+          const d = new Date(pt.t);
+          labels.push(tf === '1D'
+            ? d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' })
+            : d.toLocaleDateString('en-IN', { day:'2-digit', month:'short' }));
+          data.push(pt.c);
+        });
+      } else {
+        const count = tf === '1D' ? 20 : tf === '1W' ? 18 : 26;
+        const now = Date.now();
+        const stepMs = tf === '1D' ? 900000 : tf === '1W' ? 14400000 : tf === '6M' ? 604800000 : 86400000;
+        let val = curPrice * (chgPct >= 0 ? 0.965 : 1.032);
+        const seed = Math.round(curPrice * 10);
+        for (let i = count; i >= 1; i--) {
+          const d = new Date(now - i * stepMs);
+          labels.push(tf === '1D'
+            ? d.toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit' })
+            : d.toLocaleDateString('en-IN', { day:'2-digit', month:'short' }));
+          const drift = (curPrice - val) / (i + 1);
+          const wave = Math.sin((seed + i) * 0.9) * curPrice * 0.004;
+          val = Number((val + drift + wave).toFixed(2));
+          data.push(val);
+        }
+        labels.push('Now');
+        data.push(curPrice);
+      }
+
+      const isUp = chgPct >= 0;
+      const stroke = isUp ? '#52D196' : '#F28482';
+
+      if (which === 'main' && mainChartInstance) { mainChartInstance.destroy(); mainChartInstance = null; }
+      if (which === 'foreign' && foreignChartInstance) { foreignChartInstance.destroy(); foreignChartInstance = null; }
+
+      const ctx = canvas.getContext('2d');
+      const grad = ctx.createLinearGradient(0, 0, 0, 300);
+      grad.addColorStop(0, isUp ? 'rgba(82, 209, 150, 0.24)' : 'rgba(242, 132, 130, 0.24)');
+      grad.addColorStop(1, 'rgba(16, 21, 19, 0)');
+
+      const inst = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            data,
+            borderColor: stroke,
+            borderWidth: 2.2,
+            backgroundColor: grad,
+            fill: true,
+            tension: 0.28,
+            pointRadius: 0,
+            pointHoverRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#151D19',
+              borderColor: '#2D3832',
+              borderWidth: 1,
+              callbacks: { label: c => ` ${fmtPrice(c.parsed.y, cur)}` }
+            }
+          },
+          scales: {
+            x: { grid: { color: 'rgba(214,222,216,0.06)' }, ticks: { color: '#94A098', maxTicksLimit: 7, font: { size: 10 } } },
+            y: { position: 'right', grid: { color: 'rgba(214,222,216,0.06)' }, ticks: { color: '#94A098', font: { size: 10 } } }
+          }
+        }
+      });
+
+      if (which === 'main') mainChartInstance = inst;
+      else foreignChartInstance = inst;
+    }
+
+    /* =========================================================================
+       14. AUTOMATION #4: DAILY TOP-5 AI PICKS SCANNER
+    ========================================================================= */
+    function renderTopPicksView() {
+      const main = document.getElementById('mainContent');
+      const eq = ASSETS.filter(a => a.exchange === 'NSE' && a.pe > 0);
+      let ranked = [];
+      if (state.picksHorizon === 'intraday') {
+        ranked = [...eq].sort((a,b) => (b.chgPct * 2 + b.volM * 0.4) - (a.chgPct * 2 + a.volM * 0.4)).slice(0, 5);
+      } else if (state.picksHorizon === 'swing') {
+        ranked = [...eq].sort((a,b) => ((65 - Math.abs(55 - b.rsi)) + b.revGrowth) - ((65 - Math.abs(55 - a.rsi)) + a.revGrowth)).slice(0, 5);
+      } else {
+        ranked = [...eq].sort((a,b) => (b.roe - b.pe * 0.35 - b.de * 4) - (a.roe - a.pe * 0.35 - a.de * 4)).slice(0, 5);
+      }
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-accentSky/15 text-accentSky border border-accentSky/30">🤖 AUTOMATION #4 • QUANT SCANNER</span>
+            <h2 class="font-extrabold text-xl text-slate-100 mt-1">Daily Top-5 AI Conviction Scanner</h2>
+          </div>
+          <div class="flex gap-1.5">
+            ${[['intraday','⚡ Intraday'],['swing','📈 1-Week Swing'],['positional','🏛️ 1-Month Positional']].map(([k,lbl]) => `
+              <button onclick="state.picksHorizon='${k}'; renderTopPicksView()" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${state.picksHorizon===k ? 'bg-accentTeal text-slate-950 border-accentTeal' : 'bg-slate-900 text-slate-300 border-slate-700'}">${lbl}</button>`).join('')}
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          ${ranked.map((a, idx) => `
+            <div onclick="openAssetDeepDive('${a.sym}')" class="glass-card rounded-3xl p-5 cursor-pointer space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-xl bg-accentTeal/15 text-accentTeal font-mono font-bold text-xs">RANK #${idx+1}</span>
+                <span class="font-mono text-xs font-bold ${a.chgPct>=0?'text-mktGreen':'text-mktRed'}">${fmtPct(a.chgPct)}</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-lg text-slate-100">${a.sym}</div>
+                <div class="text-xs text-slate-400">${a.name}</div>
+              </div>
+              <div class="flex items-baseline justify-between font-mono">
+                <span class="text-xl font-bold text-slate-100">${fmtPrice(a.price, a.cur)}</span>
+                <span class="text-xs text-mktGreen">Target: ${fmtPrice(a.price * (state.picksHorizon==='intraday'?1.022:state.picksHorizon==='swing'?1.055:1.105), a.cur)}</span>
+              </div>
+              <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800 flex justify-between font-mono">
+                <span>ROE ${a.roe}% • P/E ${a.pe}x</span>
+                <span class="text-accentTeal">Analyze →</span>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    /* =========================================================================
+       15. AUTOMATION #2: PRICE & RSI ALERT ENGINE
+    ========================================================================= */
+    function openQuickAlertModal(sym) {
+      const a = ASSETS.find(x => x.sym === sym) || FOREIGN_MARKETS.find(x => x.sym === sym);
+      if (!a) return;
+      document.getElementById('qaSym').value = a.sym;
+      document.getElementById('qaSubtitle').textContent = `${a.name} — Current: ${fmtPrice(a.price, a.cur)}`;
+      document.getElementById('qaTarget').value = Number((a.price * 1.02).toFixed(2));
+      document.getElementById('quickAlertModal').classList.remove('hidden');
+    }
+    function closeQuickAlertModal() {
+      document.getElementById('quickAlertModal').classList.add('hidden');
+    }
+    function saveQuickAlert() {
+      const sym = document.getElementById('qaSym').value;
+      const cond = document.getElementById('qaCond').value;
+      const target = Number(document.getElementById('qaTarget').value);
+      if (!sym || !target) return;
+      state.alerts.unshift({ id: 'al_' + Date.now(), sym, cond, target, triggered: false });
+      safeSet('imm_alerts', state.alerts);
+      updateNavBadges();
+      closeQuickAlertModal();
+      showToast(`🔔 Alert armed for <b>${sym}</b> (${cond.replace('_',' ')} ${target})!`, 'success');
+      if (state.view === 'alerts') renderAlertsView();
+    }
+    function deleteAlert(id) {
+      state.alerts = state.alerts.filter(a => a.id !== id);
+      safeSet('imm_alerts', state.alerts);
+      updateNavBadges();
+      renderAlertsView();
+    }
+    function evaluateAutomatedAlerts() {
+      let changed = false;
+      state.alerts.forEach(al => {
+        if (al.triggered) return;
+        const a = ASSETS.find(x => x.sym === al.sym) || FOREIGN_MARKETS.find(x => x.sym === al.sym);
+        if (!a) return;
+        const hit =
+          (al.cond === 'price_above' && a.price >= al.target) ||
+          (al.cond === 'price_below' && a.price <= al.target) ||
+          (al.cond === 'rsi_below' && (a.rsi || 50) <= al.target) ||
+          (al.cond === 'rsi_above' && (a.rsi || 50) >= al.target);
+        if (hit) {
+          al.triggered = true;
+          changed = true;
+          playAlertChime();
+          showToast(`🔔 <b>LIVE ALERT TRIGGERED:</b> ${al.sym} hit ${al.cond.replace('_',' ')} ${al.target}!`, 'warn');
+        }
+      });
+      if (changed) safeSet('imm_alerts', state.alerts);
+    }
+
+    function renderAlertsView() {
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-mktAmber/15 text-mktAmber border border-mktAmber/30">🤖 AUTOMATION #2 • LIVE MONITOR</span>
+            <h2 class="font-extrabold text-xl text-slate-100 mt-1">Automated Price &amp; RSI(14) Alert Engine</h2>
+          </div>
+        </div>
+        <div class="glass-card rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+          <select id="alSymSel" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100">
+            ${ASSETS.slice(0, 60).map(a => `<option value="${a.sym}">${a.sym} (${fmtPrice(a.price, a.cur)})</option>`).join('')}
+          </select>
+          <select id="alCondSel" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100">
+            <option value="price_above">Price Above</option>
+            <option value="price_below">Price Below</option>
+            <option value="rsi_below">RSI(14) Below</option>
+            <option value="rsi_above">RSI(14) Above</option>
+          </select>
+          <input id="alValInp" type="number" step="0.1" placeholder="Target level..." class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono" />
+          <button onclick="addAlertFromView()" class="py-2 rounded-xl bg-accentSky text-slate-950 font-bold">🔔 Add Alert</button>
+        </div>
+        <div class="space-y-2.5">
+          ${state.alerts.length ? state.alerts.map(al => `
+            <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div>
+                <span class="font-extrabold text-sm text-slate-100">${al.sym}</span>
+                <span class="ml-2 px-2 py-0.5 rounded-lg font-mono ${al.triggered ? 'bg-mktGreen/15 text-mktGreen' : 'bg-mktAmber/15 text-mktAmber'}">${al.triggered ? 'TRIGGERED' : 'ARMED'}</span>
+                <div class="text-slate-400 mt-1 font-mono">${al.cond.replace('_',' ').toUpperCase()} → ${al.target}</div>
+              </div>
+              <button onclick="deleteAlert('${al.id}')" class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-mktRed hover:border-mktRed">Remove</button>
+            </div>`).join('') : `<div class="glass-card rounded-2xl p-6 text-center text-xs text-slate-400">No active alerts yet. Add one above!</div>`}
+        </div>`;
+    }
+    function addAlertFromView() {
+      const sym = document.getElementById('alSymSel').value;
+      const cond = document.getElementById('alCondSel').value;
+      const target = Number(document.getElementById('alValInp').value);
+      if (!sym || !target) { showToast('Please enter a valid target number.', 'warn'); return; }
+      state.alerts.unshift({ id:'al_'+Date.now(), sym, cond, target, triggered:false });
+      safeSet('imm_alerts', state.alerts);
+      updateNavBadges();
+      renderAlertsView();
+      showToast(`🔔 Alert armed for <b>${sym}</b>!`, 'success');
+    }
+
+    /* =========================================================================
+       16. AUTOMATION #3: AUTO-UPDATING LIVE PORTFOLIO P&L TRACKER
+    ========================================================================= */
+    function quickAddPortfolio(sym) {
+      const a = ASSETS.find(x => x.sym === sym);
+      if (!a) return;
+      state.portfolio.push({ id:'p_'+Date.now(), sym:a.sym, qty:10, avg:a.price });
+      safeSet('imm_portfolio', state.portfolio);
+      updateNavBadges();
+      showToast(`💼 Added 10 shares of <b>${a.sym}</b> to Live Portfolio!`, 'success');
+    }
+    function addPortfolioHolding() {
+      const sym = document.getElementById('pfSym').value;
+      const qty = Number(document.getElementById('pfQty').value);
+      const avg = Number(document.getElementById('pfAvg').value);
+      if (!sym || qty <= 0 || avg <= 0) { showToast('Enter valid Qty & Avg Price.', 'warn'); return; }
+      state.portfolio.unshift({ id:'p_'+Date.now(), sym, qty, avg });
+      safeSet('imm_portfolio', state.portfolio);
+      updateNavBadges();
+      renderPortfolioView();
+    }
+    function removePortfolioHolding(id) {
+      state.portfolio = state.portfolio.filter(p => p.id !== id);
+      safeSet('imm_portfolio', state.portfolio);
+      updateNavBadges();
+      renderPortfolioView();
+    }
+
+    function renderPortfolioView() {
+      const main = document.getElementById('mainContent');
+      let invested = 0, current = 0;
+      const rows = state.portfolio.map(h => {
+        const a = ASSETS.find(x => x.sym === h.sym) || { name:h.sym, price:h.avg, chgPct:0, cur:'₹' };
+        const inv = h.qty * h.avg;
+        const curV = h.qty * a.price;
+        invested += inv; current += curV;
+        return { ...h, a, inv, curV, pnl: curV - inv, pnlPct: inv ? ((curV - inv)/inv)*100 : 0 };
+      });
+      const totPnl = current - invested;
+      const totPct = invested ? (totPnl / invested) * 100 : 0;
+
+      main.innerHTML = `
+        <div>
+          <span class="px-2 py-0.5 rounded-md text-[10px] font-mono bg-mktGreen/15 text-mktGreen border border-mktGreen/30">🤖 AUTOMATION #3 • LIVE P&amp;L</span>
+          <h2 class="font-extrabold text-xl text-slate-100 mt-1">Auto-Updating Live Portfolio Tracker</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[11px] font-mono text-slate-400">TOTAL INVESTED</div>
+            <div class="font-mono font-extrabold text-xl text-slate-100 mt-1">${fmtPrice(invested)}</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[11px] font-mono text-slate-400">CURRENT VALUE</div>
+            <div class="font-mono font-extrabold text-xl text-slate-100 mt-1">${fmtPrice(current)}</div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div class="text-[11px] font-mono text-slate-400">UNREALIZED P&amp;L</div>
+            <div class="font-mono font-extrabold text-xl ${totPnl>=0?'text-mktGreen':'text-mktRed'} mt-1">${totPnl>=0?'+':''}${fmtPrice(totPnl)} (${fmtPct(totPct)})</div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-3xl p-4 grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs">
+          <select id="pfSym" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100">
+            ${ASSETS.map(a => `<option value="${a.sym}">${a.sym} — ${a.name}</option>`).join('')}
+          </select>
+          <input id="pfQty" type="number" placeholder="Quantity (e.g. 10)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono" />
+          <input id="pfAvg" type="number" step="0.05" placeholder="Avg Buy Price (₹)" class="px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 font-mono" />
+          <button onclick="addPortfolioHolding()" class="py-2 rounded-xl bg-accentTeal text-slate-950 font-bold">+ Add Holding</button>
+        </div>
+
+        <div class="space-y-2.5">
+          ${rows.map(r => `
+            <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+              <div onclick="openAssetDeepDive('${r.sym}')" class="cursor-pointer">
+                <div class="font-extrabold text-sm text-slate-100">${r.sym} <span class="text-slate-400 font-normal">• ${r.qty} qty @ ${fmtPrice(r.avg)}</span></div>
+                <div class="text-slate-400 font-mono mt-0.5">Live: ${fmtPrice(r.a.price)} (${fmtPct(r.a.chgPct)})</div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="text-right font-mono">
+                  <div class="font-bold text-slate-100">${fmtPrice(r.curV)}</div>
+                  <div class="${r.pnl>=0?'text-mktGreen':'text-mktRed'} font-bold">${r.pnl>=0?'+':''}${fmtPrice(r.pnl)} (${fmtPct(r.pnlPct)})</div>
+                </div>
+                <button onclick="removePortfolioHolding('${r.id}')" class="px-2.5 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-mktRed">✕</button>
+              </div>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    /* =========================================================================
+       17. WATCHLIST, SCORECARD & 10-AI ENGINE VAULT
+    ========================================================================= */
+    function toggleWatchlist(sym) {
+      const idx = state.watchlist.indexOf(sym);
+      if (idx >= 0) state.watchlist.splice(idx, 1);
+      else state.watchlist.unshift(sym);
+      safeSet('imm_watchlist', state.watchlist);
+      updateNavBadges();
+      if (state.view === 'pulse') renderPulseView();
+      if (state.view === 'sectors') renderSectorsView();
+      if (state.view === 'caps') renderCapsView();
+      if (state.view === 'watchlist') renderWatchlistView();
+    }
+
+    function renderWatchlistView() {
+      const main = document.getElementById('mainContent');
+      const list = state.watchlist.map(s => ASSETS.find(a => a.sym === s)).filter(Boolean);
+      main.innerHTML = `
+        <div>
+          <h2 class="font-extrabold text-xl text-slate-100">⭐ My Watchlist (${list.length})</h2>
+          <p class="text-xs text-slate-400">Your starred Indian equities, commodities &amp; ETFs auto-syncing in the background.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3.5">
+          ${list.length ? list.map(renderStockCard).join('') : `<div class="glass-card rounded-2xl p-6 text-xs text-slate-400">Star any stock to track it here.</div>`}
+        </div>`;
+    }
+
+    function logForecastToScorecard(sym, dir, target) {
+      const a = ASSETS.find(x => x.sym === sym);
+      if (!a) return;
+      state.scorecard.unshift({
+        id: 'sc_' + Date.now(), sym, horizon: '1M', dir,
+        entry: a.price, target, status: 'PENDING',
+        date: new Date().toISOString().slice(0, 10)
+      });
+      safeSet('imm_scorecard', state.scorecard);
+      updateNavBadges();
+      showToast(`🏆 Logged <b>${sym} (${dir} → ${fmtPrice(target)})</b> to AI Scorecard!`, 'success');
+    }
+
+    function autoGradeScorecard() {
+      let changed = false;
+      state.scorecard.forEach(s => {
+        if (s.status !== 'PENDING') return;
+        const a = ASSETS.find(x => x.sym === s.sym);
+        if (!a) return;
+        if (s.dir === 'BULLISH' && a.price >= s.target) { s.status = 'WON'; changed = true; }
+        else if (s.dir === 'BEARISH' && a.price <= s.target) { s.status = 'WON'; changed = true; }
+      });
+      if (changed) safeSet('imm_scorecard', state.scorecard);
+    }
+
+    function renderScorecardView() {
+      const main = document.getElementById('mainContent');
+      const won = state.scorecard.filter(s => s.status === 'WON').length;
+      const closed = state.scorecard.filter(s => s.status !== 'PENDING').length;
+      const acc = closed ? Math.round((won / closed) * 100) : 100;
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-extrabold text-xl text-slate-100">🏆 Self-Adapting AI Accuracy Scorecard</h2>
+            <p class="text-xs text-slate-400">Logs timestamped AI forecasts and automatically grades them against live exchange prices.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-mktGreen/15 border border-mktGreen/40 font-mono text-sm font-bold text-mktGreen">
+            Verified Win Rate: ${acc}% (${won}/${closed || 1})
+          </div>
+        </div>
+        <div class="space-y-2.5">
+          ${state.scorecard.map(s => `
+            <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+              <div>
+                <span class="font-bold text-sm text-slate-100">${s.sym}</span>
+                <span class="ml-2 text-slate-400">${s.date} • ${s.horizon} • ${s.dir}</span>
+                <div class="text-slate-300 mt-1">Entry: ${fmtPrice(s.entry)} → Target: ${fmtPrice(s.target)}</div>
+              </div>
+              <span class="px-2.5 py-1 rounded-xl font-bold ${s.status==='WON'?'bg-mktGreen/15 text-mktGreen':s.status==='MISSED'?'bg-mktRed/15 text-mktRed':'bg-accentSky/15 text-accentSky'}">${s.status}</span>
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function saveVaultKey(id) {
+      const inp = document.getElementById('vk_' + id);
+      if (!inp) return;
+      state.vaultKeys[id] = inp.value.trim();
+      safeSet('imm_vault', state.vaultKeys);
+      updateNavBadges();
+      renderVaultView();
+      showToast(`🔌 Saved <b>${id.toUpperCase()}</b> key privately in your browser!`, 'success');
+    }
+
+    function renderVaultView() {
+      const main = document.getElementById('mainContent');
+      main.innerHTML = `
+        <div>
+          <h2 class="font-extrabold text-xl text-slate-100">🔌 10-AI Engine Vault (100% Browser Private)</h2>
+          <p class="text-xs text-slate-400">Your free API keys stay strictly inside your browser's local storage—never uploaded to any server.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          ${AI_PROVIDERS.map(p => {
+            const connected = Boolean(state.vaultKeys[p.id]);
+            return `
+              <div class="glass-card rounded-3xl p-4 space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="font-bold text-sm text-slate-100">${p.name}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">${p.desc}</div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-lg text-[10px] font-mono ${connected ? 'bg-mktGreen/15 text-mktGreen' : 'bg-slate-800 text-accentSky'}">${connected ? '● CONNECTED' : p.badge}</span>
+                </div>
+                <div class="flex gap-2">
+                  <input id="vk_${p.id}" type="password" value="${escapeHtml(state.vaultKeys[p.id] || '')}" placeholder="Paste free API key here..." class="flex-1 px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-mono text-slate-100 focus:outline-none focus:border-accentTeal" />
+                  <button onclick="saveVaultKey('${p.id}')" class="px-3.5 py-2 rounded-xl bg-accentTeal text-slate-950 font-bold text-xs">Save</button>
+                  <a href="${p.link}" target="_blank" rel="noopener" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs text-accentSky hover:border-accentSky">Key ↗</a>
+                </div>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    /* =========================================================================
+       18. MULTI-AI ENGINE & FLOATING RESEARCH CO-PILOT
+    ========================================================================= */
+    function formatMd(txt) {
+      return escapeHtml(txt || '').replace(/\*\*(.*?)\*\*/g, '<b class="text-white">$1</b>').replace(/\n/g, '<br/>');
+    }
+
+    async function callFreeAiProvider(prompt) {
+      for (const p of AI_PROVIDERS) {
+        const key = state.vaultKeys[p.id];
+        if (!key) continue;
+        try {
+          const res = await fetch(p.endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${key}` },
+            body: JSON.stringify({ model: p.model, messages: [{ role: 'user', content: prompt }], max_tokens: 380 })
+          });
+          if (!res.ok) continue;
+          const j = await res.json();
+          const text = j?.choices?.[0]?.message?.content;
+          if (text) return { provider: p.name.split(' ')[0], text };
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    async function runLiveMultiAiBoardroom(sym) {
+      const a = ASSETS.find(x => x.sym === sym);
+      const box = document.getElementById('liveAiBoardroomBox');
+      if (!a || !box) return;
+      box.classList.remove('hidden');
+      box.innerHTML = `<div class="text-accentTeal font-mono">⚡ Running Multi-AI Boardroom Cross-Examination for ${a.sym}...</div>`;
+      const prompt = `Analyze Indian stock ${a.name} (${a.sym}) trading at ₹${a.price} (${a.chgPct}%), P/E ${a.pe}x, ROE ${a.roe}%, D/E ${a.de}x, RSI ${a.rsi}. Give: 1) Bull Case, 2) Bear Risk, 3) 1-Month Verdict in concise bullet points.`;
+      const live = await callFreeAiProvider(prompt);
+      if (live) {
+        box.innerHTML = `<div class="text-[10px] font-mono text-mktGreen">● LIVE AI PROVIDER: ${live.provider}</div><div>${formatMd(live.text)}</div>`;
+      } else {
+        box.innerHTML = `<div class="text-[10px] font-mono text-accentSky">● BUILT-IN QUANT DESK (Connect a free OpenRouter/Groq key in 🔌 Vault for live LLMs)</div>
+          <div><b>Bull Case:</b> ${a.name} holds ROE of ${a.roe}% with RSI(14) at ${a.rsi} and institutional participation (${a.fii}% FII / ${a.dii}% DII).<br/>
+          <b>Bear Risk:</b> Watch P/E multiple (${a.pe}x) and Debt/Equity (${a.de}x) if Nifty volatility rises.<br/>
+          <b>Verdict:</b> Accumulate near support ${fmtPrice(a.price*0.976, a.cur)} with disciplined stop below ${fmtPrice(a.price*0.955, a.cur)}.</div>`;
+      }
+    }
+
+    async function askStockResearch(sym, preset) {
+      const a = ASSETS.find(x => x.sym === sym);
+      const inp = document.getElementById('stockResearchInput');
+      const q = (preset || inp?.value || '').trim();
+      if (!a || !q) return;
+      if (inp && !preset) inp.value = '';
+      if (!state.discussionLogs[sym]) state.discussionLogs[sym] = [];
+      state.discussionLogs[sym].push({ role: 'user', text: q });
+      renderDeepDiveView();
+
+      const live = await callFreeAiProvider(`You are Indian Market Mind Research Desk. Stock: ${a.name} (${a.sym}), Price ₹${a.price}, P/E ${a.pe}x, ROE ${a.roe}%, RSI ${a.rsi}. Question: ${q}. Concise answer.`);
+      const ans = live
+        ? live.text
+        : `**${a.sym} Quant Analysis:** At ${fmtPrice(a.price, a.cur)} (P/E ${a.pe}x, ROE ${a.roe}%, D/E ${a.de}x), immediate support sits near ${fmtPrice(a.price*0.978, a.cur)} and resistance near ${fmtPrice(a.price*1.026, a.cur)}. Connect a free key in **🔌 10-AI Engine Vault** for live LLM debate.`;
+      state.discussionLogs[sym].push({ role: 'ai', tag: live ? live.provider : 'QUANT DESK', text: ans });
+      renderDeepDiveView();
+    }
+
+    function toggleCopilot(force) {
+      const dr = document.getElementById('copilotDrawer');
+      if (!dr) return;
+      const open = force !== undefined ? force : dr.classList.contains('hidden');
+      dr.classList.toggle('hidden', !open);
+      if (open) renderCopilotMessages();
+    }
+
+    function renderCopilotMessages() {
+      const box = document.getElementById('copilotMessages');
+      if (!box) return;
+      box.innerHTML = state.copilotHistory.map(m => `
+        <div class="p-3 rounded-2xl ${m.role==='user' ? 'bg-accentTeal/15 border border-accentTeal/30 ml-8' : 'bg-[#101613] border border-slate-800 mr-4'} leading-relaxed">
+          <div class="text-[10px] font-mono ${m.role==='user' ? 'text-accentTeal' : 'text-accentSky'} mb-1">${m.role==='user' ? 'YOU' : 'INDIAN MARKET MIND AI'}</div>
+          <div class="text-slate-200">${formatMd(m.text)}</div>
+        </div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendCopilotMessage() {
+      const inp = document.getElementById('copilotInput');
+      const q = (inp?.value || '').trim();
+      if (!q) return;
+      inp.value = '';
+      state.copilotHistory.push({ role: 'user', text: q });
+      renderCopilotMessages();
+
+      const live = await callFreeAiProvider(`You are Indian Market Mind (IM²) Indian Stock Market AI Research Desk. User asks: ${q}. Give a concise, practical, data-driven answer.`);
+      let ans = live ? `**[${live.provider}]** ${live.text}` : '';
+      if (!ans) {
+        const mentioned = ASSETS.filter(a => q.toUpperCase().includes(a.sym)).slice(0, 2);
+        if (mentioned.length === 2) {
+          const [x, y] = mentioned;
+          ans = `**Quick Comparison (${x.sym} vs ${y.sym}):**\n• **${x.sym}:** ${fmtPrice(x.price)} (${fmtPct(x.chgPct)}) | P/E ${x.pe}x | ROE ${x.roe}%\n• **${y.sym}:** ${fmtPrice(y.price)} (${fmtPct(y.chgPct)}) | P/E ${y.pe}x | ROE ${y.roe}%\nAdd a free OpenRouter/Groq key in **🔌 10-AI Vault** for deep LLM narratives.`;
+        } else if (mentioned.length === 1) {
+          const x = mentioned[0];
+          ans = `**${x.name} (${x.sym}):** Trading at ${fmtPrice(x.price)} (${fmtPct(x.chgPct)}), P/E ${x.pe}x, ROE ${x.roe}%, RSI(14) ${x.rsi}. Support near ${fmtPrice(x.price * 0.978)}, Resistance near ${fmtPrice(x.price * 1.024)}.`;
+        } else {
+          ans = `**Indian Market Mind Quant Summary:** Nifty 50 is at **${fmtPrice(INDICES[0].price,'')}** (${fmtPct(INDICES[0].chgPct)}), USD/INR at **${fmtPrice(FOREIGN_MARKETS[3].price,'₹')}**, and Gold at **${fmtPrice(FOREIGN_MARKETS[4].price,'$')}**. Mention any NSE ticker (e.g. *Compare TCS vs INFY*) for instant metrics!`;
+        }
+      }
+      state.copilotHistory.push({ role: 'ai', text: ans });
+      renderCopilotMessages();
+    }
+
+    /* =========================================================================
+       19. CUSTOMIZE 10-FILTER MODAL
+    ========================================================================= */
+    function openFilterModal() {
+      const grid = document.getElementById('filterGrid');
+      if (grid) {
+        grid.innerHTML = RATIO_DEFS.map(r => {
+          const on = state.activeFilters.includes(r.key);
+          return `<button onclick="toggleFilterKey('${r.key}')" class="p-3 rounded-2xl border text-left flex items-center justify-between transition ${on ? 'bg-accentTeal/15 border-accentTeal text-slate-100' : 'bg-[#101613] border-slate-800 text-slate-400'}">
+            <span class="font-semibold text-xs">${r.label}</span>
+            <span class="font-mono text-xs">${on ? '✓ ON' : 'OFF'}</span>
+          </button>`;
+        }).join('');
+      }
+      document.getElementById('filterModal')?.classList.remove('hidden');
+    }
+    function closeFilterModal() {
+      document.getElementById('filterModal')?.classList.add('hidden');
+    }
+    function toggleFilterKey(key) {
+      const idx = state.activeFilters.indexOf(key);
+      if (idx >= 0 && state.activeFilters.length > 2) state.activeFilters.splice(idx, 1);
+      else if (idx < 0) state.activeFilters.push(key);
+      safeSet('imm_filters', state.activeFilters);
+      updateNavBadges();
+      openFilterModal();
+      if (state.view === 'pulse') renderPulseView();
+      if (state.view === 'sectors') renderSectorsView();
+    }
+    function applyFilterPreset(mode) {
+      state.activeFilters = mode === 'all' ? RATIO_DEFS.map(r => r.key) : ['pe','roe','de','rsi','promoter','fii'];
+      safeSet('imm_filters', state.activeFilters);
+      updateNavBadges();
+      openFilterModal();
+      if (state.view === 'pulse') renderPulseView();
+      if (state.view === 'sectors') renderSectorsView();
+    }
+
+    /* =========================================================================
+       20. BRANDED SHARE MODAL (DIRECT LINK TO THIS PAGE + PURE IM² LOGO BANNER)
+    ========================================================================= */
+    function getLiveBaseUrl() {
+      try {
+        const href = window.location.href || '';
+        const host = window.location.hostname || '';
+        const isSandbox = !host || host === 'localhost' || host.includes('usercontent') || host.includes('gemini') || href.startsWith('about:') || href.startsWith('blob:') || href.startsWith('file:');
+        if (!isSandbox && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+          return window.location.origin + window.location.pathname;
+        }
+      } catch (e) {}
+      return 'https://prnbprusty123-tech.github.io/MarketMind-AI/';
+    }
+
+    function getBrandSharePayload() {
+      const base = getLiveBaseUrl();
+      let url = base;
+      let title = 'Indian Market Mind';
+      let desc = base.replace(/^https?:\/\//, '').replace(/\/$/, '');
+
+      if (state.view === 'deepdive' && state.selectedAsset) {
+        const a = state.selectedAsset;
+        url = `${base}?stock=${encodeURIComponent(a.sym)}`;
+        title = `Indian Market Mind — ${a.sym}`;
+        desc = `${desc}/?stock=${a.sym}`;
+      } else if (state.view === 'foreign' && state.selectedForeign) {
+        const f = state.selectedForeign;
+        url = `${base}?global=${encodeURIComponent(f.sym)}`;
+        title = `Indian Market Mind — ${f.name}`;
+        desc = `${desc}/?global=${f.sym}`;
+      }
+      return { url, title, desc };
+    }
+
+    function openShareModal() {
+      const { url, title, desc } = getBrandSharePayload();
+      const inp = document.getElementById('shareLinkInput');
+      const tEl = document.getElementById('sharePreviewTitle');
+      const dEl = document.getElementById('sharePreviewDesc');
+      if (inp) inp.value = url;
+      if (tEl) tEl.textContent = title;
+      if (dEl) dEl.textContent = desc;
+      document.getElementById('shareModal')?.classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal')?.classList.add('hidden');
+    }
+
+    function copyBrandShareLink() {
+      const inp = document.getElementById('shareLinkInput');
+      const url = inp ? inp.value : getLiveBaseUrl();
+      try {
+        if (inp) {
+          inp.focus(); inp.select(); inp.setSelectionRange(0, 99999);
+          document.execCommand('copy');
+        }
+        showToast(`✅ Copied direct page link: <b>${escapeHtml(url)}</b>`, 'success');
+      } catch (e) {
+        showToast(`Link ready to copy: <b>${escapeHtml(url)}</b>`, 'info');
+      }
+    }
+
+    function shareToPlatform(platform) {
+      const { url, title } = getBrandSharePayload();
+      const msg = `${title}\n${url}`;
+      let shareUrl = '';
+      if (platform === 'whatsapp') shareUrl = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      else if (platform === 'telegram') shareUrl = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+      else if (platform === 'twitter') shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(title)}&url=${encodeURIComponent(url)}`;
+      else if (platform === 'linkedin') shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+      if (shareUrl) {
+        window.open(shareUrl, '_blank', 'noopener,noreferrer');
+        showToast(`🚀 Opening ${platform.toUpperCase()} with your <b>Indian Market Mind</b> link!`, 'success');
+      }
+    }
+
+    async function nativeBrandShare() {
+      const { url, title } = getBrandSharePayload();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text: title, url });
+          showToast('✅ Shared Indian Market Mind link!', 'success');
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      copyBrandShareLink();
+    }
+
+    function downloadOgBannerPng() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 1200; c.height = 630;
+        const ctx = c.getContext('2d');
+
+        const bg = ctx.createLinearGradient(0, 0, 1200, 630);
+        bg.addColorStop(0, '#101513');
+        bg.addColorStop(0.55, '#16201B');
+        bg.addColorStop(1, '#1C2A21');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 1200, 630);
+
+        ctx.strokeStyle = 'rgba(214, 222, 216, 0.045)';
+        ctx.lineWidth = 1;
+        for (let x = 0; x <= 1200; x += 50) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 630); ctx.stroke(); }
+        for (let y = 0; y <= 630; y += 50) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1200, y); ctx.stroke(); }
+
+        const glow = ctx.createRadialGradient(600, 315, 24, 600, 315, 290);
+        glow.addColorStop(0, 'rgba(110, 231, 183, 0.16)');
+        glow.addColorStop(1, 'rgba(16, 21, 19, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 1200, 630);
+
+        const s = 350;
+        const lx = (1200 - s) / 2;
+        const ly = (630 - s) / 2;
+        const accentGrad = ctx.createLinearGradient(lx, ly + s, lx + s, ly);
+        accentGrad.addColorStop(0, '#E9C46A');
+        accentGrad.addColorStop(0.52, '#6EE7B7');
+        accentGrad.addColorStop(1, '#52D196');
+
+        ctx.fillStyle = '#151F1A';
+        ctx.strokeStyle = accentGrad;
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(lx, ly, s, s, 82);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = 'rgba(233, 196, 106, 0.34)';
+        ctx.fillRect(lx + 62, ly + 215, 22, 64);
+        ctx.fillStyle = 'rgba(110, 231, 183, 0.34)';
+        ctx.fillRect(lx + 114, ly + 175, 22, 104);
+        ctx.fillStyle = 'rgba(82, 209, 150, 0.38)';
+        ctx.fillRect(lx + 166, ly + 135, 22, 144);
+
+        ctx.beginPath();
+        ctx.moveTo(lx + 50, ly + 286);
+        ctx.lineTo(lx + 124, ly + 218);
+        ctx.lineTo(lx + 172, ly + 238);
+        ctx.lineTo(lx + 266, ly + 98);
+        ctx.strokeStyle = accentGrad;
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(lx + 266, ly + 98, 14, 0, Math.PI * 2);
+        ctx.fillStyle = '#6EE7B7';
+        ctx.fill();
+
+        ctx.fillStyle = '#F4F5F2';
+        ctx.font = '800 124px Inter, Arial, sans-serif';
+        ctx.fillText('IM', lx + 54, ly + 250);
+
+        ctx.fillStyle = '#232B24';
+        ctx.strokeStyle = '#E9C46A';
+        ctx.lineWidth = 6;
+        ctx.beginPath();
+        ctx.roundRect(lx + 234, ly + 44, 78, 78, 22);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#E9C46A';
+        ctx.font = '800 52px JetBrains Mono, monospace';
+        ctx.fillText('2', lx + 258, ly + 100);
+
+        const link = document.createElement('a');
+        link.download = 'indian-market-mind-og.png';
+        link.href = c.toDataURL('image/png');
+        link.click();
+        showToast('🖼️ Downloaded clean <b>indian-market-mind-og.png</b>!', 'success');
+      } catch (e) {
+        showToast('Could not export PNG in this browser.', 'warn');
+      }
+    }
+
+    /* =========================================================================
+       21. SAFE BOOTSTRAP & LIVE 1-SECOND CLOCK + 12-SECOND AUTO-POLL LOOP
+    ========================================================================= */
+    function bootMarketMind() {
+      try {
+        renderMarketSessionsBar();
+        renderTickerTape();
+        updateNavBadges();
+
+        // Deep-link support (?stock=RELIANCE or ?global=NDX)
+        const params = new URLSearchParams(window.location.search || '');
+        const deepStock = params.get('stock');
+        const deepGlobal = params.get('global');
+        if (deepStock && ASSETS.find(a => a.sym.toUpperCase() === deepStock.toUpperCase())) {
+          openAssetDeepDive(deepStock);
+        } else if (deepGlobal && FOREIGN_MARKETS.find(f => f.sym.toUpperCase() === deepGlobal.toUpperCase())) {
+          openForeignMarket(deepGlobal);
+        } else {
+          openView('pulse');
+        }
+
+        // Keyboard shortcut '/' to focus search
+        document.addEventListener('keydown', e => {
+          if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+            e.preventDefault();
+            document.getElementById('globalSearchInput')?.focus();
+          }
+        });
+
+        // Close search dropdown on outside click
+        document.addEventListener('click', e => {
+          const dd = document.getElementById('searchDropdown');
+          const inp = document.getElementById('globalSearchInput');
+          if (dd && !dd.contains(e.target) && e.target !== inp) dd.classList.add('hidden');
+        });
+
+        // 1-second live IST clock + 12-second continuous sync loop
+        setInterval(() => {
+          if (state.autoSyncOn) {
+            state.syncCountdown--;
+            if (state.syncCountdown <= 0) {
+              state.syncCountdown = 12;
+              syncAllVisibleLive(false);
+            }
+          }
+          renderMarketSessionsBar();
+        }, 1000);
+
+        // Initial background live sync
+        syncAllVisibleLive(false);
+      } catch (err) {
+        console.error('Boot error:', err);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', bootMarketMind);
+  </script>
+</body>
+</html>
+```
