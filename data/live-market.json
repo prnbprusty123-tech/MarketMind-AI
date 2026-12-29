@@ -1,136 +1,136 @@
 {
   "source": "Subhartha GitHub Actions (Yahoo/NSE)",
-  "updated_ist": "29 Dec 2026, 12:29 AM IST",
+  "updated_ist": "29 Dec 2026, 10:25 AM IST",
   "indices": {
     "NIFTY": {
-      "price": 25390.65,
-      "chgPct": 0.44
+      "price": 25336.7,
+      "chgPct": -0.21
     },
     "SENSEX": {
-      "price": 82479.22,
-      "chgPct": 0.37
+      "price": 82633.72,
+      "chgPct": 0.14
     },
     "BANKNIFTY": {
-      "price": 63391.75,
-      "chgPct": 0.66
+      "price": 63175.35,
+      "chgPct": -0.34
     },
     "MIDCAP": {
-      "price": 17780.7,
-      "chgPct": 0.4
+      "price": 17754.15,
+      "chgPct": -0.15
     },
     "VIX": {
-      "price": 12.95,
-      "chgPct": 2.25
+      "price": 12.93,
+      "chgPct": -0.19
     }
   },
   "stocks": {
     "RELIANCE": {
-      "price": 1230.4,
-      "chgPct": 0.13
+      "price": 1222.4,
+      "chgPct": -0.65
     },
     "HDFCBANK": {
-      "price": 857.55,
-      "chgPct": -0.26
+      "price": 855.75,
+      "chgPct": -0.21
     },
     "ICICIBANK": {
-      "price": 1646.0,
-      "chgPct": 0.98
+      "price": 1653.0,
+      "chgPct": 0.43
     },
     "SBIN": {
-      "price": 1101.8,
-      "chgPct": 0.9
+      "price": 1090.9,
+      "chgPct": -0.99
     },
     "TCS": {
-      "price": 2492.4,
-      "chgPct": 0.71
+      "price": 2485.9,
+      "chgPct": -0.26
     },
     "INFY": {
-      "price": 1093.3,
-      "chgPct": 0.9
+      "price": 1083.9,
+      "chgPct": -0.86
     },
     "HAL": {
-      "price": 5645.0,
-      "chgPct": -0.58
+      "price": 5433.0,
+      "chgPct": -3.76
     },
     "BEL": {
-      "price": 413.8,
-      "chgPct": 0.34
+      "price": 402.65,
+      "chgPct": -2.69
     },
     "NTPC": {
-      "price": 319.0,
-      "chgPct": 0.89
+      "price": 316.45,
+      "chgPct": -0.8
     },
     "BAJFINANCE": {
-      "price": 1089.7,
-      "chgPct": 1.37
+      "price": 1086.4,
+      "chgPct": -0.3
     },
     "LT": {
-      "price": 4220.0,
-      "chgPct": 0.0
+      "price": 4204.7,
+      "chgPct": -0.36
     },
     "ITC": {
-      "price": 297.2,
-      "chgPct": 0.24
+      "price": 297.85,
+      "chgPct": 0.22
     },
     "SUNPHARMA": {
-      "price": 2149.0,
-      "chgPct": 0.87
+      "price": 2163.2,
+      "chgPct": 0.66
     },
     "BHARTIARTL": {
-      "price": 1946.4,
-      "chgPct": 0.33
+      "price": 1948.5,
+      "chgPct": 0.11
     },
     "TRENT": {
-      "price": 3211.0,
-      "chgPct": 0.0
+      "price": 3246.5,
+      "chgPct": 1.11
     },
     "NIFTYBEES": {
-      "price": 288.94,
-      "chgPct": 0.14
+      "price": 288.75,
+      "chgPct": -0.07
     },
     "GOLDBEES": {
-      "price": 102.11,
-      "chgPct": -0.68
+      "price": 102.5,
+      "chgPct": 0.38
     },
     "SILVERBEES": {
-      "price": 139.22,
-      "chgPct": -1.3
+      "price": 141.7,
+      "chgPct": 1.78
     }
   },
   "commodities": {
     "GOLD": {
-      "price": 3596.4,
-      "chgPct": -1.38
+      "price": 3619.4,
+      "chgPct": 0.45
     },
     "SILVER": {
-      "price": 41.84,
-      "chgPct": -2.15
+      "price": 42.68,
+      "chgPct": 1.88
     },
     "CRUDEOIL": {
-      "price": 79.99,
-      "chgPct": -1.16
+      "price": 80.77,
+      "chgPct": 1.1
     },
     "NATURALGAS": {
-      "price": 2.76,
-      "chgPct": -11.74
+      "price": 2.74,
+      "chgPct": -1.19
     }
   },
   "world": {
     "SPX": {
-      "price": 7412.4,
-      "chgPct": 0.46
+      "price": 7418.97,
+      "chgPct": 0.55
     },
     "NDX": {
-      "price": 27861.73,
-      "chgPct": -0.01
+      "price": 27924.63,
+      "chgPct": 0.21
     },
     "DJI": {
-      "price": 50508.64,
-      "chgPct": 0.8
+      "price": 50481.92,
+      "chgPct": 0.75
     },
     "NIKKEI": {
-      "price": 59947.27,
-      "chgPct": -0.49
+      "price": 60483.48,
+      "chgPct": 0.89
     },
     "FTSE100": {
       "price": 10938.0,
@@ -141,8 +141,8 @@
       "chgPct": 1.98
     },
     "HSI": {
-      "price": 22383.55,
-      "chgPct": -0.93
+      "price": 22602.24,
+      "chgPct": -0.42
     }
   }
 }
