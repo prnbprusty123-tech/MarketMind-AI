@@ -1,118 +1,118 @@
 {
   "source": "Subhartha GitHub Actions (Yahoo/NSE)",
-  "updated_ist": "29 Dec 2026, 01:18 PM IST",
+  "updated_ist": "29 Dec 2026, 02:16 PM IST",
   "indices": {
     "NIFTY": {
-      "price": 25190.65,
+      "price": 25189.1,
       "chgPct": -0.79
     },
     "SENSEX": {
-      "price": 81926.65,
-      "chgPct": -0.72
+      "price": 82097.97,
+      "chgPct": -0.51
     },
     "BANKNIFTY": {
-      "price": 62703.8,
-      "chgPct": -1.09
+      "price": 62734.45,
+      "chgPct": -1.04
     },
     "MIDCAP": {
-      "price": 17693.55,
+      "price": 17693.9,
       "chgPct": -0.49
     },
     "VIX": {
-      "price": 13.16,
-      "chgPct": 1.66
+      "price": 13.09,
+      "chgPct": 1.08
     }
   },
   "stocks": {
     "RELIANCE": {
-      "price": 1215.5,
-      "chgPct": -1.21
+      "price": 1218.9,
+      "chgPct": -0.93
     },
     "HDFCBANK": {
-      "price": 846.3,
-      "chgPct": -1.31
+      "price": 847.35,
+      "chgPct": -1.19
     },
     "ICICIBANK": {
-      "price": 1643.9,
-      "chgPct": -0.13
+      "price": 1642.0,
+      "chgPct": -0.24
     },
     "SBIN": {
-      "price": 1080.4,
-      "chgPct": -1.94
+      "price": 1081.3,
+      "chgPct": -1.86
     },
     "TCS": {
-      "price": 2462.9,
-      "chgPct": -1.18
+      "price": 2457.7,
+      "chgPct": -1.39
     },
     "INFY": {
-      "price": 1079.3,
-      "chgPct": -1.28
+      "price": 1079.1,
+      "chgPct": -1.3
     },
     "HAL": {
-      "price": 5458.0,
-      "chgPct": -3.31
+      "price": 5463.5,
+      "chgPct": -3.22
     },
     "BEL": {
-      "price": 401.2,
-      "chgPct": -3.04
+      "price": 399.0,
+      "chgPct": -3.58
     },
     "NTPC": {
-      "price": 315.1,
-      "chgPct": -1.22
+      "price": 314.5,
+      "chgPct": -1.41
     },
     "BAJFINANCE": {
-      "price": 1087.0,
-      "chgPct": -0.25
+      "price": 1084.2,
+      "chgPct": -0.5
     },
     "LT": {
-      "price": 4178.4,
-      "chgPct": -0.99
+      "price": 4183.1,
+      "chgPct": -0.87
     },
     "ITC": {
-      "price": 297.35,
-      "chgPct": 0.05
+      "price": 297.0,
+      "chgPct": -0.07
     },
     "SUNPHARMA": {
-      "price": 2159.5,
-      "chgPct": 0.49
+      "price": 2158.4,
+      "chgPct": 0.44
     },
     "BHARTIARTL": {
-      "price": 1938.0,
-      "chgPct": -0.43
+      "price": 1943.5,
+      "chgPct": -0.15
     },
     "TRENT": {
-      "price": 3255.2,
-      "chgPct": 1.38
+      "price": 3248.4,
+      "chgPct": 1.16
     },
     "NIFTYBEES": {
-      "price": 287.2,
-      "chgPct": -0.6
+      "price": 287.38,
+      "chgPct": -0.54
     },
     "GOLDBEES": {
-      "price": 102.67,
-      "chgPct": 0.55
+      "price": 102.7,
+      "chgPct": 0.58
     },
     "SILVERBEES": {
-      "price": 141.77,
-      "chgPct": 1.83
+      "price": 142.26,
+      "chgPct": 2.18
     }
   },
   "commodities": {
     "GOLD": {
-      "price": 3629.1,
-      "chgPct": 0.72
+      "price": 3631.0,
+      "chgPct": 0.77
     },
     "SILVER": {
-      "price": 42.78,
-      "chgPct": 2.95
+      "price": 42.95,
+      "chgPct": 3.36
     },
     "CRUDEOIL": {
-      "price": 80.37,
-      "chgPct": 0.6
+      "price": 80.56,
+      "chgPct": 0.84
     },
     "NATURALGAS": {
       "price": 2.76,
-      "chgPct": -7.63
+      "chgPct": -7.57
     }
   },
   "world": {
@@ -133,16 +133,16 @@
       "chgPct": 1.35
     },
     "FTSE100": {
-      "price": 10938.0,
-      "chgPct": 1.26
+      "price": 10967.07,
+      "chgPct": 0.55
     },
     "DAX": {
-      "price": 26454.58,
-      "chgPct": 1.98
+      "price": 26511.17,
+      "chgPct": 0.78
     },
     "HSI": {
-      "price": 22544.25,
-      "chgPct": -0.67
+      "price": 22496.09,
+      "chgPct": -0.89
     }
   }
 }
