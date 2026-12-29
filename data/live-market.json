@@ -1,14 +1,14 @@
 {
   "source": "Subhartha GitHub Actions (Yahoo/NSE)",
-  "updated_ist": "29 Dec 2026, 04:59 PM IST",
+  "updated_ist": "29 Dec 2026, 05:46 PM IST",
   "indices": {
     "NIFTY": {
       "price": 25274.85,
       "chgPct": -0.46
     },
     "SENSEX": {
-      "price": 82181.98,
-      "chgPct": -0.41
+      "price": 81906.22,
+      "chgPct": -0.74
     },
     "BANKNIFTY": {
       "price": 62849.75,
@@ -99,20 +99,20 @@
   },
   "commodities": {
     "GOLD": {
-      "price": 3603.8,
-      "chgPct": 0.02
+      "price": 3602.8,
+      "chgPct": -0.01
     },
     "SILVER": {
-      "price": 42.56,
-      "chgPct": 2.44
+      "price": 42.66,
+      "chgPct": 2.68
     },
     "CRUDEOIL": {
-      "price": 80.26,
-      "chgPct": 0.46
+      "price": 79.99,
+      "chgPct": 0.13
     },
     "NATURALGAS": {
-      "price": 2.76,
-      "chgPct": -7.6
+      "price": 2.77,
+      "chgPct": -7.26
     }
   },
   "world": {
@@ -133,12 +133,12 @@
       "chgPct": 1.35
     },
     "FTSE100": {
-      "price": 10942.84,
-      "chgPct": 0.32
+      "price": 10937.54,
+      "chgPct": 0.28
     },
     "DAX": {
-      "price": 26452.05,
-      "chgPct": 0.56
+      "price": 26460.89,
+      "chgPct": 0.59
     },
     "HSI": {
       "price": 22496.09,
