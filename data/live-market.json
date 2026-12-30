@@ -1,6 +1,6 @@
 {
   "source": "Subhartha GitHub Actions (Yahoo/NSE)",
-  "updated_ist": "30 Dec 2026, 10:56 PM IST",
+  "updated_ist": "30 Dec 2026, 11:37 PM IST",
   "indices": {
     "NIFTY": {
       "price": 25078.65,
@@ -117,16 +117,16 @@
   },
   "world": {
     "SPX": {
-      "price": 7347.0,
-      "chgPct": -0.97
+      "price": 7334.34,
+      "chgPct": -1.14
     },
     "NDX": {
-      "price": 27620.14,
-      "chgPct": -1.09
+      "price": 27535.72,
+      "chgPct": -1.39
     },
     "DJI": {
-      "price": 50092.21,
-      "chgPct": -0.77
+      "price": 50054.42,
+      "chgPct": -0.85
     },
     "NIKKEI": {
       "price": 61060.46,
