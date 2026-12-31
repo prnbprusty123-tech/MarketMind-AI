@@ -1,6 +1,6 @@
 {
   "source": "Subhartha GitHub Actions (Yahoo/NSE)",
-  "updated_ist": "31 Dec 2026, 09:16 PM IST",
+  "updated_ist": "31 Dec 2026, 10:10 PM IST",
   "indices": {
     "NIFTY": {
       "price": 25309.9,
@@ -99,34 +99,34 @@
   },
   "commodities": {
     "GOLD": {
-      "price": 3603.2,
-      "chgPct": 1.97
+      "price": 3581.8,
+      "chgPct": 1.36
     },
     "SILVER": {
-      "price": 43.32,
-      "chgPct": 7.56
+      "price": 42.59,
+      "chgPct": 5.76
     },
     "CRUDEOIL": {
-      "price": 81.27,
-      "chgPct": 6.43
+      "price": 81.16,
+      "chgPct": 6.29
     },
     "NATURALGAS": {
-      "price": 2.66,
-      "chgPct": -3.2
+      "price": 2.68,
+      "chgPct": -2.51
     }
   },
   "world": {
     "SPX": {
-      "price": 7262.92,
-      "chgPct": -1.76
+      "price": 7243.89,
+      "chgPct": -2.02
     },
     "NDX": {
-      "price": 27231.86,
-      "chgPct": -1.89
+      "price": 27130.77,
+      "chgPct": -2.25
     },
     "DJI": {
-      "price": 49493.82,
-      "chgPct": -1.91
+      "price": 49415.65,
+      "chgPct": -2.06
     },
     "NIKKEI": {
       "price": 61060.46,
