@@ -1,6 +1,6 @@
 {
   "source": "Subhartha GitHub Actions (Yahoo/NSE)",
-  "updated_ist": "31 Dec 2026, 04:58 PM IST",
+  "updated_ist": "31 Dec 2026, 05:43 PM IST",
   "indices": {
     "NIFTY": {
       "price": 25309.9,
@@ -133,8 +133,8 @@
       "chgPct": 0.5
     },
     "FTSE100": {
-      "price": 10953.89,
-      "chgPct": 0.08
+      "price": 10956.0,
+      "chgPct": 0.1
     },
     "DAX": {
       "price": 26585.06,
