@@ -1,0 +1,30 @@
+{
+  "name": "Subhartha — Indian Markets Terminal",
+  "short_name": "Subhartha",
+  "description": "Indian stocks, Options F&O, live AMFI mutual funds, 10-broker charge comparator & wealth manager.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0A0E16",
+  "theme_color": "#0A0E16",
+  "icons": [
+    {
+      "src": "./subhartha-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./subhartha-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./subhartha-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
