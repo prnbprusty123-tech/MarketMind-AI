@@ -4595,8 +4595,44 @@
       });
       let rt = null;
       window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { applyRailVisibility(); redrawAllVisibleCharts(); }, 180); });
-      syncAllLiveApis(false);
+           syncAllLiveApis(false);
+      registerSubharthaPwa();
+      setInterval(() => syncAllLiveApis(false), 15 * 60 * 1000);
     }
+
+    window._saInstallPrompt = null;
+    function registerSubharthaPwa() {
+      if (window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') return;
+      if (window.location.hostname.includes('google')) return;
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' })
+          .then(reg => { reg.update().catch(() => {}); })
+          .catch(() => {});
+      }
+    }
+    window.addEventListener('beforeinstallprompt', ev => {
+      ev.preventDefault();
+      window._saInstallPrompt = ev;
+      document.getElementById('installPwaBtn')?.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      window._saInstallPrompt = null;
+      document.getElementById('installPwaBtn')?.classList.add('hidden');
+      showToast('Subhartha installed on your device!');
+    });
+    async function installSubharthaApp() {
+      if (window._saInstallPrompt) {
+        try {
+          window._saInstallPrompt.prompt();
+          await window._saInstallPrompt.userChoice;
+        } catch (e) {}
+        window._saInstallPrompt = null;
+        document.getElementById('installPwaBtn')?.classList.add('hidden');
+      } else {
+        showToast('Android Chrome: ⋮ → Add to Home screen | iPhone Safari: Share → Add to Home Screen');
+      }
+    }
+    window.installSubharthaApp = installSubharthaApp;
 
     window.onload = bootTerminal;
     if (document.readyState === 'complete' || document.readyState === 'interactive') bootTerminal();
