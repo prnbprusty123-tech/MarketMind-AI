@@ -1,39 +1,39 @@
 {
   "source": "Subhartha GitHub Actions (93 Tickers)",
   "usdinr": 93.56,
-  "updated_ist": "01 Jan, 08:52 PM IST",
+  "updated_ist": "01 Jan, 09:47 PM IST",
   "indices": {
-    "BANKNIFTY": {
-      "price": 62838.0,
-      "chgPct": -0.19
-    },
-    "FINNIFTY": {
-      "price": 28169.05,
-      "chgPct": -0.17
-    },
-    "NIFTYAUTO": {
-      "price": 28273.25,
-      "chgPct": 0.51
-    },
-    "SENSEX": {
-      "price": 82228.83,
-      "chgPct": -0.02
+    "NIFTY": {
+      "price": 25275.5,
+      "chgPct": -0.14
     },
     "MIDCAP150": {
       "price": 22262.35,
       "chgPct": -0.16
     },
+    "SENSEX": {
+      "price": 82228.83,
+      "chgPct": -0.02
+    },
     "VIX": {
       "price": 13.37,
       "chgPct": -0.04
+    },
+    "NIFTYAUTO": {
+      "price": 28273.25,
+      "chgPct": 0.51
+    },
+    "BANKNIFTY": {
+      "price": 62838.0,
+      "chgPct": -0.19
     },
     "NIFTYIT": {
       "price": 31888.05,
       "chgPct": -0.65
     },
-    "NIFTY": {
-      "price": 25275.5,
-      "chgPct": -0.14
+    "FINNIFTY": {
+      "price": 28169.05,
+      "chgPct": -0.17
     },
     "NIFTYPHARMA": {
       "price": 31212.9,
@@ -41,17 +41,21 @@
     }
   },
   "stocks": {
-    "RELIANCE": {
-      "price": 1230.7,
-      "chgPct": -0.02
-    },
     "ICICIBANK": {
       "price": 1627.4,
       "chgPct": 0.22
     },
+    "TCS": {
+      "price": 2506.0,
+      "chgPct": -0.51
+    },
     "HDFCBANK": {
       "price": 842.5,
       "chgPct": -0.64
+    },
+    "RELIANCE": {
+      "price": 1230.7,
+      "chgPct": -0.02
     },
     "AXISBANK": {
       "price": 1423.2,
@@ -65,21 +69,9 @@
       "price": 519.1,
       "chgPct": -0.5
     },
-    "TCS": {
-      "price": 2506.0,
-      "chgPct": -0.51
-    },
     "INFY": {
       "price": 1074.0,
       "chgPct": -1.14
-    },
-    "HCLTECH": {
-      "price": 1418.0,
-      "chgPct": -1.15
-    },
-    "TECHM": {
-      "price": 914.5,
-      "chgPct": -0.38
     },
     "WIPRO": {
       "price": 184.0,
@@ -89,33 +81,49 @@
       "price": 5380.5,
       "chgPct": -0.97
     },
+    "HCLTECH": {
+      "price": 1418.0,
+      "chgPct": -1.15
+    },
     "BEL": {
       "price": 404.75,
       "chgPct": -0.38
     },
-    "MAZDOCK": {
-      "price": 1859.1,
-      "chgPct": -0.37
-    },
-    "NTPC": {
-      "price": 315.9,
-      "chgPct": -0.03
+    "TECHM": {
+      "price": 914.5,
+      "chgPct": -0.38
     },
     "BDL": {
       "price": 1067.0,
       "chgPct": -0.35
     },
+    "NTPC": {
+      "price": 315.9,
+      "chgPct": -0.03
+    },
     "ZENTEC": {
       "price": 1827.6,
       "chgPct": -0.01
+    },
+    "POWERGRID": {
+      "price": 272.25,
+      "chgPct": -0.24
+    },
+    "ONGC": {
+      "price": 216.65,
+      "chgPct": -0.31
     },
     "TATAPOWER": {
       "price": 324.75,
       "chgPct": 1.17
     },
-    "POWERGRID": {
-      "price": 272.25,
-      "chgPct": -0.24
+    "BPCL": {
+      "price": 288.8,
+      "chgPct": -2.1
+    },
+    "COALINDIA": {
+      "price": 390.0,
+      "chgPct": 0.78
     },
     "BAJFINANCE": {
       "price": 1102.0,
@@ -125,45 +133,41 @@
       "price": 1881.0,
       "chgPct": 3.01
     },
-    "ONGC": {
-      "price": 216.65,
-      "chgPct": -0.31
-    },
-    "COALINDIA": {
-      "price": 390.0,
-      "chgPct": 0.78
-    },
-    "BPCL": {
-      "price": 288.8,
-      "chgPct": -2.1
+    "MAZDOCK": {
+      "price": 1859.1,
+      "chgPct": -0.37
     },
     "SHRIRAMFIN": {
       "price": 845.0,
       "chgPct": 0.38
     },
-    "LT": {
-      "price": 4193.5,
-      "chgPct": -0.15
-    },
     "JIOFIN": {
       "price": 201.34,
       "chgPct": 0.73
     },
-    "TATAMOTORS": {
-      "price": 247.75,
-      "chgPct": 0.55
-    },
-    "ULTRACEMCO": {
-      "price": 11529.0,
-      "chgPct": -0.53
+    "LT": {
+      "price": 4193.5,
+      "chgPct": -0.15
     },
     "RVNL": {
       "price": 173.5,
       "chgPct": -0.23
     },
+    "ULTRACEMCO": {
+      "price": 11529.0,
+      "chgPct": -0.53
+    },
+    "TATAMOTORS": {
+      "price": 247.75,
+      "chgPct": 0.55
+    },
     "M_M": {
       "price": 3467.3,
       "chgPct": -0.37
+    },
+    "SUNPHARMA": {
+      "price": 2139.0,
+      "chgPct": 0.14
     },
     "MARUTI": {
       "price": 13000.0,
@@ -173,61 +177,53 @@
       "price": 1482.1,
       "chgPct": -1.74
     },
-    "SUNPHARMA": {
-      "price": 2139.0,
-      "chgPct": 0.14
+    "HINDUNILVR": {
+      "price": 2134.8,
+      "chgPct": 0.6
     },
     "DRREDDY": {
       "price": 1313.8,
       "chgPct": -0.08
     },
-    "HINDUNILVR": {
-      "price": 2134.8,
-      "chgPct": 0.6
-    },
-    "TITAN": {
-      "price": 4750.0,
-      "chgPct": 0.61
+    "DMART": {
+      "price": 3486.5,
+      "chgPct": 0.19
     },
     "ITC": {
       "price": 297.25,
       "chgPct": 0.32
     },
-    "DMART": {
-      "price": 3486.5,
-      "chgPct": 0.19
-    },
-    "BHARTIARTL": {
-      "price": 1963.1,
-      "chgPct": 0.06
+    "TITAN": {
+      "price": 4750.0,
+      "chgPct": 0.61
     },
     "TATASTEEL": {
       "price": 155.2,
       "chgPct": -1.02
     },
-    "HINDALCO": {
-      "price": 906.0,
-      "chgPct": -0.32
+    "BHARTIARTL": {
+      "price": 1963.1,
+      "chgPct": 0.06
     },
     "ETERNAL": {
       "price": 417.95,
       "chgPct": 0.23
     },
-    "TRENT": {
-      "price": 3423.0,
-      "chgPct": 1.33
-    },
     "DIXON": {
       "price": 11670.0,
       "chgPct": -0.25
+    },
+    "TRENT": {
+      "price": 3423.0,
+      "chgPct": 1.33
     },
     "INDIGO": {
       "price": 5300.0,
       "chgPct": -1.58
     },
-    "BSE": {
-      "price": 4170.0,
-      "chgPct": 0.48
+    "DLF": {
+      "price": 780.0,
+      "chgPct": -1.03
     },
     "KPITTECH": {
       "price": 530.85,
@@ -237,93 +233,97 @@
       "price": 2271.2,
       "chgPct": -0.82
     },
-    "DLF": {
-      "price": 780.0,
-      "chgPct": -1.03
+    "HINDALCO": {
+      "price": 906.0,
+      "chgPct": -0.32
     },
     "CDSL": {
       "price": 1341.3,
       "chgPct": 0.1
     },
+    "BSE": {
+      "price": 4170.0,
+      "chgPct": 0.48
+    },
     "RATEGAIN": {
       "price": 472.0,
       "chgPct": -0.21
-    },
-    "NIFTYBEES": {
-      "price": 289.26,
-      "chgPct": 0.42
-    },
-    "PAYTM": {
-      "price": 1708.0,
-      "chgPct": 0.72
-    },
-    "MCX": {
-      "price": 4023.0,
-      "chgPct": 2.93
     },
     "SIGNATURE": {
       "price": 812.2,
       "chgPct": -0.16
     },
-    "YESBANK": {
-      "price": 21.1,
-      "chgPct": 0.38
-    },
     "IEX": {
       "price": 105.03,
       "chgPct": -0.83
     },
-    "BANKBEES": {
-      "price": 651.81,
-      "chgPct": 0.15
+    "MCX": {
+      "price": 4023.0,
+      "chgPct": 2.93
     },
-    "SILVERBEES": {
-      "price": 140.82,
-      "chgPct": 0.26
+    "YESBANK": {
+      "price": 21.1,
+      "chgPct": 0.38
     },
-    "ITBEES": {
-      "price": 35.57,
-      "chgPct": -0.25
+    "PAYTM": {
+      "price": 1708.0,
+      "chgPct": 0.72
     },
-    "GOLDBEES": {
-      "price": 101.67,
-      "chgPct": 0.23
-    },
-    "MON100": {
-      "price": 281.71,
-      "chgPct": 2.21
-    },
-    "MID150BEES": {
-      "price": 231.15,
-      "chgPct": 0.3
+    "NIFTYBEES": {
+      "price": 289.26,
+      "chgPct": 0.42
     },
     "JUNIORBEES": {
       "price": 774.46,
       "chgPct": -0.04
     },
+    "MID150BEES": {
+      "price": 231.15,
+      "chgPct": 0.3
+    },
+    "BANKBEES": {
+      "price": 651.81,
+      "chgPct": 0.15
+    },
+    "GOLDBEES": {
+      "price": 101.67,
+      "chgPct": 0.23
+    },
+    "SILVERBEES": {
+      "price": 140.82,
+      "chgPct": 0.26
+    },
+    "MON100": {
+      "price": 281.71,
+      "chgPct": 2.21
+    },
     "LIQUIDBEES": {
       "price": 1000.0,
       "chgPct": 0.0
+    },
+    "ITBEES": {
+      "price": 35.57,
+      "chgPct": -0.25
     },
     "NVDA": {
       "price": 134.85,
       "chgPct": -1.33
     },
-    "AAPL": {
-      "price": 337.33,
-      "chgPct": -0.78
-    },
     "AMZN": {
       "price": 270.02,
       "chgPct": -0.67
+    },
+    "MSFT": {
+      "price": 457.31,
+      "chgPct": -1.05
     },
     "TSLA": {
       "price": 389.99,
       "chgPct": 0.63
     },
-    "MSFT": {
-      "price": 457.31,
-      "chgPct": -1.05
+    "AAPL": {
+      "price": 337.33,
+      "chgPct": -0.78
     },
     "GOOGL": {
       "price": 281.25,
@@ -339,20 +339,16 @@
       "price": 117886.74,
       "chgPct": -0.39
     },
-    "BRENT": {
-      "price": 90.26,
-      "chgPct": 0.12
-    },
     "CRUDEOIL": {
       "price": 80.64,
       "chgPct": 0.94
+    },
+    "BRENT": {
+      "price": 90.26,
+      "chgPct": 0.12
     }
   },
   "fx": {
-    "USDINR": {
-      "price": 93.56,
-      "chgPct": -0.13
-    },
     "EURINR": {
       "price": 98.64,
       "chgPct": -0.56
@@ -360,6 +356,10 @@
     "GBPINR": {
       "price": 118.55,
       "chgPct": -0.36
+    },
+    "USDINR": {
+      "price": 93.56,
+      "chgPct": -0.13
     }
   },
   "world": {
@@ -367,21 +367,21 @@
       "price": 7265.61,
       "chgPct": -0.9
     },
+    "FTSE100": {
+      "price": 10960.29,
+      "chgPct": 0.11
+    },
     "NDX": {
       "price": 27264.36,
       "chgPct": -1.06
-    },
-    "HSI": {
-      "price": 22773.48,
-      "chgPct": 0.22
     },
     "NIKKEI": {
       "price": 61060.46,
       "chgPct": 0.5
     },
-    "FTSE100": {
-      "price": 10960.29,
-      "chgPct": 0.11
+    "HSI": {
+      "price": 22773.48,
+      "chgPct": 0.22
     }
   }
 }
