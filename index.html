@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Subhartha — Indian Markets Terminal | Stocks, F&amp;O, Mutual Funds &amp; Wealth</title>
   <meta name="description" content="Subhartha is a free Indian markets terminal featuring live FX & AMFI 10,000+ mutual funds, 24-indicator stock charts, Black-Scholes Options F&O payoff analysis, 10-broker charge comparator, virtual ₹10L paper desk, risk guardrails, and wealth tracking." />
-  <meta name="theme-color" content="#090B1A" />
+  <meta name="theme-color" content="#0B3327" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Subhartha" />
@@ -49,78 +49,38 @@
 
   <style>
     /* =========================================================================
-       SUBHARTHA DESIGN TOKENS — 4 INSTITUTIONAL THEMES + DAY/NIGHT SUPPORT
-       Default: Indigo Sovereign & Luminous Gold (Matched to Official Logo #18)
+       SUBHARTHA DESIGN TOKENS — DAY (ROYAL IVORY) & NIGHT (TOKYO PRO)
+       Day: Royal Ivory, Deep Emerald Green & Antique Gold
+       Night: Tokyo Carbon Obsidian, Amber Gold & Crisp Cyan
        ========================================================================= */
     :root,
-    body.theme-indigo {
-      --bg-page: #090B1A;
-      --bg-card: #12162E;
-      --bg-card-2: #191F3D;
-      --bg-nav: rgba(11, 14, 31, 0.96);
-      --bg-sub: #0E1228;
-      --txt-main: #F8FAFC;
-      --txt-sec: #CBD5E1;
-      --txt-mut: #8693B2;
-      --txt-gold: #F5B731;
-      --txt-indigo: #818CF8;
-      --txt-gain: #34D399;
-      --txt-loss: #FB7185;
-      --border-main: rgba(129, 140, 248, 0.18);
-      --border-gold: rgba(245, 183, 49, 0.45);
-      --btn-gold-bg: linear-gradient(135deg, #FDE047 0%, #F5B731 55%, #C98A12 100%);
-      --btn-gold-txt: #090B1A;
-      --chart-bg: #0B0E20;
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.34);
-      --bg-radial: radial-gradient(circle at 18% 0%, rgba(99, 102, 241, 0.14) 0%, transparent 45%),
-                   radial-gradient(circle at 86% 10%, rgba(245, 183, 49, 0.08) 0%, transparent 38%);
-    }
-
-    body.theme-indigo.mode-light {
-      --bg-page: #F5F6FB;
-      --bg-card: #FFFFFF;
-      --bg-card-2: #EEF0F9;
-      --bg-nav: rgba(30, 27, 75, 0.98);
-      --bg-sub: #25225C;
-      --txt-main: #14162E;
-      --txt-sec: #3F4766;
-      --txt-mut: #6A7292;
-      --txt-gold: #B87B0E;
-      --txt-indigo: #4338CA;
-      --txt-gain: #059669;
-      --txt-loss: #DC2626;
-      --border-main: rgba(30, 27, 75, 0.12);
-      --border-gold: rgba(202, 138, 4, 0.42);
-      --btn-gold-bg: linear-gradient(135deg, #F5B731, #CA8A04);
-      --btn-gold-txt: #0F1124;
-      --chart-bg: #FFFFFF;
-      --shadow-card: 0 4px 18px rgba(30, 27, 75, 0.07);
-      --bg-radial: none;
-    }
-
     body.theme-euro {
-      --bg-page: #F6F2E9;
-      --bg-card: #FFFDF8;
-      --bg-card-2: #EFE9D8;
-      --bg-nav: #0B3327;
-      --bg-sub: #0F4031;
-      --txt-main: #11241D;
-      --txt-sec: #41564C;
-      --txt-mut: #6B7E75;
-      --txt-gold: #9E6E14;
-      --txt-indigo: #1E3A8A;
-      --txt-gain: #0E7A56;
-      --txt-loss: #C0392B;
-      --border-main: rgba(11, 51, 39, 0.13);
-      --border-gold: rgba(184, 134, 45, 0.48);
-      --btn-gold-bg: linear-gradient(135deg, #C89328, #9C6B14);
-      --btn-gold-txt: #FFFDF8;
-      --chart-bg: #FFFDF8;
-      --shadow-card: 0 4px 18px rgba(11, 51, 39, 0.08);
+      color-scheme: light;
+      --bg-page: #F2F5F3;
+      --bg-card: #FFFFFF;
+      --bg-card-2: #E9F0ED;
+      --bg-nav: #0A362A;
+      --bg-sub: #124839;
+      --txt-main: #0D1E19;
+      --txt-sec: #2F453E;
+      --txt-mut: #526961;
+      --txt-gold: #8A5A00;
+      --txt-indigo: #1D4ED8;
+      --txt-gain: #047857;
+      --txt-loss: #BE123C;
+      --border-main: #D6E0DC;
+      --border-gold: #D4A73F;
+      --btn-gold-bg: linear-gradient(135deg, #F7CB5C 0%, #E5A922 100%);
+      --btn-gold-txt: #121B17;
+      --chart-bg: #FFFFFF;
+      --row-hover: #E2ECE8;
+      --track-bg: #D2DDD8;
+      --shadow-card: 0 1px 2px rgba(10, 36, 28, 0.05), 0 6px 18px rgba(10, 36, 28, 0.05);
       --bg-radial: none;
     }
 
     body.theme-tokyo {
+      color-scheme: dark;
       --bg-page: #050608;
       --bg-card: #0E1117;
       --bg-card-2: #161B24;
@@ -133,36 +93,15 @@
       --txt-indigo: #38BDF8;
       --txt-gain: #10B981;
       --txt-loss: #F43F5E;
-      --border-main: rgba(255, 255, 255, 0.10);
-      --border-gold: rgba(245, 158, 11, 0.42);
-      --btn-gold-bg: linear-gradient(135deg, #FBBF24, #D97706);
+      --border-main: rgba(255, 255, 255, 0.11);
+      --border-gold: rgba(245, 158, 11, 0.45);
+      --btn-gold-bg: linear-gradient(135deg, #FBBF24 0%, #F59E0B 55%, #D97706 100%);
       --btn-gold-txt: #050608;
       --chart-bg: #07090D;
-      --shadow-card: none;
+      --row-hover: rgba(255, 255, 255, 0.06);
+      --track-bg: rgba(255, 255, 255, 0.10);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
       --bg-radial: none;
-    }
-
-    body.theme-auric {
-      --bg-page: #070B12;
-      --bg-card: #0E1624;
-      --bg-card-2: #141F32;
-      --bg-nav: rgba(6, 10, 17, 0.96);
-      --bg-sub: #0B121F;
-      --txt-main: #F4F7FB;
-      --txt-sec: #A9BAD0;
-      --txt-mut: #6A7E98;
-      --txt-gold: #F2B63D;
-      --txt-indigo: #22D3EE;
-      --txt-gain: #1CD4A6;
-      --txt-loss: #F25C66;
-      --border-main: rgba(34, 211, 238, 0.15);
-      --border-gold: rgba(242, 182, 61, 0.44);
-      --btn-gold-bg: linear-gradient(135deg, #FCE38A 0%, #F0A828 55%, #B87314 100%);
-      --btn-gold-txt: #070B12;
-      --chart-bg: #060A11;
-      --shadow-card: 0 8px 26px rgba(0, 0, 0, 0.42);
-      --bg-radial: radial-gradient(circle at 50% -6%, rgba(14, 165, 198, 0.14) 0%, transparent 48%),
-                   radial-gradient(circle at 90% 18%, rgba(240, 168, 40, 0.08) 0%, transparent 42%);
     }
 
     * { box-sizing: border-box; }
@@ -177,6 +116,27 @@
       color: var(--txt-main);
     }
 
+    /* Prevent Notepad-style blinking text cursor on headings, cards & UI chrome */
+    body, body * {
+      caret-color: transparent;
+    }
+    input, textarea, [contenteditable="true"] {
+      caret-color: auto;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    button, header, nav, footer, label, svg,
+    .sa-topbar, .sa-subbar, .sa-mobile-nav, .sa-ticker-wrap,
+    h1, h2, h3, h4, .font-brand, .font-serif {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    :focus:not(:focus-visible) { outline: none; }
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--txt-gold);
+      outline-offset: 2px;
+    }
+
     .font-brand { font-family: 'Cinzel', Georgia, 'Times New Roman', serif; }
     .font-serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
     .font-mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
@@ -184,23 +144,33 @@
     .sa-card {
       background: var(--bg-card);
       border: 1px solid var(--border-main);
-      border-radius: 1.1rem;
+      border-radius: 1.05rem;
       box-shadow: var(--shadow-card);
+    }
+    .sa-hero-card {
+      border-top: 3px solid var(--border-gold) !important;
     }
     .sa-card-2 {
       background: var(--bg-card-2);
       border: 1px solid var(--border-main);
-      border-radius: 0.9rem;
+      border-radius: 0.85rem;
+    }
+    .sa-tile {
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .sa-tile:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-gold);
     }
     .sa-btn-gold {
       background: var(--btn-gold-bg);
       color: var(--btn-gold-txt);
       font-weight: 800;
       border-radius: 0.75rem;
-      box-shadow: 0 4px 14px rgba(245, 183, 49, 0.22);
-      transition: transform 0.12s ease, opacity 0.15s ease;
+      box-shadow: 0 2px 10px rgba(212, 155, 25, 0.24);
+      transition: transform 0.12s ease, opacity 0.15s ease, filter 0.15s ease;
     }
-    .sa-btn-gold:hover { opacity: 0.94; }
+    .sa-btn-gold:hover { filter: brightness(1.03); }
     .sa-btn-gold:active { transform: scale(0.97); }
 
     .txt-main { color: var(--txt-main); }
@@ -215,6 +185,90 @@
     .badge-loss { background: rgba(244, 63, 94, 0.15); color: var(--txt-loss); border: 1px solid rgba(244, 63, 94, 0.32); }
     .badge-gold { background: rgba(245, 183, 49, 0.16); color: var(--txt-gold); border: 1px solid rgba(245, 183, 49, 0.38); }
     .badge-indigo { background: rgba(129, 140, 248, 0.16); color: var(--txt-indigo); border: 1px solid rgba(129, 140, 248, 0.34); }
+    body.theme-tokyo .badge-indigo { background: rgba(56, 189, 248, 0.13); border-color: rgba(56, 189, 248, 0.32); }
+
+    /* High-contrast solid-tinted badges for Day theme readability */
+    body.theme-euro .badge-gain { background: #E6F7F0; color: #065F46; border: 1px solid #9ADCC2; }
+    body.theme-euro .badge-loss { background: #FDECEF; color: #9F1239; border: 1px solid #F7BDC8; }
+    body.theme-euro .badge-gold { background: #FDF4DC; color: #7C4E00; border: 1px solid #EBD08A; }
+    body.theme-euro .badge-indigo { background: #EAF2FF; color: #1E40AF; border: 1px solid #B7D2FA; }
+
+    .sa-row-hover:hover { background: var(--row-hover); }
+    .sa-track { background: var(--track-bg); }
+    body.theme-euro .hover\:bg-white\/5:hover,
+    body.theme-euro .hover\:bg-white\/10:hover { background: #E2ECE8; }
+    body.theme-euro #globalSearchDrop button:hover { background: #E9F0ED !important; }
+    body.theme-euro .bg-black\/20 { background: #D2DDD8; }
+    body.theme-euro .bg-amber-400\/10 { background: #FDF4DC; }
+    body.theme-euro .bg-amber-400\/5 { background: #FEF9EA; }
+    body.theme-euro .sa-card-2 { border-color: #D3DED9; }
+    body.theme-euro .sa-topbar .hover\:bg-white\/10:hover,
+    body.theme-euro .sa-topbar .hover\:bg-white\/20:hover,
+    body.theme-euro .sa-subbar .hover\:bg-white\/20:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* Crisp white interactive form fields in Day theme */
+    body.theme-euro main input:not([type="range"]):not([type="file"]):not(.bg-transparent),
+    body.theme-euro main select,
+    body.theme-euro main textarea,
+    body.theme-euro #holdingModal input:not([type="range"]),
+    body.theme-euro #holdingModal select,
+    body.theme-euro #csvImportModal textarea,
+    body.theme-euro #dbModal input,
+    body.theme-euro #aiDrawerBackdrop input {
+      border: 1px solid #C2D0CB;
+      background-color: #FFFFFF;
+      color: #0D1E19;
+    }
+    body.theme-euro main input:not([type="range"]):focus,
+    body.theme-euro main select:focus,
+    body.theme-euro main textarea:focus {
+      border-color: #0A362A;
+      box-shadow: 0 0 0 2px rgba(10, 54, 42, 0.14);
+      outline: none;
+    }
+
+    /* Always-Accessible Real-Time Portfolio Pulse Strip (1-Tap Privacy Hide/Show) */
+    .sa-pf-bar {
+      background: var(--bg-card-2);
+      border-bottom: 1px solid var(--border-main);
+    }
+    body.theme-euro .sa-pf-bar {
+      background: #E8F0EC;
+      border-bottom-color: #C7D7D0;
+    }
+    body.theme-tokyo .sa-pf-bar {
+      background: #0A0D13;
+      border-bottom-color: rgba(245, 158, 11, 0.22);
+    }
+
+    /* Slim Auto-Scrolling Market Ticker Tape */
+    .sa-ticker-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-main);
+      white-space: nowrap;
+      height: 30px;
+      display: flex;
+      align-items: center;
+    }
+    .sa-ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      width: max-content;
+      padding: 0 12px;
+      animation: saMarquee 44s linear infinite;
+      will-change: transform;
+    }
+    .sa-ticker-wrap:hover .sa-ticker-track,
+    .sa-ticker-wrap:active .sa-ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes saMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
 
     .sa-topbar {
       background: var(--bg-nav);
@@ -224,7 +278,7 @@
     }
     .sa-subbar {
       background: var(--bg-sub);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     }
     .sa-mobile-nav {
       background: var(--bg-nav);
@@ -239,8 +293,8 @@
 
     /* Highlighted selected Option Chain strike */
     .oc-selected {
-      background: rgba(245, 183, 49, 0.18) !important;
-      outline: 1px solid rgba(245, 183, 49, 0.65);
+      background: rgba(245, 183, 49, 0.22) !important;
+      outline: 1px solid rgba(212, 167, 63, 0.78);
     }
 
     /* Smooth spin on manual refresh */
@@ -248,12 +302,12 @@
     .sa-spin { animation: saSpin 0.55s ease; }
 
     @media print {
-      header, nav, footer, #mobileBottomNav, #dpdpBanner, #saToast { display: none !important; }
+      header, nav, footer, #saTickerTape, #mobileBottomNav, #dpdpBanner, #saToast { display: none !important; }
       body { background: #fff !important; color: #000 !important; }
     }
   </style>
 </head>
-<body class="theme-indigo">
+<body class="theme-euro">
 
   <!-- =========================================================================
        1. STICKY TOP COMMAND BAR (Official Logo #18 + Search + 4 Main Channels)
@@ -262,8 +316,8 @@
     <div class="sa-topbar px-3 sm:px-5 py-2.5">
       <div class="max-w-[1440px] mx-auto flex flex-wrap lg:flex-nowrap items-center justify-between gap-2.5">
 
-        <!-- Sole Official Logo #18 Refresh Button -->
-        <button onclick="refreshTerminal()" class="flex items-center gap-2.5 text-left shrink-0 active:scale-95 transition" title="Reset &amp; Refresh Subhartha Terminal">
+        <!-- Sole Official Logo #18 Home Redirect Button -->
+        <button type="button" onclick="goHome()" class="flex items-center gap-2.5 text-left shrink-0 active:scale-95 transition" title="Go to Subhartha Home Page">
           <div id="saLogoWrap" class="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg shrink-0" style="background:#0E1624; border:1px solid rgba(245,183,49,0.75);">
             <svg viewBox="0 0 40 40" class="w-6 h-6" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Subhartha Official Logo 18">
               <rect x="13" y="6" width="18" height="4.5" rx="2.25" fill="#F5B731"/>
@@ -277,7 +331,7 @@
           </div>
           <div class="leading-tight">
             <div class="font-brand font-bold text-sm tracking-[0.18em] text-white uppercase">SUBHARTHA</div>
-            <div class="text-[9px] font-mono text-amber-300/85 tracking-wider">INDIAN MARKETS TERMINAL</div>
+            <div class="text-[9px] font-mono text-amber-300/90 tracking-wider">INDIAN MARKETS TERMINAL</div>
           </div>
         </button>
 
@@ -287,49 +341,60 @@
                  oninput="handleGlobalSearch(this.value)"
                  onfocus="handleGlobalSearch(this.value)"
                  placeholder="Search Reliance, HAL, Nifty, or 10,000+ AMFI Funds..."
-                 class="w-full px-3.5 py-2 pr-8 rounded-xl bg-white/10 text-white placeholder-slate-300/70 border border-white/15 text-xs focus:outline-none focus:border-amber-400" />
-          <button onclick="clearGlobalSearch()" id="globalSearchClear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-300 hover:text-white px-1">✕</button>
+                 class="w-full px-3.5 py-2 pr-8 rounded-xl bg-white/10 text-white placeholder-slate-200/75 border border-white/20 text-xs focus:outline-none focus:border-amber-400" />
+          <button type="button" onclick="clearGlobalSearch()" id="globalSearchClear" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-200 hover:text-white px-1">✕</button>
           <div id="globalSearchDrop" class="hidden absolute left-0 right-0 top-full mt-1.5 max-h-[380px] overflow-y-auto sa-card p-2 z-50 shadow-2xl space-y-1" style="border:1px solid var(--border-gold);"></div>
         </div>
 
         <!-- Desktop 4 Main Channel Pills -->
         <div class="hidden lg:flex items-center gap-1 order-3">
-          <button id="nav_pulse" onclick="openView('pulse')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold sa-btn-gold transition">Home</button>
-          <button id="nav_mf" onclick="openView('mf')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/85 hover:bg-white/10 transition">Mutual Funds</button>
-          <button id="nav_options" onclick="openView('options')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/85 hover:bg-white/10 transition">Options F&amp;O</button>
-          <button id="nav_portfolio" onclick="openView('portfolio')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/85 hover:bg-white/10 transition">My Wealth</button>
+          <button type="button" id="nav_pulse" onclick="openView('pulse')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold sa-btn-gold transition">Home</button>
+          <button type="button" id="nav_mf" onclick="openView('mf')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/85 hover:bg-white/10 transition">Mutual Funds</button>
+          <button type="button" id="nav_options" onclick="openView('options')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/85 hover:bg-white/10 transition">Options F&amp;O</button>
+          <button type="button" id="nav_portfolio" onclick="openView('portfolio')" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white/85 hover:bg-white/10 transition">My Wealth</button>
         </div>
 
         <!-- Right Action Buttons -->
         <div class="flex items-center gap-1.5 order-2 lg:order-4 shrink-0">
-          <button onclick="openAiDesk()" class="px-2.5 py-1.5 rounded-xl sa-btn-gold text-[11px] flex items-center gap-1" title="Ask Subhartha AI Desk">✨ AI Desk</button>
-          <button onclick="openShareModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold border border-white/15" title="Share &amp; Download Logo #18 Card">🔗 Share</button>
-          <button onclick="toggleLeftRailMobile()" class="lg:hidden px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold border border-white/15" title="Open Market Sidebar">☰</button>
+          <button type="button" onclick="openAiDesk()" class="px-2.5 py-1.5 rounded-xl sa-btn-gold text-[11px] flex items-center gap-1" title="Ask Subhartha AI Desk">✨ AI Desk</button>
+          <button type="button" onclick="openShareModal()" class="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold border border-white/15" title="Share &amp; Download Logo #18 Card">🔗 Share</button>
         </div>
       </div>
     </div>
 
-    <!-- Top Utility Sub-Bar -->
+    <!-- Top Utility Sub-Bar (with Smaller Left-Side Logo #18 Categories Toggle) -->
     <div class="sa-subbar px-3 sm:px-5 py-1.5">
       <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2 text-[10.5px] font-mono text-white/90">
         <div class="flex items-center gap-2 flex-wrap">
+          <button type="button" id="railToggleLogoBtn" onclick="toggleCategoryRail()" class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg border border-amber-400/75 bg-amber-400/15 hover:bg-amber-400/25 text-white font-bold transition active:scale-95" title="Click to Hide Categories">
+            <svg viewBox="0 0 40 40" class="w-4 h-4 shrink-0" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="13" y="6" width="18" height="4.5" rx="2.25" fill="#F5B731"/>
+              <rect x="9" y="12.5" width="14" height="4.5" rx="2.25" fill="#FDE047"/>
+              <rect x="25" y="12.5" width="6" height="4.5" rx="2.25" fill="#818CF8"/>
+              <rect x="12" y="18.5" width="16" height="4.5" rx="2.25" fill="#F5B731"/>
+              <rect x="9" y="24.5" width="6" height="4.5" rx="2.25" fill="#818CF8"/>
+              <rect x="17" y="24.5" width="14" height="4.5" rx="2.25" fill="#FDE047"/>
+              <rect x="9" y="30.5" width="18" height="4.5" rx="2.25" fill="#F5B731"/>
+            </svg>
+            <span id="railToggleLabel" class="text-[10px] tracking-wide">Categories</span>
+            <span id="railToggleChevron" class="text-[9px] text-amber-300">▾</span>
+          </button>
+          <span class="text-white/30">|</span>
           <span class="inline-flex items-center gap-1.5">
             <span id="liveStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="liveStatusTxt" class="font-bold">REF 31 DEC 2026</span>
           </span>
           <span class="text-white/30">|</span>
-          <span id="istClockTxt" class="text-slate-300">IST</span>
+          <span id="saSessionPill" class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-bold text-amber-200 tracking-wide">IST</span>
+          <span id="istClockTxt" class="text-slate-200">IST</span>
           <span id="feedUsdInrTop" class="hidden sm:inline text-amber-300">USD/INR ₹93.71</span>
         </div>
 
         <div class="flex items-center gap-1.5 flex-wrap">
-          <!-- Theme Switcher -->
-          <div class="hidden sm:flex items-center gap-1 mr-1">
-            <button onclick="setTheme('indigo')" id="thBtn_indigo" class="px-2 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10">1. Indigo</button>
-            <button onclick="toggleIndigoMode()" id="thModeToggle" class="px-1.5 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10" title="Switch Day / Night">☀️</button>
-            <button onclick="setTheme('euro')" id="thBtn_euro" class="px-2 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10">2. Ivory</button>
-            <button onclick="setTheme('tokyo')" id="thBtn_tokyo" class="px-2 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10">3. Tokyo</button>
-            <button onclick="setTheme('auric')" id="thBtn_auric" class="px-2 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10">4. Auric</button>
+          <!-- Day (Royal Ivory) & Night (Tokyo Pro) Switcher -->
+          <div class="flex items-center gap-1 mr-1">
+            <button type="button" onclick="setTheme('euro')" id="thBtn_day" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10" title="Day Mode — Royal Ivory, Emerald &amp; Gold">☀️ Day</button>
+            <button type="button" onclick="setTheme('tokyo')" id="thBtn_night" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10" title="Night Mode — Tokyo Pro Dark">🌙 Night</button>
           </div>
           <button onclick="refreshCurrentView()" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 font-bold" title="Refresh Current View &amp; Live Feeds">↻ Refresh</button>
           <button onclick="openDbModal()" id="dbTopBtn" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-200 font-bold" title="Free Google Sheets / Supabase Analytics">📊 DB</button>
@@ -339,7 +404,15 @@
         </div>
       </div>
     </div>
+
+    <!-- Real-Time Portfolio Pulse Strip (Always Present • 1-Tap Hide/Show Privacy Toggle) -->
+    <div id="topPortfolioBar" class="sa-pf-bar px-3 sm:px-5 py-1" aria-label="Real-Time Portfolio Summary"></div>
   </header>
+
+  <!-- Slim Live Market Ticker Tape (Click any index to filter in current category; hover to pause) -->
+  <div id="saTickerTape" class="sa-ticker-wrap" aria-label="Market Ticker Tape">
+    <div id="saTickerTrack" class="sa-ticker-track"></div>
+  </div>
 
   <!-- Alert Trigger Banner -->
   <div id="alertHitStrip" class="hidden max-w-[1440px] mx-auto px-3 sm:px-5 pt-2"></div>
@@ -348,9 +421,9 @@
        2. MAIN WORKSPACE (LEFT RAIL + RESPONSIVE MAIN STAGE)
        ========================================================================= -->
   <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 pb-24 lg:pb-8 flex gap-4 relative">
-    <!-- Left Market Sidebar (Desktop Fixed / Mobile Drawer) -->
+    <!-- Left Market Sidebar (Desktop Collapsible / Mobile Drawer) -->
     <aside id="leftRailBackdrop" class="hidden lg:block fixed lg:static inset-0 z-30 bg-black/60 lg:bg-transparent p-3 lg:p-0 overflow-y-auto lg:overflow-visible" onclick="if(event.target===this) toggleLeftRailMobile(false)">
-      <div id="leftRail" class="w-[268px] lg:w-[248px] shrink-0 space-y-3"></div>
+      <div id="leftRail" class="w-[278px] lg:w-[264px] shrink-0 space-y-3"></div>
     </aside>
 
     <!-- Primary Content Area -->
@@ -594,7 +667,7 @@
     const INDICES = [
       { id: 'NIFTY',      name: 'NIFTY 50',     price: 25085.20, chgPct: 0.03,  note: 'Benchmark 50' },
       { id: 'SENSEX',     name: 'BSE SENSEX',   price: 81726.17, chgPct: 0.22,  note: '30 Bluechips' },
-      { id: 'BANKNIFTY',  name: 'BANK NIFTY',   price: 62653.45, chgPct: -0.31, note: '12 Major Banks' },
+      { id: 'BANKNIFTY',  name: 'BANK NIFTY',   price: 62653.45, chgPct: -0.31, note: '14 Major Banks' },
       { id: 'FINNIFTY',   name: 'FIN NIFTY',    price: 27855.50, chgPct: -1.46, note: 'Financial Services' },
       { id: 'MIDCAP150',  name: 'MIDCAP 150',   price: 22136.15, chgPct: -0.89, note: 'Mid-Cap Pulse' },
       { id: 'VIX',        name: 'INDIA VIX',    price: 13.39,    chgPct: 2.21,  note: 'Calm (<15)' },
@@ -602,6 +675,100 @@
       { id: 'NIFTYAUTO',  name: 'NIFTY AUTO',   price: 23140.25, chgPct: -0.45, note: 'Auto Sector' },
       { id: 'NIFTYPHARMA',name: 'NIFTY PHARMA', price: 22485.10, chgPct: 0.64,  note: 'Pharma Index' }
     ];
+
+    /* Verified Dec 2026 Index Constituent Mapping — Powers Strict Context-Aware Filtering */
+    const INDEX_CONFIG = {
+      NIFTY: {
+        name: 'NIFTY 50',
+        desc: 'India’s flagship 50 largest & most liquid NSE companies (showing 36 curated constituents tracked in Subhartha).',
+        stocks: ['HDFCBANK','ICICIBANK','RELIANCE','BHARTIARTL','LT','SBIN','INFY','AXISBANK','KOTAKBANK','M_M','BAJFINANCE','ITC','ETERNAL','TCS','SUNPHARMA','TITAN','HINDUNILVR','MARUTI','BSE','NTPC','ULTRACEMCO','HCLTECH','BEL','TATASTEEL','HINDALCO','SHRIRAMFIN','INDIGO','POWERGRID','TECHM','TRENT','COALINDIA','ONGC','DRREDDY','CIPLA','JIOFIN','TATAMOTORS'],
+        mfIds: ['utinifty', 'navinifty'],
+        mfLabel: 'Nifty 50 Index Funds',
+        mfQuery: 'Nifty 50 Index Direct',
+        fnoUnd: 'NIFTY',
+        fnoNote: ''
+      },
+      SENSEX: {
+        name: 'BSE SENSEX',
+        desc: 'BSE’s benchmark 30 bluechip companies (showing curated Dec 2026 constituents tracked in Subhartha).',
+        stocks: ['RELIANCE','HDFCBANK','ICICIBANK','SBIN','KOTAKBANK','AXISBANK','TCS','INFY','HCLTECH','TECHM','BEL','NTPC','POWERGRID','BAJFINANCE','SHRIRAMFIN','LT','ULTRACEMCO','TATAMOTORS','M_M','MARUTI','SUNPHARMA','ITC','HINDUNILVR','TITAN','TATASTEEL','BHARTIARTL','ETERNAL'],
+        mfIds: [],
+        mfLabel: 'BSE Sensex Index Funds',
+        mfQuery: 'Sensex Index Direct',
+        fnoUnd: null,
+        fnoNote: 'BSE Sensex option chain is not loaded inside Subhartha yet. Choose NIFTY, BANKNIFTY, FINNIFTY or stock options, or inspect Sensex constituent stocks.'
+      },
+      BANKNIFTY: {
+        name: 'BANK NIFTY',
+        desc: 'NSE’s expanded 14-bank index covering top private & PSU lenders (showing curated banks tracked in Subhartha).',
+        stocks: ['HDFCBANK','ICICIBANK','SBIN','KOTAKBANK','AXISBANK','YESBANK'],
+        mfIds: ['sbibank'],
+        mfLabel: 'Banking & Financial Funds',
+        mfQuery: 'Nifty Bank Index Direct',
+        fnoUnd: 'BANKNIFTY',
+        fnoNote: ''
+      },
+      FINNIFTY: {
+        name: 'FIN NIFTY',
+        desc: 'Nifty Financial Services — major banks, NBFCs & capital-market institutions tracked in Subhartha.',
+        stocks: ['HDFCBANK','ICICIBANK','SBIN','KOTAKBANK','AXISBANK','BAJFINANCE','SHRIRAMFIN','JIOFIN','BSE'],
+        mfIds: ['sbibank'],
+        mfLabel: 'Financial Services Funds',
+        mfQuery: 'Financial Services Index Direct',
+        fnoUnd: 'FINNIFTY',
+        fnoNote: ''
+      },
+      MIDCAP150: {
+        name: 'MIDCAP 150',
+        desc: 'Curated Nifty Midcap 150 growth stocks tracked inside Subhartha.',
+        stocks: ['MAZDOCK','BDL','RVNL','COFORGE','KPITTECH','CDSL','MCX','YESBANK','PAYTM'],
+        mfIds: ['motilalmid', 'hdfcmid', 'edmid', 'kotakmid'],
+        mfLabel: 'Mid Cap Mutual Funds',
+        mfQuery: 'Midcap 150 Index Direct',
+        fnoUnd: null,
+        fnoNote: 'MIDCAP 150 does not have a standalone option chain loaded in Subhartha. Select NIFTY, BANKNIFTY, FINNIFTY or inspect Midcap 150 stocks.'
+      },
+      VIX: {
+        name: 'INDIA VIX',
+        desc: 'India VIX measures 30-day expected volatility of NIFTY 50 options — showing high-liquidity NIFTY 50 F&O leaders.',
+        stocks: ['HDFCBANK','ICICIBANK','RELIANCE','SBIN','BAJFINANCE','TCS','INFY','TATAMOTORS','TATASTEEL','HINDALCO','ETERNAL','TRENT'],
+        mfIds: ['hdfcbaf', 'icicimulti', 'iciciliquid', 'sbigold'],
+        mfLabel: 'Defensive & Low-Volatility Funds',
+        mfQuery: 'Low Volatility 30 Index Direct',
+        fnoUnd: 'NIFTY',
+        fnoNote: 'India VIX tracks 30-day implied volatility of NIFTY 50 options — displaying the NIFTY 50 Options Chain.'
+      },
+      NIFTYIT: {
+        name: 'NIFTY IT',
+        desc: 'NSE’s 10 leading IT exporters (showing 6 verified constituents tracked in Subhartha).',
+        stocks: ['INFY','TCS','HCLTECH','TECHM','COFORGE','WIPRO'],
+        mfIds: [],
+        mfLabel: 'Nifty IT Index Funds',
+        mfQuery: 'Nifty IT Index Direct',
+        fnoUnd: 'TCS',
+        fnoNote: 'NIFTY IT has no standalone index chain loaded — displaying TCS Options (top NIFTY IT constituent in Subhartha).'
+      },
+      NIFTYAUTO: {
+        name: 'NIFTY AUTO',
+        desc: 'Curated Nifty Auto index constituents tracked inside Subhartha.',
+        stocks: ['M_M','MARUTI','TATAMOTORS'],
+        mfIds: [],
+        mfLabel: 'Nifty Auto Index Funds',
+        mfQuery: 'Nifty Auto Index Direct',
+        fnoUnd: null,
+        fnoNote: 'NIFTY AUTO does not have a standalone index option chain loaded in Subhartha. Select another underlying or inspect Nifty Auto stocks.'
+      },
+      NIFTYPHARMA: {
+        name: 'NIFTY PHARMA',
+        desc: 'Curated Nifty Pharma index constituents tracked inside Subhartha.',
+        stocks: ['SUNPHARMA','CIPLA','DRREDDY'],
+        mfIds: [],
+        mfLabel: 'Nifty Pharma Index Funds',
+        mfQuery: 'Nifty Pharma Index Direct',
+        fnoUnd: null,
+        fnoNote: 'NIFTY PHARMA does not have a standalone index option chain loaded in Subhartha. Select another underlying or inspect Nifty Pharma stocks.'
+      }
+    };
 
     const ASSETS = {
       RELIANCE:   { sym: 'RELIANCE',   name: 'Reliance Industries Ltd',     price: 1225.10, chgPct: 0.34,  cap: 'Large Cap', sector: 'Energy',   pe: 23.6, roe: 10.2, de: 0.39, rsi: 54.4, cur: '₹' },
@@ -763,19 +930,23 @@
     /* Runtime caches */
     const _historyCache = {};
     const _mfHistCache = {};
+    const _mfIndexCache = {};
     const _liveSet = new Set();
 
     /* Global State (All localStorage keys match the Mobile App Edition for live sync) */
     const state = {
       view: 'pulse',
-      theme: loadLS('sa_theme_v2', 'indigo'),
-      indigoMode: loadLS('sa_indigo_mode_v2', 'dark'),
+      prevView: 'pulse',
+      theme: loadLS('sa_theme_mode_v3', 'euro'),
+      railOpen: loadLS('sa_rail_open_v1', true),
+      pfHidden: loadLS('sa_pf_hidden_v1', false),
       sid: loadLS('sa_sid_v2', 'SA-' + Math.random().toString(36).slice(2, 9).toUpperCase()),
       activeSym: 'RELIANCE',
       chartTf: '1D',
       chartStyle: 'candle',
       chartZoom: 1,
       activeIndicators: ['SMA20', 'EMA50', 'VOL', 'RSI'],
+      indexFilter: 'ALL',
       sectorFilter: 'ALL',
       capFilter: 'ALL',
       sectorQuery: '',
@@ -783,6 +954,7 @@
       glCap: 'Large Cap',
       compareSyms: ['RELIANCE', 'TCS', 'HDFCBANK'],
       activeBrokerTab: 'ALL',
+      wealthAssetFilter: 'ALL',
       watchlist: loadArrayLS('sa_watchlist_v2', ['RELIANCE', 'HDFCBANK', 'HAL', 'TCS', 'ETERNAL']),
       alerts: loadArrayLS('sa_alerts_v1', []),
       holdings: loadArrayLS('sa_holdings_v3', [
@@ -794,7 +966,10 @@
       pendingDelHoldingIdx: -1,
 
       // Mutual Funds State
+      mfIndexFilter: 'ALL',
       mfCat: 'ALL',
+      mfAmc: 'ALL',
+      mfQuick: 'ALL',
       mfActiveCode: null,
       mfRange: '3Y',
       mfSipM: 10000,
@@ -805,6 +980,8 @@
 
       // Options F&O State
       fnoUnd: 'NIFTY',
+      fnoIndexNotice: '',
+      fnoNoticeIdx: '',
       fnoDte: 7,
       fnoIv: 13.39,
       fnoLegs: [{ side: 'BUY', type: 'CE', strike: 25100, lots: 1, prem: 162.4 }],
@@ -879,36 +1056,72 @@
     function toggleLeftRailMobile(force) {
       const el = document.getElementById('leftRailBackdrop');
       if (!el) return;
-      const isDesktop = window.innerWidth >= 1024;
-      if (isDesktop) { el.classList.remove('hidden'); return; }
+      if (window.innerWidth >= 1024) {
+        applyRailVisibility();
+        return;
+      }
       const open = force !== undefined ? force : el.classList.contains('hidden');
       el.classList.toggle('hidden', !open);
+      updateRailToggleBtn(open);
     }
+
+    function updateRailToggleBtn(isOpen) {
+      const btn = document.getElementById('railToggleLogoBtn');
+      const chev = document.getElementById('railToggleChevron');
+      const lbl = document.getElementById('railToggleLabel');
+      if (chev) chev.textContent = isOpen ? '▾' : '▸';
+      if (lbl) lbl.textContent = isOpen ? 'Categories' : 'Categories';
+      if (btn) {
+        btn.title = isOpen ? 'Click to Hide Categories' : 'Click to Expand Categories';
+        btn.style.borderColor = isOpen ? 'rgba(245,183,49,0.85)' : 'rgba(255,255,255,0.28)';
+        btn.style.background = isOpen ? 'rgba(245,183,49,0.18)' : 'rgba(255,255,255,0.10)';
+      }
+    }
+
+    function applyRailVisibility() {
+      const el = document.getElementById('leftRailBackdrop');
+      if (!el) return;
+      if (window.innerWidth >= 1024) {
+        el.classList.remove('hidden');
+        el.classList.toggle('lg:block', !!state.railOpen);
+        el.classList.toggle('lg:hidden', !state.railOpen);
+        updateRailToggleBtn(!!state.railOpen);
+      } else {
+        el.classList.remove('lg:block', 'lg:hidden');
+        updateRailToggleBtn(!el.classList.contains('hidden'));
+      }
+    }
+
+    function toggleCategoryRail() {
+      if (window.innerWidth >= 1024) {
+        state.railOpen = !state.railOpen;
+        saveLS('sa_rail_open_v1', state.railOpen);
+        applyRailVisibility();
+        requestAnimationFrame(() => setTimeout(redrawAllVisibleCharts, 40));
+        showToast(state.railOpen ? '📂 Categories expanded' : 'Categories hidden — click logo again to expand');
+      } else {
+        toggleLeftRailMobile();
+      }
+    }
+    window.toggleCategoryRail = toggleCategoryRail;
 
     function setTheme(theme) {
-      state.theme = theme;
-      saveLS('sa_theme_v2', theme);
+      const valid = theme === 'tokyo' ? 'tokyo' : 'euro';
+      state.theme = valid;
+      saveLS('sa_theme_mode_v3', valid);
       document.body.classList.remove('theme-indigo', 'theme-euro', 'theme-tokyo', 'theme-auric', 'mode-light');
-      document.body.classList.add('theme-' + theme);
-      if (theme === 'indigo' && state.indigoMode === 'light') document.body.classList.add('mode-light');
-      ['indigo', 'euro', 'tokyo', 'auric'].forEach(k => {
-        const b = document.getElementById('thBtn_' + k);
-        if (b) b.className = k === theme
-          ? 'px-2 py-0.5 rounded-md text-[10px] font-extrabold sa-btn-gold'
-          : 'px-2 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10';
-      });
-      const mt = document.getElementById('thModeToggle');
-      if (mt) {
-        mt.classList.toggle('hidden', theme !== 'indigo');
-        mt.textContent = state.indigoMode === 'light' ? '🌙' : '☀️';
-      }
+      document.body.classList.add('theme-' + valid);
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) metaTheme.setAttribute('content', valid === 'euro' ? '#0A362A' : '#050608');
+      const dayBtn = document.getElementById('thBtn_day');
+      const nightBtn = document.getElementById('thBtn_night');
+      if (dayBtn) dayBtn.className = valid === 'euro'
+        ? 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold sa-btn-gold'
+        : 'px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10 text-white/85 hover:bg-white/20';
+      if (nightBtn) nightBtn.className = valid === 'tokyo'
+        ? 'px-2.5 py-0.5 rounded-md text-[10px] font-extrabold sa-btn-gold'
+        : 'px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10 text-white/85 hover:bg-white/20';
       redrawAllVisibleCharts();
-    }
-
-    function toggleIndigoMode() {
-      state.indigoMode = state.indigoMode === 'light' ? 'dark' : 'light';
-      saveLS('sa_indigo_mode_v2', state.indigoMode);
-      setTheme('indigo');
     }
 
     function updateNavBadges() {
@@ -949,6 +1162,7 @@
         requestAnimationFrame(() => {
           if (target === 'hub') { initHubPostRender(); hubSyncLiveFx(false); }
           else if (target === 'guard') drawJournalEquityCanvas();
+          else if (target === 'mf' && state.mfIndexFilter !== 'ALL') loadLiveAmfiForIndex(state.mfIndexFilter);
           redrawAllVisibleCharts();
         });
       } catch (err) {
@@ -963,6 +1177,7 @@
       if (!ASSETS[sym]) {
         ASSETS[sym] = { sym, name: sym, price: 100, chgPct: 0, cap: 'Custom', sector: 'Custom', pe: 0, roe: 0, de: 0, rsi: 50, cur: '₹' };
       }
+      if (state.view && state.view !== 'detail') state.prevView = state.view;
       state.activeSym = sym;
       state.chartZoom = 1;
       clearGlobalSearch();
@@ -970,17 +1185,56 @@
       openView('detail');
     }
 
+    /* Top Logo Action: Reset the page view & filters and redirect straight to Home */
+    function goHome() {
+      closeAllOverlays();
+      clearGlobalSearch();
+      state.chartZoom = 1;
+      state.indexFilter = 'ALL';
+      state.sectorFilter = 'ALL';
+      state.capFilter = 'ALL';
+      state.sectorQuery = '';
+      state.glMode = 'gainers';
+      state.glCap = 'Large Cap';
+      state.mfIndexFilter = 'ALL';
+      state.mfCat = 'ALL';
+      state.mfAmc = 'ALL';
+      state.mfQuick = 'ALL';
+      state.mfActiveCode = null;
+      state.fnoIndexNotice = '';
+      state.fnoNoticeIdx = '';
+      state.activeBrokerTab = 'ALL';
+      state.wealthAssetFilter = 'ALL';
+      state.view = 'pulse';
+      trackUserEvent('NAV_HOME_LOGO', 'pulse', 'navigation');
+      updateNavBadges();
+      renderLeftRail();
+      renderMainStage();
+      try {
+        window.scrollTo(0, 0);
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (e) {}
+      showToast('🏠 Home Page');
+    }
+    window.goHome = goHome;
+
     async function refreshTerminal() {
       const logo = document.getElementById('saLogoWrap');
       if (logo) { logo.classList.remove('sa-spin'); void logo.offsetWidth; logo.classList.add('sa-spin'); }
       closeAllOverlays();
       clearGlobalSearch();
       state.chartZoom = 1;
+      state.indexFilter = 'ALL';
       state.sectorFilter = 'ALL';
       state.capFilter = 'ALL';
       state.sectorQuery = '';
+      state.mfIndexFilter = 'ALL';
+      state.fnoIndexNotice = '';
+      state.fnoNoticeIdx = '';
       Object.keys(_historyCache).forEach(k => delete _historyCache[k]);
       Object.keys(_mfHistCache).forEach(k => delete _mfHistCache[k]);
+      Object.keys(_mfIndexCache).forEach(k => delete _mfIndexCache[k]);
       state.view = 'pulse';
       updateNavBadges();
       renderLeftRail();
@@ -997,14 +1251,18 @@
         Object.keys(_historyCache).forEach(k => delete _historyCache[k]);
         if (state.view === 'mf' || state.view === 'portfolio') {
           Object.keys(_mfHistCache).forEach(k => delete _mfHistCache[k]);
+          Object.keys(_mfIndexCache).forEach(k => delete _mfIndexCache[k]);
         }
         await syncAllLiveApis(false);
         updateNavBadges();
         renderLeftRail();
+        renderTopPortfolioBar();
+        renderTickerTape();
         renderMainStage();
         requestAnimationFrame(() => {
           if (state.view === 'hub') initHubPostRender();
           else if (state.view === 'guard') drawJournalEquityCanvas();
+          else if (state.view === 'mf' && state.mfIndexFilter !== 'ALL') loadLiveAmfiForIndex(state.mfIndexFilter);
           redrawAllVisibleCharts();
         });
         showToast('✅ View & live feeds refreshed!');
@@ -1090,6 +1348,28 @@
         })());
       });
 
+      // 3b. Held Mutual Funds 2-day NAV delta so Today's Portfolio P&L reflects real MF daily moves
+      const heldMfCodes = Array.from(new Set(state.holdings.filter(h => h && h.type === 'mf' && h.code).map(h => Number(h.code))));
+      heldMfCodes.forEach(code => {
+        tasks.push((async () => {
+          try {
+            const j = _mfHistCache[code] || await fetchJsonSafe(`https://api.mfapi.in/mf/${code}`, 5000);
+            if (j && Array.isArray(j.data) && j.data.length >= 2) {
+              _mfHistCache[code] = j;
+              const f = MUTUAL_FUNDS.find(x => Number(x.code) === code);
+              const n0 = parseFloat(j.data[0].nav), n1 = parseFloat(j.data[1].nav);
+              if (f && isFinite(n0) && isFinite(n1) && n1 > 0) {
+                f.nav = Number(n0.toFixed(2));
+                f.navDate = j.data[0].date;
+                f.dayPct = Number((((n0 - n1) / n1) * 100).toFixed(2));
+                _liveSet.add('MF_' + code);
+                okCount++;
+              }
+            }
+          } catch (e) {}
+        })());
+      });
+
       await Promise.race([Promise.allSettled(tasks), new Promise(r => setTimeout(r, 4500))]);
 
       if (okCount > 0) {
@@ -1098,18 +1378,98 @@
         if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
         if (txt && txt.textContent.startsWith('REF')) txt.textContent = 'LIVE FX & AMFI';
       }
+      renderTopPortfolioBar();
+      renderTickerTape();
       checkPriceAlerts();
       if (manual) showToast(okCount > 0 ? `🟢 Synced ${okCount} live updates!` : 'Using verified 31 Dec 2026 closes.');
     }
 
+    function getIstSessionInfo() {
+      try {
+        const now = new Date();
+        const parts = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).formatToParts(now);
+        const g = t => (parts.find(p => p.type === t) || {}).value || '';
+        const wk = !['Sat', 'Sun'].includes(g('weekday'));
+        const mins = (Number(g('hour') || 0) % 24) * 60 + Number(g('minute') || 0);
+        const dateStr = new Intl.DateTimeFormat('en-IN', {
+          timeZone: 'Asia/Kolkata', weekday: 'short', day: '2-digit', month: 'short', year: 'numeric'
+        }).format(now);
+        if (!wk) return { label: 'WEEKEND', cls: 'bg-white/10 text-slate-200', dateStr };
+        if (mins >= 540 && mins < 555) return { label: 'PRE-OPEN', cls: 'bg-amber-400/25 text-amber-200', dateStr };
+        if (mins >= 555 && mins <= 930) return { label: 'NSE OPEN', cls: 'bg-emerald-500/25 text-emerald-200', dateStr };
+        return { label: 'AFTER HRS', cls: 'bg-white/10 text-amber-200', dateStr };
+      } catch (e) {
+        return { label: 'IST', cls: 'bg-white/10 text-amber-200', dateStr: '' };
+      }
+    }
+
     function updateIstClock() {
       const el = document.getElementById('istClockTxt');
-      if (!el) return;
-      try {
-        el.textContent = new Intl.DateTimeFormat('en-IN', {
-          timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-        }).format(new Date()).toUpperCase() + ' IST';
-      } catch (e) { el.textContent = 'IST'; }
+      if (el) {
+        try {
+          el.textContent = new Intl.DateTimeFormat('en-IN', {
+            timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+          }).format(new Date()).toUpperCase() + ' IST';
+        } catch (e) { el.textContent = 'IST'; }
+      }
+      const sp = document.getElementById('saSessionPill');
+      if (sp) {
+        const info = getIstSessionInfo();
+        sp.textContent = info.label;
+        sp.className = `px-1.5 py-0.5 rounded text-[9px] font-bold tracking-wide ${info.cls}`;
+      }
+    }
+
+    function renderTickerTape() {
+      const track = document.getElementById('saTickerTrack');
+      if (!track) return;
+      const items = [
+        ...INDICES.slice(0, 6).map(ix => ({
+          label: ix.name,
+          val: ix.price.toLocaleString('en-IN', { maximumFractionDigits: 2 }),
+          chg: ix.chgPct,
+          onClick: `openIndexQuick('${ix.id}')`
+        })),
+        ...['RELIANCE', 'HDFCBANK', 'TCS', 'INFY', 'HAL', 'ICICIBANK', 'SBIN', 'GOLD', 'BRENT', 'USDINR']
+          .map(sym => ASSETS[sym])
+          .filter(Boolean)
+          .map(a => ({
+            label: a.sym,
+            val: fmtRs(a.price, a.cur),
+            chg: a.chgPct,
+            onClick: `openAssetDeepDive('${escHtml(a.sym)}')`
+          }))
+      ];
+      const chunk = items.map(it => {
+        const up = Number(it.chg || 0) >= 0;
+        const arr = up ? '▲' : '▼';
+        return `<button type="button" onclick="${it.onClick}" class="inline-flex items-center gap-1.5 text-[10.5px] font-mono sa-row-hover px-1.5 py-0.5 rounded cursor-pointer shrink-0">
+          <span class="font-bold txt-main">${escHtml(it.label)}</span>
+          <span class="txt-sec">${escHtml(it.val)}</span>
+          <span class="font-bold ${up ? 'txt-gain' : 'txt-loss'}">${arr} ${Math.abs(Number(it.chg || 0)).toFixed(2)}%</span>
+        </button>`;
+      }).join('<span class="txt-mut opacity-40 text-[9px]">&bull;</span>');
+      track.innerHTML = chunk + '<span class="txt-mut opacity-40 text-[9px]">&bull;</span>' + chunk;
+    }
+
+    function getLeadingSectorInfo() {
+      const map = {};
+      Object.values(ASSETS)
+        .filter(a => a.cur === '₹' && ['Large Cap', 'Mid Cap', 'Small Cap'].includes(a.cap) && a.sector)
+        .forEach(a => {
+          if (!map[a.sector]) map[a.sector] = { sum: 0, cnt: 0 };
+          map[a.sector].sum += Number(a.chgPct || 0);
+          map[a.sector].cnt += 1;
+        });
+      let best = { sec: '—', avg: 0 };
+      Object.entries(map).forEach(([sec, d]) => {
+        if (d.cnt < 2) return;
+        const avg = d.sum / d.cnt;
+        if (best.sec === '—' || avg > best.avg) best = { sec, avg };
+      });
+      return best;
     }
 
     /* =========================================================================
@@ -1150,6 +1510,7 @@
       const rm = [];
       for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('sa_')) rm.push(k); }
       rm.forEach(k => localStorage.removeItem(k));
+      renderTopPortfolioBar();
       showToast(`🗑️ Erased ${rm.length} local browser entries.`);
       renderLegalModal(state.legalTab || 'privacy');
     }
@@ -1326,58 +1687,502 @@
     }
 
     /* =========================================================================
-       LEFT RAIL SIDEBAR & MAIN STAGE DISPATCHER
+       LEFT RAIL SEGMENTED SIDEBAR & CONTEXT-AWARE INDEX ROUTING
+       Segments: 'stocks' | 'options' | 'mf' | 'wealth' | 'hub'
        ========================================================================= */
-    function renderLeftRail() {
-      const box = document.getElementById('leftRail');
-      if (!box) return;
-      const wl = state.watchlist.slice(0, 8).map(s => ASSETS[s]).filter(Boolean);
-      box.innerHTML = `
-        <div class="sa-card p-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono txt-gold font-bold uppercase">Market Pulse</span>
-            <button onclick="toggleLeftRailMobile(false)" class="lg:hidden text-xs txt-mut">✕</button>
-          </div>
-          <div class="space-y-1">
-            ${INDICES.slice(0, 6).map(ix => `<button onclick="openIndexQuick('${ix.id}')" class="w-full px-2.5 py-1.5 rounded-lg sa-card-2 flex items-center justify-between text-left hover:opacity-90">
-              <span class="text-[10.5px] font-bold txt-main">${ix.name}</span>
-              <span class="font-mono text-[10px] text-right"><b class="block txt-main">${ix.price.toLocaleString('en-IN',{maximumFractionDigits:1})}</b><span class="${hubPctColor(ix.chgPct)}">${hubFmtPct(ix.chgPct)}</span></span>
-            </button>`).join('')}
-          </div>
-        </div>
-        <div class="sa-card p-3 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono txt-indigo font-bold uppercase">★ Watchlist (${state.watchlist.length})</span>
-            <button onclick="openView('watchlist')" class="text-[9.5px] txt-gold font-bold hover:underline">Manage</button>
-          </div>
-          <div class="space-y-1">
-            ${wl.map(a => `<button onclick="openAssetDeepDive('${escHtml(a.sym)}')" class="w-full px-2 py-1.5 rounded-lg hover:bg-white/5 flex items-center justify-between text-left text-[11px]">
-              <span class="font-bold txt-main">${escHtml(a.sym)}</span>
-              <span class="font-mono text-[10px] ${hubPctColor(a.chgPct)}">${fmtRs(a.price, a.cur)}</span>
-            </button>`).join('') || '<p class="text-[10px] txt-mut">Star stocks to pin here.</p>'}
-          </div>
-        </div>
-        <div class="sa-card p-3 space-y-1.5 text-[11px] font-bold">
-          <div class="text-[9.5px] font-mono txt-mut uppercase mb-1">Quick Tools</div>
-          <button onclick="openView('sectors')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main hover:opacity-90">📈 All Stocks &amp; Sectors</button>
-          <button onclick="openView('compare')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main hover:opacity-90">📊 3-Stock Compare</button>
-          <button onclick="openView('hub')" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-gold hover:opacity-90">🚀 12-Tab Power Suite</button>
-          <button onclick="openView('guard')" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-loss hover:opacity-90">🛡️ Risk Guard &amp; Journal</button>
-        </div>`;
+    function getActiveSegment() {
+      if (state.view === 'mf') return 'mf';
+      if (state.view === 'options' || state.view === 'guard') return 'options';
+      if (state.view === 'portfolio') return 'wealth';
+      if (state.view === 'hub') return 'hub';
+      return 'stocks';
     }
 
-    function openIndexQuick(id) {
-      if (id === 'NIFTY' || id === 'BANKNIFTY' || id === 'FINNIFTY') {
-        state.fnoUnd = id;
-        const u = FNO_UNDERLYINGS[id];
+    function closeMobileRailIfNeeded() {
+      if (window.innerWidth < 1024) toggleLeftRailMobile(false);
+    }
+
+    function selectStockCap(cap) {
+      state.indexFilter = 'ALL';
+      state.capFilter = cap;
+      state.sectorFilter = 'ALL';
+      state.sectorQuery = '';
+      closeMobileRailIfNeeded();
+      openView('sectors');
+    }
+    window.selectStockCap = selectStockCap;
+    function selectStockSector(sec) {
+      state.indexFilter = 'ALL';
+      state.sectorFilter = sec;
+      state.capFilter = 'ALL';
+      state.sectorQuery = '';
+      closeMobileRailIfNeeded();
+      openView('sectors');
+    }
+    window.selectStockSector = selectStockSector;
+    function selectStockIndex(id) {
+      if (!id || id === 'ALL' || !INDEX_CONFIG[id]) {
+        state.indexFilter = 'ALL';
+      } else {
+        state.indexFilter = id;
+        state.capFilter = 'ALL';
+        state.sectorFilter = 'ALL';
+        state.sectorQuery = '';
+      }
+      closeMobileRailIfNeeded();
+      trackUserEvent('INDEX_STOCKS', state.indexFilter, 'stocks');
+      openView('sectors');
+    }
+    window.selectStockIndex = selectStockIndex;
+
+    function openScreenerPresetFromRail(preset) {
+      closeMobileRailIfNeeded();
+      state.hubTab = 'screener';
+      state.view = 'hub';
+      applyScreenerPreset(preset);
+      updateNavBadges();
+      renderLeftRail();
+      scrollToTopHard();
+    }
+    function selectMfIndex(id) {
+      if (!id || id === 'ALL' || !INDEX_CONFIG[id]) {
+        state.mfIndexFilter = 'ALL';
+      } else {
+        state.mfIndexFilter = id;
+        state.mfCat = 'ALL';
+        state.mfAmc = 'ALL';
+        state.mfQuick = 'ALL';
+      }
+      closeMobileRailIfNeeded();
+      trackUserEvent('INDEX_MF', state.mfIndexFilter, 'mutual_funds');
+      if (state.view !== 'mf') {
+        openView('mf');
+      } else {
+        renderLeftRail();
+        renderMainStage();
+        scrollToTopHard();
+        requestAnimationFrame(() => {
+          updateMfSipCalc();
+          if (state.mfIndexFilter !== 'ALL') loadLiveAmfiForIndex(state.mfIndexFilter);
+        });
+      }
+    }
+    window.selectMfIndex = selectMfIndex;
+
+    function selectMfCat(cat) {
+      state.mfIndexFilter = 'ALL';
+      state.mfCat = cat;
+      state.mfAmc = 'ALL';
+      state.mfQuick = 'ALL';
+      closeMobileRailIfNeeded();
+      if (state.view !== 'mf') openView('mf'); else { renderLeftRail(); renderMainStage(); requestAnimationFrame(updateMfSipCalc); }
+    }
+    function selectMfAmc(amc) {
+      state.mfIndexFilter = 'ALL';
+      state.mfAmc = amc;
+      if (amc !== 'ALL') state.mfCat = 'ALL';
+      closeMobileRailIfNeeded();
+      if (state.view !== 'mf') openView('mf'); else { renderLeftRail(); renderMainStage(); requestAnimationFrame(updateMfSipCalc); }
+    }
+    function selectMfQuick(mode) {
+      state.mfIndexFilter = 'ALL';
+      state.mfQuick = mode;
+      closeMobileRailIfNeeded();
+      if (state.view !== 'mf') openView('mf'); else { renderLeftRail(); renderMainStage(); requestAnimationFrame(updateMfSipCalc); }
+    }
+    function selectFnoIndex(id) {
+      const cfg = INDEX_CONFIG[id];
+      if (!cfg) return;
+      closeMobileRailIfNeeded();
+      trackUserEvent('INDEX_FNO', id, 'options');
+      if (cfg.fnoUnd && FNO_UNDERLYINGS[cfg.fnoUnd]) {
+        state.fnoUnd = cfg.fnoUnd;
+        const u = FNO_UNDERLYINGS[cfg.fnoUnd];
         state.fnoIv = u.iv;
         const atm = Math.round(u.spot / u.step) * u.step;
         state.fnoLegs = [{ side: 'BUY', type: 'CE', strike: atm, lots: 1, prem: bsCalc(u.spot, atm, state.fnoDte, state.fnoIv, 'CE').p }];
         state.selectedStrike = { type: 'CE', strike: atm, lots: 1, movePts: u.step * 3, dteLeft: Math.max(1, Math.floor(state.fnoDte / 2)) };
+        state.fnoIndexNotice = cfg.fnoNote || '';
+        state.fnoNoticeIdx = cfg.fnoNote ? id : '';
+      } else {
+        state.fnoIndexNotice = cfg.fnoNote || `${cfg.name} option chain is not available here.`;
+        state.fnoNoticeIdx = id;
+      }
+      if (state.view !== 'options') {
         openView('options');
       } else {
-        openView('sectors');
+        renderLeftRail();
+        renderMainStage();
+        requestAnimationFrame(drawPayoffChart);
       }
+    }
+    window.selectFnoIndex = selectFnoIndex;
+
+    /* Context-Aware Index Router: Stays strictly inside your active category! */
+    function openIndexQuick(id) {
+      if (state.view === 'mf') {
+        selectMfIndex(id);
+      } else if (state.view === 'options' || state.view === 'guard') {
+        selectFnoIndex(id);
+      } else {
+        selectStockIndex(id);
+      }
+    }
+    window.openIndexQuick = openIndexQuick;
+
+    function selectWealthBroker(broker) {
+      state.activeBrokerTab = broker;
+      closeMobileRailIfNeeded();
+      if (state.view !== 'portfolio') openView('portfolio'); else { renderLeftRail(); renderMainStage(); }
+    }
+    function selectWealthAsset(kind) {
+      state.wealthAssetFilter = kind;
+      closeMobileRailIfNeeded();
+      if (state.view !== 'portfolio') openView('portfolio'); else { renderLeftRail(); renderMainStage(); }
+    }
+    function setFnoDteFromRail(days) {
+      state.fnoDte = days;
+      const u = FNO_UNDERLYINGS[state.fnoUnd];
+      state.fnoLegs = state.fnoLegs.map(l => ({ ...l, prem: bsCalc(u.spot, l.strike, state.fnoDte, state.fnoIv, l.type).p }));
+      closeMobileRailIfNeeded();
+      if (state.view !== 'options') openView('options'); else { renderLeftRail(); renderMainStage(); requestAnimationFrame(drawPayoffChart); }
+    }
+    function openFnoPresetFromRail(preset) {
+      closeMobileRailIfNeeded();
+      if (state.view !== 'options') { state.view = 'options'; updateNavBadges(); }
+      applyFnoPreset(preset);
+      renderLeftRail();
+    }
+    function scrollToElementSoon(elId) {
+      closeMobileRailIfNeeded();
+      requestAnimationFrame(() => setTimeout(() => {
+        document.getElementById(elId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 90));
+    }
+
+    function renderLeftRail() {
+      const box = document.getElementById('leftRail');
+      if (!box) return;
+      const seg = getActiveSegment();
+      let segBody = '';
+
+      if (seg === 'stocks') {
+        const allInrEq = Object.values(ASSETS).filter(a => a.cur === '₹' && ['Large Cap', 'Mid Cap', 'Small Cap'].includes(a.cap));
+        const adv = allInrEq.filter(a => a.chgPct >= 0).length;
+        const dec = allInrEq.length - adv;
+        const advPct = allInrEq.length ? Math.round((adv / allInrEq.length) * 100) : 50;
+        const capCounts = {};
+        Object.values(ASSETS).forEach(a => { capCounts[a.cap] = (capCounts[a.cap] || 0) + 1; });
+        const secCounts = {};
+        Object.values(ASSETS).filter(a => a.cur === '₹' && ['Large Cap', 'Mid Cap', 'Small Cap'].includes(a.cap)).forEach(a => { secCounts[a.sector] = (secCounts[a.sector] || 0) + 1; });
+        const secs = Object.keys(secCounts).sort();
+        const wl = state.watchlist.slice(0, 7).map(s => ASSETS[s]).filter(Boolean);
+
+        segBody = `
+          <div class="sa-card p-3 space-y-2">
+            <div class="flex items-center justify-between text-[9.5px] font-mono font-bold uppercase">
+              <span class="txt-gold">Market Indices</span>
+              <span><span class="txt-gain">${adv} Adv</span> / <span class="txt-loss">${dec} Dec</span></span>
+            </div>
+            <div class="w-full h-1.5 rounded-full sa-track overflow-hidden"><div class="h-full rounded-full" style="width:${advPct}%; background:var(--txt-gain);"></div></div>
+            <div class="space-y-1 pt-0.5">
+              ${INDICES.map(ix => {
+                const cnt = (INDEX_CONFIG[ix.id]?.stocks || []).length;
+                const act = state.view === 'sectors' && state.indexFilter === ix.id;
+                return `<button onclick="selectStockIndex('${ix.id}')" class="w-full px-2 py-1.5 rounded-lg flex items-center justify-between text-left ${act ? 'sa-btn-gold' : 'sa-card-2 hover:opacity-90'}">
+                  <span class="text-[10px] font-bold ${act ? '' : 'txt-main'}">${ix.name}<span class="block text-[8px] font-mono opacity-75">${cnt} stocks</span></span>
+                  <span class="font-mono text-[9.5px] text-right"><b class="${act ? '' : 'txt-main'}">${ix.price.toLocaleString('en-IN',{maximumFractionDigits:1})}</b> <span class="block ${act ? '' : hubPctColor(ix.chgPct)}">${hubFmtPct(ix.chgPct)}</span></span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Asset &amp; Cap Segments</div>
+            ${[['ALL','All Instruments',Object.keys(ASSETS).length],['Large Cap','Large Cap Bluechips',capCounts['Large Cap']||0],['Mid Cap','Mid Cap Growth',capCounts['Mid Cap']||0],['Small Cap','Small Cap Alpha',capCounts['Small Cap']||0],['ETF / REIT','ETFs & Gold BeES',capCounts['ETF / REIT']||0],['Global','US Stocks & World',capCounts['Global']||0],['Commodity','MCX Gold / Crude',capCounts['Commodity']||0],['FX','USD / EUR / GBP',capCounts['FX']||0]].map(([k,lbl,cnt]) => {
+              const act = state.view === 'sectors' && state.indexFilter === 'ALL' && state.capFilter === k && state.sectorFilter === 'ALL';
+              return `<button onclick="selectStockCap('${k}')" class="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-bold ${act ? 'sa-btn-gold' : 'sa-card-2 txt-main hover:opacity-90'}">
+                <span class="truncate">${lbl}</span><span class="font-mono text-[9.5px] opacity-80">${cnt}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div class="sa-card p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[9.5px] font-mono txt-indigo font-bold uppercase">Sector Classification</span>
+              ${state.sectorFilter !== 'ALL' ? `<button onclick="selectStockSector('ALL')" class="text-[9px] txt-gold font-bold hover:underline">Clear</button>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${secs.map(sc => {
+                const act = state.view === 'sectors' && state.indexFilter === 'ALL' && state.sectorFilter === sc;
+                return `<button onclick="selectStockSector('${escHtml(sc)}')" class="px-2 py-1 rounded-lg text-[9.5px] font-mono font-bold ${act ? 'sa-btn-gold' : 'sa-card-2 txt-sec sa-row-hover'}">${escHtml(sc)} <span class="opacity-70">${secCounts[sc]}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Technical Factor Scanners</div>
+            <button onclick="openScreenerPresetFromRail('bluechip')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">🏛️ Bluechip Core Quality</button>
+            <button onclick="openScreenerPresetFromRail('debtfree')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-gain sa-row-hover">💎 Debt-Free High ROE</button>
+            <button onclick="openScreenerPresetFromRail('value')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-indigo sa-row-hover">📉 Value (P/E ≤ 22)</button>
+            <button onclick="openScreenerPresetFromRail('momentum')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-gold sa-row-hover">🔥 Momentum (RSI &gt; 60)</button>
+            <button onclick="openScreenerPresetFromRail('oversold')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-loss sa-row-hover">🧲 Oversold (RSI &lt; 45)</button>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-mut uppercase">Equity Tools</div>
+            <button onclick="closeMobileRailIfNeeded(); openView('compare')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">📊 3-Stock Ledger Compare</button>
+            <button onclick="closeMobileRailIfNeeded(); openView('watchlist')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">🔔 Price Alerts (${state.alerts.length})</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('paper')" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-gold">🎮 Virtual ₹10L Paper Desk</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('events')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">📅 Q3 FY27 Earnings &amp; Divs</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('ipo')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">📋 Mainboard &amp; SME IPOs</button>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[9.5px] font-mono txt-indigo font-bold uppercase">★ Watchlist (${state.watchlist.length})</span>
+              <button onclick="closeMobileRailIfNeeded(); openView('watchlist')" class="text-[9.5px] txt-gold font-bold hover:underline">Manage</button>
+            </div>
+            <div class="space-y-1">
+              ${wl.map(a => `<button onclick="closeMobileRailIfNeeded(); openAssetDeepDive('${escHtml(a.sym)}')" class="w-full px-2 py-1.5 rounded-lg sa-row-hover flex items-center justify-between text-left text-[10.5px]">
+                <span class="font-bold txt-main">${escHtml(a.sym)}</span>
+                <span class="font-mono text-[10px] ${hubPctColor(a.chgPct)}">${fmtRs(a.price, a.cur)}</span>
+              </button>`).join('') || '<p class="text-[10px] txt-mut">Star stocks to pin here.</p>'}
+            </div>
+          </div>`;
+
+      } else if (seg === 'options') {
+        const u = FNO_UNDERLYINGS[state.fnoUnd] || FNO_UNDERLYINGS.NIFTY;
+        const atm = Math.round(u.spot / u.step) * u.step;
+        const ceAtm = bsCalc(u.spot, atm, state.fnoDte, state.fnoIv, 'CE');
+        const peAtm = bsCalc(u.spot, atm, state.fnoDte, state.fnoIv, 'PE');
+        const straddle = ceAtm.p + peAtm.p;
+        const expMove = u.spot * (state.fnoIv / 100) * Math.sqrt(Math.max(1, state.fnoDte) / 365);
+        const vix = (INDICES.find(x => x.id === 'VIX') || {}).price || 13.39;
+        const vReg = vix < 15 ? ['CALM REGIME', 'badge-gain'] : vix < 20 ? ['NORMAL IV', 'badge-gold'] : ['HIGH VOL', 'badge-loss'];
+
+        segBody = `
+          <div class="sa-card p-3 space-y-2">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[9.5px] font-mono txt-gold font-bold uppercase">Volatility &amp; ATM Straddle</span>
+              <span class="px-1.5 py-0.5 rounded font-mono text-[8.5px] font-bold ${vReg[1]}">${vReg[0]}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 font-mono text-center text-[10px]">
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">India VIX</div><b class="txt-main">${vix}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">ATM ${atm}</div><b class="txt-gold">₹${straddle.toFixed(1)}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">${state.fnoDte}D Move (±)</div><b class="txt-indigo">±${Math.round(expMove)}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">Lot Size</div><b class="txt-gain">${u.lot}</b></div>
+            </div>
+            <div class="text-[9.5px] font-mono txt-sec text-center">
+              BE Range: <b class="txt-main">${Math.round(atm - straddle).toLocaleString('en-IN')}</b> – <b class="txt-main">${Math.round(atm + straddle).toLocaleString('en-IN')}</b>
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">F&amp;O Indices</div>
+            <div class="flex flex-wrap gap-1">
+              ${INDICES.map(ix => {
+                const act = (state.fnoUnd === ix.id && !state.fnoIndexNotice) || state.fnoNoticeIdx === ix.id;
+                return `<button onclick="selectFnoIndex('${ix.id}')" class="px-2 py-1 rounded-lg text-[9.5px] font-mono font-bold ${act ? 'sa-btn-gold' : 'sa-card-2 txt-sec sa-row-hover'}">${ix.name}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-indigo font-bold uppercase">Chain Underlyings</div>
+            <div class="space-y-1">
+              ${Object.entries(FNO_UNDERLYINGS).map(([k, info]) => {
+                const act = state.fnoUnd === k;
+                return `<button onclick="closeMobileRailIfNeeded(); setFnoUnd('${k}')" class="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-bold ${act ? 'sa-btn-gold' : 'sa-card-2 txt-main hover:opacity-90'}">
+                  <span>${escHtml(info.name)}<span class="block text-[8px] font-mono opacity-75">Lot ${info.lot} • IV ${info.iv}%</span></span>
+                  <span class="font-mono text-[10px]">${info.spot.toLocaleString('en-IN', { maximumFractionDigits: 1 })}</span>
+                </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Quick Expiry (DTE)</div>
+            <div class="grid grid-cols-5 gap-1">
+              ${[1, 3, 7, 14, 30].map(d => `<button onclick="setFnoDteFromRail(${d})" class="py-1 rounded-lg font-mono text-[10px] font-bold ${state.fnoDte === d ? 'sa-btn-gold' : 'sa-card-2 txt-sec sa-row-hover'}">${d}D</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-indigo font-bold uppercase">Strategy Presets</div>
+            <div class="grid grid-cols-2 gap-1">
+              ${[['long_call','Long Call'],['bull_call','Bull Call'],['bear_put','Bear Put'],['straddle','Long Straddle'],['short_strangle','Short Strangle'],['iron_condor','Iron Condor']].map(([id, lbl]) => `<button onclick="openFnoPresetFromRail('${id}')" class="px-2 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover text-[10px]">${lbl}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-mut uppercase">Derivatives &amp; Risk Tools</div>
+            <button onclick="if(state.view!=='options') openView('options'); scrollToElementSoon('fnoChainCard');" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">⛓️ Option Chain Table</button>
+            <button onclick="if(state.view!=='options') openView('options'); scrollToElementSoon('selectedStrikeCard');" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">🔬 Selected Strike Greeks</button>
+            <button onclick="if(state.view!=='options') openView('options'); scrollToElementSoon('fnoPayoffCard');" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">📈 Payoff Diagram (${state.fnoLegs.length} Legs)</button>
+            <button onclick="closeMobileRailIfNeeded(); openView('guard')" class="w-full text-left px-2.5 py-1.5 rounded-lg ${state.view==='guard'?'sa-btn-gold':'badge-loss'}">🛡️ Daily Max Loss Guard &amp; STT</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('premarket')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">🌅 9:15 AM Risk &amp; Lot Sizer</button>
+            <button onclick="closeMobileRailIfNeeded(); state.brokerCalc.seg='options'; openHubTab('fees');" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">⚖️ 10-Broker F&amp;O Fee Compare</button>
+          </div>`;
+
+      } else if (seg === 'mf') {
+        const cats = ['ALL', 'Flexi Cap', 'Large Cap', 'Mid Cap', 'Small Cap', 'Value', 'Hybrid', 'ELSS', 'Index', 'Sectoral', 'Debt/Gold'];
+        const amcs = Array.from(new Set(MUTUAL_FUNDS.map(f => f.amc))).sort();
+        const filtered = getFilteredMutualFunds();
+        const avgC3 = filtered.length ? (filtered.reduce((s, f) => s + f.c3, 0) / filtered.length).toFixed(1) : '—';
+        const avgC5 = filtered.length ? (filtered.reduce((s, f) => s + f.c5, 0) / filtered.length).toFixed(1) : '—';
+        const avgTer = filtered.length ? (filtered.reduce((s, f) => s + f.ter, 0) / filtered.length).toFixed(2) : '—';
+
+        segBody = `
+          <div class="sa-card p-3 space-y-2">
+            <div class="text-[9.5px] font-mono txt-gain font-bold uppercase">Active Segment Avg (${filtered.length} Funds)</div>
+            <div class="grid grid-cols-3 gap-1.5 font-mono text-center text-[10px]">
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">Avg 3Y</div><b class="txt-main">${avgC3}${avgC3==='—'?'':'%'}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">Avg 5Y</div><b class="txt-gain">${avgC5}${avgC5==='—'?'':'%'}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">Avg TER</div><b class="txt-gold">${avgTer}${avgTer==='—'?'':'%'}</b></div>
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[9.5px] font-mono txt-gold font-bold uppercase">Filter Mutual Funds by Index</span>
+              ${state.mfIndexFilter !== 'ALL' ? `<button onclick="selectMfIndex('ALL')" class="text-[9px] txt-gold font-bold hover:underline">Clear</button>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${INDICES.map(ix => {
+                const act = state.mfIndexFilter === ix.id;
+                return `<button onclick="selectMfIndex('${ix.id}')" class="px-2 py-1 rounded-lg text-[9.5px] font-mono font-bold ${act ? 'sa-btn-gold' : 'sa-card-2 txt-sec sa-row-hover'}">${ix.name}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">SEBI Fund Categories</div>
+            ${cats.map(c => {
+              const cnt = c === 'ALL' ? MUTUAL_FUNDS.length : MUTUAL_FUNDS.filter(f => f.cat === c).length;
+              const act = state.mfIndexFilter === 'ALL' && state.mfCat === c && state.mfAmc === 'ALL';
+              return `<button onclick="selectMfCat('${escHtml(c)}')" class="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-bold ${act ? 'sa-btn-gold' : 'sa-card-2 txt-main hover:opacity-90'}">
+                <span>${c === 'ALL' ? 'All Direct Funds' : escHtml(c)}</span><span class="font-mono text-[9.5px] opacity-80">${cnt}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-indigo font-bold uppercase">Smart Quantitative Filters</div>
+            ${[['ALL','Show All Matching'],['lowter','🪙 Low Expense (TER ≤ 0.50%)'],['highalpha','★ High Alpha (α ≥ 3.5%)'],['review','⚠ Underperformers (Switch)'],['live','● Live AMFI Synced Now']].map(([k,lbl]) => `
+              <button onclick="selectMfQuick('${k}')" class="w-full text-left px-2.5 py-1.5 rounded-lg ${state.mfIndexFilter === 'ALL' && state.mfQuick === k ? 'sa-btn-gold' : 'sa-card-2 txt-main sa-row-hover'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <div class="sa-card p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[9.5px] font-mono txt-gold font-bold uppercase">Filter by AMC House</span>
+              ${state.mfAmc !== 'ALL' ? `<button onclick="selectMfAmc('ALL')" class="text-[9px] txt-gold font-bold hover:underline">Reset</button>` : ''}
+            </div>
+            <div class="flex flex-wrap gap-1">
+              ${amcs.map(amc => `<button onclick="selectMfAmc('${escHtml(amc)}')" class="px-2 py-1 rounded-lg text-[9.5px] font-mono font-bold ${state.mfAmc === amc ? 'sa-btn-gold' : 'sa-card-2 txt-sec sa-row-hover'}">${escHtml(amc)}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-mut uppercase">MF &amp; Compounding Tools</div>
+            <button onclick="scrollToElementSoon('mfToolsCard')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">💸 Direct vs Regular Saver</button>
+            <button onclick="scrollToElementSoon('mfToolsCard')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">🧬 Portfolio Overlap X-Ray</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('goals')" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-gold">🎯 Step-Up SIP &amp; SWP Planner</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('income')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">🏦 PPF / EPF / SGB vs FD</button>
+            <button onclick="closeMobileRailIfNeeded(); document.getElementById('globalSearchInput')?.focus();" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-indigo">🔎 Search 10,000+ AMFI Live</button>
+          </div>`;
+
+      } else if (seg === 'wealth') {
+        const ptAll = (() => {
+          const prev = state.activeBrokerTab; state.activeBrokerTab = 'ALL';
+          const out = computePortfolioStats(); state.activeBrokerTab = prev; return out;
+        })();
+        const brokerStats = {};
+        let stCount = 0, mfCount = 0, nearCount = 0;
+        state.holdings.forEach(h => {
+          const isMf = h.type === 'mf';
+          if (isMf) mfCount++; else stCount++;
+          const mf = isMf ? MUTUAL_FUNDS.find(x => x.id === h.mfId || (h.code && Number(x.code) === Number(h.code))) : null;
+          const ltp = isMf ? (mf ? mf.nav : h.avg) : ((ASSETS[h.sym]?.price) || h.avg);
+          const cv = Number(h.qty) * Number(ltp);
+          const days = hubDaysSince(h.buyDate);
+          if (days >= 300 && days < 365) nearCount++;
+          const bk = h.broker || 'Other';
+          if (!brokerStats[bk]) brokerStats[bk] = { cnt: 0, val: 0 };
+          brokerStats[bk].cnt++; brokerStats[bk].val += cv;
+        });
+
+        segBody = `
+          <div class="sa-card p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[9.5px] font-mono txt-gold font-bold uppercase">Live Portfolio Summary</span>
+              <button type="button" onclick="togglePfHidden(event)" class="text-[9.5px] font-mono txt-gold font-bold hover:underline">${state.pfHidden ? '👁 Show' : '🙈 Hide'}</button>
+            </div>
+            <div class="font-mono text-lg font-black txt-main">${pfMaskVal(hubFmtCompact(ptAll.cur))}</div>
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span class="${state.pfHidden ? 'txt-sec' : hubPctColor(ptAll.pnl)} font-bold">${state.pfHidden ? '••••' : ((ptAll.pnl>=0?'+':'')+hubFmtCompact(ptAll.pnl))}</span>
+              <span class="${state.pfHidden ? 'txt-sec' : hubPctColor(ptAll.pct)}">${state.pfHidden ? '••••' : hubFmtPct(ptAll.pct)}</span>
+            </div>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Filter by Broker Account</div>
+            <button onclick="selectWealthBroker('ALL')" class="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-bold ${state.activeBrokerTab==='ALL'?'sa-btn-gold':'sa-card-2 txt-main hover:opacity-90'}">
+              <span>All Brokers</span><span class="font-mono text-[9.5px]">${state.holdings.length} • ${pfMaskVal(hubFmtCompact(ptAll.cur))}</span>
+            </button>
+            ${Object.entries(brokerStats).map(([bk, info]) => `
+              <button onclick="selectWealthBroker('${escHtml(bk)}')" class="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-bold ${state.activeBrokerTab===bk?'sa-btn-gold':'sa-card-2 txt-main hover:opacity-90'}">
+                <span>${escHtml(bk)}</span><span class="font-mono text-[9.5px] opacity-85">${info.cnt} • ${pfMaskVal(hubFmtCompact(info.val))}</span>
+              </button>`).join('')}
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-indigo font-bold uppercase">Asset Class Split</div>
+            ${[['ALL','All Holdings',state.holdings.length],['stock','NSE Stocks & ETFs',stCount],['mf','Mutual Fund Folios',mfCount]].map(([k,lbl,cnt]) => `
+              <button onclick="selectWealthAsset('${k}')" class="w-full px-2.5 py-1.5 rounded-lg flex items-center justify-between text-[11px] font-bold ${state.wealthAssetFilter===k?'sa-btn-gold':'sa-card-2 txt-main sa-row-hover'}">
+                <span>${lbl}</span><span class="font-mono text-[9.5px] opacity-80">${cnt}</span>
+              </button>`).join('')}
+          </div>
+
+          <div class="sa-card p-3 space-y-2 text-[10.5px]">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Tax Readiness (FY 26–27)</div>
+            <div class="grid grid-cols-3 gap-1 font-mono text-center text-[9.5px]">
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">LTCG</div><b class="txt-gain">${ptAll.ltcg}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">STCG</div><b class="txt-gold">${ptAll.stcg}</b></div>
+              <div class="sa-card-2 p-1.5"><div class="text-[8px] txt-mut">300–364d</div><b class="txt-indigo">${nearCount}</b></div>
+            </div>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('legends')" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-loss font-bold">🧾 Tax-Loss Harvesting Scan</button>
+          </div>
+
+          <div class="sa-card p-3 space-y-1.5 text-[10.5px] font-bold">
+            <div class="text-[9.5px] font-mono txt-mut uppercase">Wealth Operations</div>
+            <button onclick="closeMobileRailIfNeeded(); openHoldingModal(-1)" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-btn-gold">＋ Add Stock / MF Holding</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('networth')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">💼 Net Worth (EPF, FD, Loans)</button>
+            <button onclick="closeMobileRailIfNeeded(); openHubTab('fees')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">⚖️ 10-Broker Charge Audit</button>
+            <button onclick="closeMobileRailIfNeeded(); document.getElementById('csvImportModal').classList.remove('hidden')" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">📥 Import Broker CSV</button>
+            <button onclick="exportPortfolioCsv()" class="w-full text-left px-2.5 py-1.5 rounded-lg sa-card-2 txt-main sa-row-hover">📤 Export Holdings CSV</button>
+            <button onclick="closeMobileRailIfNeeded(); openAiDesk('Audit my combined portfolio sector risk and STCG/LTCG tax alerts', true)" class="w-full text-left px-2.5 py-1.5 rounded-lg badge-indigo">✨ AI Portfolio Audit</button>
+          </div>`;
+
+      } else {
+        const groups = [
+          ['Research & Discovery', [['screener','🔍 Screener Lab'],['ipo','📋 Real Dec ’26 IPOs'],['events','📅 Earnings & Dividends'],['legends','👑 Stacks & Tax Harvest']]],
+          ['Trading & Execution',  [['fees','⚖️ 10-Broker Fees'],['paper','🎮 Paper ₹10L Desk'],['premarket','🌅 9:15 AM Brief'],['execute','⚡ Execute Bridge']]],
+          ['Wealth & Planning',    [['income','🏦 Bonds / PPF / SGB vs FD'],['goals','🎯 Step-Up SIP / SWP'],['networth','💼 Household Net Worth']]],
+          ['Publishing & PWA',     [['launch','📦 Launch Kit (OG + PWA)']]]
+        ];
+        segBody = groups.map(([title, items]) => `
+          <div class="sa-card p-3 space-y-1.5">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">${title}</div>
+            ${items.map(([id, lbl]) => `
+              <button onclick="closeMobileRailIfNeeded(); openHubTab('${id}')" class="w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] font-bold ${state.hubTab===id?'sa-btn-gold':'sa-card-2 txt-main sa-row-hover'}">${lbl}</button>
+            `).join('')}
+          </div>`).join('');
+      }
+
+      box.innerHTML = segBody;
+      applyRailVisibility();
     }
 
     function renderMainStage() {
@@ -1389,7 +2194,13 @@
         else if (state.view === 'detail') { stage.innerHTML = renderDetailView(); requestAnimationFrame(drawProStockChart); }
         else if (state.view === 'watchlist') stage.innerHTML = renderWatchlistView();
         else if (state.view === 'compare') stage.innerHTML = renderCompareView();
-        else if (state.view === 'mf') { stage.innerHTML = renderMfView(); requestAnimationFrame(updateMfSipCalc); }
+        else if (state.view === 'mf') {
+          stage.innerHTML = renderMfView();
+          requestAnimationFrame(() => {
+            updateMfSipCalc();
+            if (state.mfIndexFilter !== 'ALL') loadLiveAmfiForIndex(state.mfIndexFilter);
+          });
+        }
         else if (state.view === 'options') { stage.innerHTML = renderOptionsView(); requestAnimationFrame(drawPayoffChart); }
         else if (state.view === 'portfolio') stage.innerHTML = renderPortfolioView();
         else if (state.view === 'guard') { stage.innerHTML = renderGuardView(); requestAnimationFrame(drawJournalEquityCanvas); }
@@ -1415,34 +2226,76 @@
     function renderPulseView() {
       const n = INDICES[0], v = INDICES.find(x => x.id === 'VIX');
       const tide = n.chgPct >= 0.4 ? ['BULLISH TIDE', 'badge-gain'] : n.chgPct <= -0.5 ? ['CAUTIOUS DIP', 'badge-loss'] : ['CONSOLIDATING', 'badge-gold'];
-      const eq = Object.values(ASSETS).filter(a => a.cur === '₹' && a.cap === state.glCap);
+      const eqAll = Object.values(ASSETS).filter(a => a.cur === '₹' && ['Large Cap', 'Mid Cap', 'Small Cap'].includes(a.cap));
+      const adv = eqAll.filter(a => a.chgPct >= 0).length;
+      const dec = eqAll.length - adv;
+      const advPct = eqAll.length ? Math.round((adv / eqAll.length) * 100) : 50;
+      const leadSec = getLeadingSectorInfo();
+      const sessInfo = getIstSessionInfo();
+      const eq = eqAll.filter(a => a.cap === state.glCap);
       const movers = eq.slice().sort((a, b) => state.glMode === 'gainers' ? b.chgPct - a.chgPct : a.chgPct - b.chgPct).slice(0, 5);
       const pt = computePortfolioStats();
 
       return `<div class="space-y-4">
-        <section class="sa-card p-4 sm:p-5 space-y-3" style="border:1px solid var(--border-gold);">
-          <div class="flex flex-wrap items-start justify-between gap-2">
-            <div>
+        <section class="sa-card sa-hero-card p-4 sm:p-5 space-y-3.5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="space-y-1">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2 py-0.5 rounded-lg font-mono text-[9.5px] font-bold ${tide[1]}">● ${tide[0]}</span>
-                <span class="text-[10px] font-mono txt-mut">India VIX ${v.price} &bull; Verified 31 Dec 2026 Closes</span>
+                <span class="text-[10px] font-mono txt-mut">${escHtml(sessInfo.dateStr || 'Ref Close')} &bull; ${escHtml(sessInfo.label)} &bull; VIX ${v.price}</span>
               </div>
-              <h1 class="font-serif font-extrabold text-xl sm:text-2xl txt-main mt-1.5">Welcome to Subhartha Terminal</h1>
-              <p class="text-[11.5px] txt-sec">Research Indian Stocks, 24-Indicator Charts, Options F&amp;O, 10,000+ Live AMFI Funds &amp; Your Multi-Broker Wealth — 100% Free.</p>
+              <h1 class="font-serif font-extrabold text-xl sm:text-2xl txt-main tracking-tight">Welcome to Subhartha Terminal</h1>
+              <p class="text-[12px] txt-sec leading-relaxed">Research Indian Stocks, 24-Indicator Charts, Options F&amp;O, 10,000+ Live AMFI Funds &amp; Multi-Broker Wealth — 100% Free.</p>
             </div>
-            <div class="sa-card-2 px-3.5 py-2 text-right font-mono shrink-0">
-              <div class="text-[9px] txt-gold font-bold uppercase">My Wealth Snapshot</div>
-              <div class="text-sm font-black txt-main">${hubFmtCompact(pt.cur)}</div>
-              <div class="text-[10px] ${hubPctColor(pt.pnl)}">${pt.pnl>=0?'+':''}${hubFmtCompact(pt.pnl)} (${hubFmtPct(pt.pct)})</div>
+            <div class="flex flex-col items-end gap-1.5 shrink-0">
+              <div class="sa-card-2 px-3.5 py-2 text-right font-mono cursor-pointer sa-tile" role="button" tabindex="0" onclick="openView('portfolio')" onkeydown="if(event.key==='Enter'||event.key===' ')openView('portfolio')" title="Open My Wealth">
+                <div class="flex items-center justify-end gap-2">
+                  <span class="text-[9px] txt-gold font-bold uppercase tracking-wider">My Wealth Snapshot</span>
+                  <button type="button" onclick="togglePfHidden(event)" class="text-[9px] txt-sec hover:txt-main font-bold" title="${state.pfHidden ? 'Show Values' : 'Hide Values'}">${state.pfHidden ? '👁' : '🙈'}</button>
+                </div>
+                <div class="text-sm font-black txt-main">${pfMaskVal(hubFmtCompact(pt.cur))}</div>
+                <div class="text-[10px] font-bold ${state.pfHidden ? 'txt-sec' : hubPctColor(pt.pnl)}">${state.pfHidden ? 'Today ••••' : ((pt.pnl>=0?'+':'')+hubFmtCompact(pt.pnl)+' ('+hubFmtPct(pt.pct)+')')}</div>
+              </div>
+              <span class="hidden sm:inline text-[9.5px] font-mono txt-mut">Press <b class="px-1 py-0.5 rounded sa-card-2 txt-main">/</b> search &bull; <b class="px-1 py-0.5 rounded sa-card-2 txt-main">Alt+D</b> Day/Night &bull; <b class="px-1 py-0.5 rounded sa-card-2 txt-main">Alt+P</b> Hide P&amp;L</span>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            ${INDICES.slice(0, 6).map(ix => `<button onclick="openIndexQuick('${ix.id}')" class="sa-card-2 p-2.5 text-left hover:opacity-90 transition">
-              <div class="text-[9px] font-mono txt-mut font-bold">${ix.name}</div>
-              <div class="font-mono font-extrabold text-sm txt-main mt-0.5">${ix.price.toLocaleString('en-IN',{maximumFractionDigits:2})}</div>
-              <div class="font-mono text-[10px] font-bold ${hubPctColor(ix.chgPct)}">${hubFmtPct(ix.chgPct)}</div>
-            </button>`).join('')}
+            ${INDICES.slice(0, 6).map(ix => {
+              const cnt = (INDEX_CONFIG[ix.id]?.stocks || []).length;
+              return `<button onclick="selectStockIndex('${ix.id}')" class="sa-card-2 sa-tile p-2.5 text-left cursor-pointer" title="View ${ix.name} constituent stocks only">
+                <div class="text-[9px] font-mono txt-mut font-bold tracking-wide">${ix.name}</div>
+                <div class="font-mono font-extrabold text-sm txt-main mt-0.5">${ix.price.toLocaleString('en-IN',{maximumFractionDigits:2})}</div>
+                <div class="flex items-center justify-between gap-1 mt-0.5">
+                  <span class="font-mono text-[10px] font-bold ${hubPctColor(ix.chgPct)}">${hubFmtPct(ix.chgPct)}</span>
+                  <span class="text-[8.5px] font-mono txt-mut">${cnt} stocks →</span>
+                </div>
+              </button>`;
+            }).join('')}
           </div>
+
+          <!-- Desk Glance Summary Strip (Non-Complex Institutional Overview) -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
+            <div class="sa-card-2 px-3 py-2 flex flex-col justify-between gap-1">
+              <div class="flex justify-between text-[9.5px] font-mono"><span class="txt-mut font-bold uppercase">Market Breadth</span><span class="font-bold"><span class="txt-gain">${adv}↑</span> <span class="txt-loss">${dec}↓</span></span></div>
+              <div class="w-full h-1.5 rounded-full sa-track overflow-hidden"><div class="h-full rounded-full" style="width:${advPct}%; background:var(--txt-gain);"></div></div>
+            </div>
+            <button onclick="selectStockSector('${escHtml(leadSec.sec)}')" class="sa-card-2 sa-tile px-3 py-2 text-left cursor-pointer">
+              <div class="text-[9.5px] font-mono txt-mut font-bold uppercase">Leading Sector</div>
+              <div class="font-mono text-xs font-extrabold txt-main mt-0.5">${escHtml(leadSec.sec)} <span class="${hubPctColor(leadSec.avg)}">${hubFmtPct(leadSec.avg)}</span></div>
+            </button>
+            <div class="sa-card-2 px-3 py-2">
+              <div class="text-[9.5px] font-mono txt-mut font-bold uppercase">Volatility Regime</div>
+              <div class="font-mono text-xs font-extrabold mt-0.5 ${v.price<15?'txt-gain':v.price<20?'txt-gold':'txt-loss'}">VIX ${v.price} &bull; ${v.price<15?'Calm':v.price<20?'Moderate':'Elevated'}</div>
+            </div>
+            <button onclick="window.print()" class="sa-card-2 sa-tile px-3 py-2 text-left cursor-pointer flex items-center justify-between gap-2">
+              <div>
+                <div class="text-[9.5px] font-mono txt-mut font-bold uppercase">Desk Brief</div>
+                <div class="font-mono text-xs font-extrabold txt-main mt-0.5">🖨️ Print / Save PDF</div>
+              </div>
+              <span class="text-xs txt-gold font-bold">→</span>
+            </button>
+          </div>
+
           <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
             <button onclick="openView('mf')" class="px-3 py-1.5 rounded-xl badge-gain">💰 Mutual Funds</button>
             <button onclick="openView('options')" class="px-3 py-1.5 rounded-xl badge-indigo">⚡ F&amp;O Analyzer</button>
@@ -1456,7 +2309,7 @@
         <!-- Clean Single 12-Tile Power Suite Strip -->
         <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
           ${[['fees','⚖️','10-Broker Fees','Exact Apr ’26 STT'],['screener','🔍','Screener Lab','P/E, ROE, D/E & RSI'],['paper','🎮','Paper ₹10L','Zero-Risk Practice'],['ipo','📋','Real IPOs','Dec ’26 Live Tracker'],['income','🏦','Bonds vs FD','Real Post-Tax Yields'],['goals','🎯','SIP/Goal/SWP','Step-Up & Retire'],['events','📅','Events','Q3 FY27 & Dividends'],['premarket','🌅','9:15 AM Brief','Gap & Risk Sizer'],['networth','💼','Net Worth','Donut + EPF + Loans'],['legends','👑','Stacks & Tax','Legends & Harvest'],['execute','⚡','Execute Bridge','10-Broker Hand-Off'],['launch','📦','Launch Kit','PWA + OG + GitHub']].map(([id,ic,t,sub]) =>
-            `<button onclick="openHubTab('${id}')" class="sa-card p-2.5 text-left hover:opacity-90 transition"><div class="text-xs font-extrabold txt-main truncate">${ic} ${t}</div><div class="text-[9.5px] font-mono txt-mut mt-0.5 truncate">${sub}</div></button>`
+            `<button onclick="openHubTab('${id}')" class="sa-card sa-tile p-2.5 text-left cursor-pointer"><div class="text-xs font-extrabold txt-main truncate">${ic} ${t}</div><div class="text-[9.5px] font-mono txt-mut mt-0.5 truncate">${sub}</div></button>`
           ).join('')}
         </section>
 
@@ -1473,10 +2326,16 @@
               </div>
             </div>
             <div class="space-y-1.5">
-              ${movers.map(a => `<button onclick="openAssetDeepDive('${escHtml(a.sym)}')" class="w-full sa-card-2 px-3 py-2 flex items-center justify-between text-left hover:opacity-90">
-                <div class="min-w-0"><div class="text-xs font-extrabold txt-main">${escHtml(a.sym)}</div><div class="text-[10px] txt-mut truncate">${escHtml(a.name)}</div></div>
+              ${movers.map(a => `<div role="button" tabindex="0" onclick="openAssetDeepDive('${escHtml(a.sym)}')" onkeydown="if(event.key==='Enter'||event.key===' ')openAssetDeepDive('${escHtml(a.sym)}')" class="w-full sa-card-2 sa-tile px-3 py-2 flex items-center justify-between gap-2 text-left cursor-pointer">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-extrabold txt-main">${escHtml(a.sym)}</span>
+                    <button type="button" onclick="event.stopPropagation(); selectStockSector('${escHtml(a.sector)}')" class="px-1.5 py-0.5 rounded badge-indigo text-[8.5px] font-mono font-bold hover:opacity-85" title="View all ${escHtml(a.sector)} sector stocks">${escHtml(a.sector)}</button>
+                  </div>
+                  <div class="text-[10px] txt-mut truncate mt-0.5">${escHtml(a.name)}</div>
+                </div>
                 <div class="text-right font-mono shrink-0"><div class="text-xs font-bold txt-main">${fmtRs(a.price, a.cur)}</div><div class="text-[10px] font-bold ${hubPctColor(a.chgPct)}">${hubFmtPct(a.chgPct)}</div></div>
-              </button>`).join('')}
+              </div>`).join('')}
             </div>
           </section>
 
@@ -1501,37 +2360,88 @@
     }
 
     /* =========================================================================
-       VIEW: SECTORS & ALL MARKETS
+       VIEW: SECTORS, INDICES & ALL MARKETS (Strict Index Constituent Filtering)
        ========================================================================= */
     function renderSectorsView() {
       const caps = ['ALL', 'Large Cap', 'Mid Cap', 'Small Cap', 'ETF / REIT', 'Global', 'Commodity', 'FX'];
+      const sectors = ['ALL', ...Array.from(new Set(Object.values(ASSETS).map(a => a.sector).filter(Boolean))).sort()];
+      const activeIdx = state.indexFilter !== 'ALL' && INDEX_CONFIG[state.indexFilter] ? state.indexFilter : 'ALL';
+      const idxCfg = activeIdx !== 'ALL' ? INDEX_CONFIG[activeIdx] : null;
+      const idxQuote = activeIdx !== 'ALL' ? INDICES.find(x => x.id === activeIdx) : null;
+      const idxSet = idxCfg ? new Set(idxCfg.stocks) : null;
       const q = (state.sectorQuery || '').trim().toLowerCase();
+
       const list = Object.values(ASSETS).filter(a => {
-        if (state.capFilter !== 'ALL' && a.cap !== state.capFilter) return false;
+        if (idxSet && !idxSet.has(a.sym)) return false;
+        if (!idxSet && state.capFilter !== 'ALL' && a.cap !== state.capFilter) return false;
+        if (!idxSet && state.sectorFilter !== 'ALL' && a.sector !== state.sectorFilter) return false;
         if (q && !(a.sym.toLowerCase().includes(q) || a.name.toLowerCase().includes(q) || (a.sector || '').toLowerCase().includes(q))) return false;
         return true;
       });
+
+      const idxBanner = idxCfg && idxQuote ? `
+        <div class="sa-card p-4 space-y-2.5" style="border:1.5px solid var(--border-gold);">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-lg badge-gold font-mono text-[9.5px] font-bold">INDEX CONSTITUENTS ONLY</span>
+                <span class="font-mono text-xs font-extrabold txt-main">${idxQuote.price.toLocaleString('en-IN',{maximumFractionDigits:2})} <span class="${hubPctColor(idxQuote.chgPct)}">${hubFmtPct(idxQuote.chgPct)}</span></span>
+              </div>
+              <h2 class="font-serif font-extrabold text-lg sm:text-xl txt-main">${escHtml(idxCfg.name)} Stocks (${list.length})</h2>
+              <p class="text-[11px] txt-sec">${escHtml(idxCfg.desc)}</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10.5px] font-bold shrink-0">
+              <button onclick="selectStockIndex('ALL')" class="px-2.5 py-1.5 rounded-xl badge-loss">✕ Show All Markets</button>
+              <button onclick="selectMfIndex('${activeIdx}')" class="px-2.5 py-1.5 rounded-xl badge-gain">💰 ${escHtml(idxCfg.name)} Funds →</button>
+              ${idxCfg.fnoUnd ? `<button onclick="selectFnoIndex('${activeIdx}')" class="px-2.5 py-1.5 rounded-xl badge-indigo">⚡ ${escHtml(idxCfg.name)} Options →</button>` : ''}
+            </div>
+          </div>
+        </div>` : '';
+
       return `<div class="space-y-4">
         <div class="sa-card p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h1 class="font-serif font-extrabold text-xl txt-main">📈 Markets &amp; Sector Directory</h1><p class="text-[11px] txt-sec">${list.length} verified instruments • Tap any row for 24-Indicator Chart &amp; X-Ray.</p></div>
+            <div>
+              <h1 class="font-serif font-extrabold text-xl txt-main">📈 ${idxCfg ? escHtml(idxCfg.name) + ' Stocks' : 'Markets &amp; Sector Directory'}</h1>
+              <p class="text-[11px] txt-sec">${list.length} ${idxCfg ? 'constituent stocks shown' : 'verified instruments'}${!idxCfg && state.sectorFilter!=='ALL'?' • Sector: <b>'+escHtml(state.sectorFilter)+'</b>':''} • Tap any row for 24-Indicator Chart &amp; X-Ray.</p>
+            </div>
             <button onclick="openView('compare')" class="px-3 py-1.5 rounded-xl badge-gold text-xs font-bold">📊 3-Stock Compare</button>
           </div>
-          <input type="text" value="${escHtml(state.sectorQuery)}" oninput="state.sectorQuery=this.value; renderMainStage();" placeholder="Filter by symbol, name or sector..." class="w-full px-3 py-2 rounded-xl sa-card-2 txt-main text-xs" />
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${caps.map(c => `<button onclick="state.capFilter='${c}'; renderMainStage();" class="px-3 py-1 rounded-xl text-[10.5px] font-bold shrink-0 ${state.capFilter===c?'sa-btn-gold':'sa-card-2 txt-sec'}">${c}</button>`).join('')}</div>
+          <input type="text" value="${escHtml(state.sectorQuery)}" oninput="state.sectorQuery=this.value; renderMainStage();" placeholder="${idxCfg ? 'Search inside ' + escHtml(idxCfg.name) + ' stocks...' : 'Filter by symbol, name or sector...'}" class="w-full px-3 py-2 rounded-xl sa-card-2 txt-main text-xs" />
+
+          <!-- Filter by Index (Shows That Index's Stocks ONLY) -->
+          <div class="space-y-1">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Filter by Index (Stocks Only)</div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button onclick="selectStockIndex('ALL')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${activeIdx==='ALL'?'sa-btn-gold':'sa-card-2 txt-sec'}">All Markets</button>
+              ${INDICES.map(ix => `<button onclick="selectStockIndex('${ix.id}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${activeIdx===ix.id?'sa-btn-gold':'sa-card-2 txt-sec'}">${ix.name} <span class="opacity-70">(${(INDEX_CONFIG[ix.id]?.stocks||[]).length})</span></button>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${caps.map(c => `<button onclick="state.indexFilter='ALL'; state.capFilter='${c}'; renderLeftRail(); renderMainStage();" class="px-3 py-1 rounded-xl text-[10.5px] font-bold shrink-0 ${activeIdx==='ALL'&&state.capFilter===c?'sa-btn-gold':'sa-card-2 txt-sec'}">${c}</button>`).join('')}</div>
+          <div class="flex gap-1 overflow-x-auto no-scrollbar">${sectors.map(sc => `<button onclick="state.indexFilter='ALL'; state.sectorFilter='${escHtml(sc)}'; renderLeftRail(); renderMainStage();" class="px-2.5 py-1 rounded-lg text-[9.5px] font-mono font-bold shrink-0 ${activeIdx==='ALL'&&state.sectorFilter===sc?'badge-gold':'sa-card-2 txt-mut'}">${sc==='ALL'?'All Sectors':escHtml(sc)}</button>`).join('')}</div>
         </div>
+        ${idxBanner}
         <div class="sa-card p-4 overflow-x-auto">
           <table class="w-full text-[11px] font-mono text-left border-collapse">
             <thead><tr class="txt-mut border-b" style="border-color:var(--border-main);"><th class="py-1.5 pr-2">Instrument</th><th class="pr-2">Sector</th><th class="pr-2 text-right">Price</th><th class="pr-2 text-right">1D %</th><th class="pr-2 text-right">P/E</th><th class="pr-2 text-right">ROE</th><th class="text-right">Action</th></tr></thead>
-            <tbody>${list.map(a => `<tr class="border-b hover:bg-white/5" style="border-color:var(--border-main);">
-              <td class="py-2 pr-2 font-bold"><button onclick="openAssetDeepDive('${escHtml(a.sym)}')" class="txt-main hover:underline">${escHtml(a.sym)}</button><div class="text-[9px] txt-mut font-normal truncate max-w-[160px]">${escHtml(a.name)}</div></td>
-              <td class="pr-2 txt-sec text-[10px]">${escHtml(a.sector || '—')}</td>
+            <tbody>${list.map(a => `<tr onclick="openAssetDeepDive('${escHtml(a.sym)}')" class="border-b sa-row-hover cursor-pointer transition" style="border-color:var(--border-main);" title="Click row to open ${escHtml(a.sym)} details (or click Sector / Cap tag)">
+              <td class="py-2 pr-2 font-bold">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="txt-main hover:underline">${escHtml(a.sym)}</span>
+                  <button type="button" onclick="event.stopPropagation(); selectStockCap('${escHtml(a.cap)}')" class="px-1.5 py-0.5 rounded sa-card-2 text-[8.5px] font-mono txt-sec hover:txt-gold" title="View all ${escHtml(a.cap)} instruments">${escHtml(a.cap)}</button>
+                </div>
+                <div class="text-[9px] txt-mut font-normal truncate max-w-[180px] mt-0.5">${escHtml(a.name)}</div>
+              </td>
+              <td class="pr-2 text-[10px]">
+                <button type="button" onclick="event.stopPropagation(); selectStockSector('${escHtml(a.sector)}')" class="px-2 py-0.5 rounded-lg badge-indigo text-[9.5px] font-bold hover:opacity-85 whitespace-nowrap" title="Open entire ${escHtml(a.sector)} sector">${escHtml(a.sector || '—')} →</button>
+              </td>
               <td class="pr-2 text-right txt-main font-bold">${fmtRs(a.price, a.cur)}</td>
               <td class="pr-2 text-right font-bold ${hubPctColor(a.chgPct)}">${hubFmtPct(a.chgPct)}</td>
               <td class="pr-2 text-right">${a.pe > 0 ? a.pe.toFixed(1) : '—'}</td>
               <td class="pr-2 text-right txt-gain">${a.roe > 0 ? a.roe.toFixed(1)+'%' : '—'}</td>
-              <td class="text-right whitespace-nowrap"><button onclick="toggleWatchlist('${escHtml(a.sym)}')" class="px-2 py-0.5 rounded sa-card-2 text-[10px] ${state.watchlist.includes(a.sym)?'txt-gold':'txt-mut'}">${state.watchlist.includes(a.sym)?'★':'☆'}</button></td>
-            </tr>`).join('')}</tbody>
+              <td class="text-right whitespace-nowrap"><button type="button" onclick="event.stopPropagation(); toggleWatchlist('${escHtml(a.sym)}')" class="px-2 py-0.5 rounded sa-card-2 text-[10px] ${state.watchlist.includes(a.sym)?'txt-gold':'txt-mut'}" title="${state.watchlist.includes(a.sym)?'Remove from Watchlist':'Add to Watchlist'}">${state.watchlist.includes(a.sym)?'★':'☆'}</button></td>
+            </tr>`).join('') || `<tr><td colspan="7" class="py-6 text-center txt-mut text-xs">No matching stocks found in this filter.</td></tr>`}</tbody>
           </table>
         </div>
       </div>`;
@@ -1554,10 +2464,17 @@
       return `<div class="space-y-4">
         <div class="sa-card p-4 space-y-3">
           <div class="flex items-center justify-between"><h1 class="font-serif font-extrabold text-xl txt-main">★ My Watchlist (${list.length})</h1><button onclick="openView('sectors')" class="px-3 py-1.5 rounded-xl sa-btn-gold text-xs">＋ Add Stocks</button></div>
-          <div class="space-y-1.5">${list.map(a => `<div class="sa-card-2 p-2.5 flex items-center justify-between gap-2 text-xs">
-            <button onclick="openAssetDeepDive('${escHtml(a.sym)}')" class="text-left flex-1 min-w-0"><b class="txt-main">${escHtml(a.sym)}</b> <span class="txt-mut text-[10px]">${escHtml(a.name)}</span></button>
-            <span class="font-mono font-bold ${hubPctColor(a.chgPct)}">${fmtRs(a.price, a.cur)} (${hubFmtPct(a.chgPct)})</span>
-            <button onclick="toggleWatchlist('${escHtml(a.sym)}')" class="px-2 py-1 rounded badge-loss text-[10px] font-bold">✕</button>
+          <div class="space-y-1.5">${list.map(a => `<div role="button" tabindex="0" onclick="openAssetDeepDive('${escHtml(a.sym)}')" onkeydown="if(event.key==='Enter'||event.key===' ')openAssetDeepDive('${escHtml(a.sym)}')" class="sa-card-2 sa-tile p-2.5 flex items-center justify-between gap-2 text-xs cursor-pointer">
+            <div class="text-left flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <b class="txt-main">${escHtml(a.sym)}</b>
+                <button type="button" onclick="event.stopPropagation(); selectStockSector('${escHtml(a.sector)}')" class="px-1.5 py-0.5 rounded badge-indigo text-[8.5px] font-mono font-bold">${escHtml(a.sector)}</button>
+                <button type="button" onclick="event.stopPropagation(); selectStockCap('${escHtml(a.cap)}')" class="px-1.5 py-0.5 rounded sa-card text-[8.5px] font-mono txt-sec">${escHtml(a.cap)}</button>
+              </div>
+              <div class="txt-mut text-[10px] truncate mt-0.5">${escHtml(a.name)}</div>
+            </div>
+            <span class="font-mono font-bold ${hubPctColor(a.chgPct)} shrink-0">${fmtRs(a.price, a.cur)} (${hubFmtPct(a.chgPct)})</span>
+            <button type="button" onclick="event.stopPropagation(); toggleWatchlist('${escHtml(a.sym)}')" class="px-2 py-1 rounded badge-loss text-[10px] font-bold shrink-0">✕</button>
           </div>`).join('') || '<p class="text-xs txt-mut">No starred stocks yet.</p>'}</div>
         </div>
         <div class="sa-card p-4 space-y-2.5">
@@ -1598,10 +2515,10 @@
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-xs font-mono text-left border-collapse">
-            <thead><tr class="txt-mut border-b" style="border-color:var(--border-main);"><th class="py-2 pr-3">Metric</th>${picks.map(p => `<th class="py-2 px-3 txt-main font-extrabold">${escHtml(p.sym)}</th>`).join('')}</tr></thead>
+            <thead><tr class="txt-mut border-b" style="border-color:var(--border-main);"><th class="py-2 pr-3">Metric</th>${picks.map(p => `<th class="py-2 px-3 txt-main font-extrabold"><button type="button" onclick="openAssetDeepDive('${escHtml(p.sym)}')" class="hover:underline txt-main">${escHtml(p.sym)} →</button></th>`).join('')}</tr></thead>
             <tbody>
-              <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">Price / 1D%</td>${picks.map(p => `<td class="px-3"><b class="txt-main">${fmtRs(p.price,p.cur)}</b><div class="${hubPctColor(p.chgPct)} text-[10px]">${hubFmtPct(p.chgPct)}</div></td>`).join('')}</tr>
-              <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">Sector / Cap</td>${picks.map(p => `<td class="px-3 text-[10.5px]">${escHtml(p.sector)} • ${escHtml(p.cap)}</td>`).join('')}</tr>
+              <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">Price / 1D%</td>${picks.map(p => `<td class="px-3 cursor-pointer sa-row-hover" onclick="openAssetDeepDive('${escHtml(p.sym)}')"><b class="txt-main">${fmtRs(p.price,p.cur)}</b><div class="${hubPctColor(p.chgPct)} text-[10px]">${hubFmtPct(p.chgPct)}</div></td>`).join('')}</tr>
+              <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">Sector / Cap</td>${picks.map(p => `<td class="px-3 text-[10px]"><button type="button" onclick="selectStockSector('${escHtml(p.sector)}')" class="px-1.5 py-0.5 rounded badge-indigo font-bold">${escHtml(p.sector)}</button> <button type="button" onclick="selectStockCap('${escHtml(p.cap)}')" class="px-1.5 py-0.5 rounded sa-card-2 txt-sec font-bold">${escHtml(p.cap)}</button></td>`).join('')}</tr>
               <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">P/E Ratio</td>${picks.map(p => `<td class="px-3 font-bold">${p.pe>0?p.pe.toFixed(1):'—'} ${p.pe===bestPe?'<span class="badge-gold px-1 rounded text-[8.5px]">★ BEST</span>':''}</td>`).join('')}</tr>
               <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">ROE %</td>${picks.map(p => `<td class="px-3 font-bold txt-gain">${p.roe?p.roe.toFixed(1)+'%':'—'} ${p.roe===bestRoe?'<span class="badge-gold px-1 rounded text-[8.5px]">★ BEST</span>':''}</td>`).join('')}</tr>
               <tr class="border-b" style="border-color:var(--border-main);"><td class="py-2 pr-3 txt-sec">Debt / Equity</td>${picks.map(p => `<td class="px-3">${Number(p.de||0).toFixed(2)}</td>`).join('')}</tr>
@@ -1686,16 +2603,28 @@
       const fair = (a.price * (sc >= 78 ? 1.14 : sc >= 62 ? 1.05 : 0.93)).toFixed(2);
       const sl = (a.price * 0.92).toFixed(2);
       const starred = state.watchlist.includes(a.sym);
+      const memberIndices = Object.entries(INDEX_CONFIG)
+        .filter(([, cfg]) => Array.isArray(cfg.stocks) && cfg.stocks.includes(a.sym))
+        .map(([id, cfg]) => ({ id, name: cfg.name }));
+      const sameSectorPeers = Object.values(ASSETS)
+        .filter(x => x.sym !== a.sym && x.sector === a.sector)
+        .slice(0, 6);
+      const backTarget = ['sectors', 'watchlist', 'compare', 'portfolio', 'hub'].includes(state.prevView) ? state.prevView : 'pulse';
+      const backLabel = backTarget === 'sectors'
+        ? (state.indexFilter !== 'ALL' && INDEX_CONFIG[state.indexFilter] ? INDEX_CONFIG[state.indexFilter].name : (state.sectorFilter !== 'ALL' ? state.sectorFilter : 'Markets'))
+        : (backTarget === 'pulse' ? 'Home' : backTarget.charAt(0).toUpperCase() + backTarget.slice(1));
 
       return `<div class="space-y-4">
         <div class="sa-card p-4 sm:p-5 space-y-3" style="border:1px solid var(--border-gold);">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <button onclick="openView('pulse')" class="px-2 py-0.5 rounded-lg sa-card-2 text-[10px] font-bold txt-sec">← Home</button>
-                <span class="px-2 py-0.5 rounded-lg badge-indigo font-mono text-[9.5px] font-bold">${escHtml(a.cap)} • ${escHtml(a.sector)}</span>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="openView('${backTarget}')" class="px-2 py-0.5 rounded-lg sa-card-2 text-[10px] font-bold txt-sec hover:txt-main">← ${escHtml(backLabel)}</button>
+                <button type="button" onclick="selectStockCap('${escHtml(a.cap)}')" class="px-2 py-0.5 rounded-lg badge-indigo font-mono text-[9.5px] font-bold hover:opacity-85" title="View all ${escHtml(a.cap)} stocks">${escHtml(a.cap)} →</button>
+                <button type="button" onclick="selectStockSector('${escHtml(a.sector)}')" class="px-2 py-0.5 rounded-lg badge-gold font-mono text-[9.5px] font-bold hover:opacity-85" title="View entire ${escHtml(a.sector)} sector">${escHtml(a.sector)} Sector →</button>
                 <span class="px-2 py-0.5 rounded-lg ${verdict[1]} font-mono text-[9.5px] font-bold">${verdict[0]} (${sc}/100)</span>
               </div>
+              ${memberIndices.length ? `<div class="flex items-center gap-1 flex-wrap mt-1.5"><span class="text-[9px] font-mono txt-mut uppercase font-bold">In Indices:</span>${memberIndices.map(ix => `<button type="button" onclick="selectStockIndex('${ix.id}')" class="px-1.5 py-0.5 rounded sa-card-2 text-[9px] font-mono font-bold txt-indigo hover:underline">${escHtml(ix.name)}</button>`).join('')}</div>` : ''}
               <h1 class="font-serif font-extrabold text-xl sm:text-2xl txt-main mt-1.5">${escHtml(a.sym)} <span class="text-sm font-sans font-semibold txt-sec">— ${escHtml(a.name)}</span></h1>
               <div class="flex items-baseline gap-2.5 font-mono mt-1">
                 <span class="text-2xl font-black txt-main">${fmtRs(a.price, a.cur)}</span>
@@ -1759,6 +2688,26 @@
             <p class="text-[10.5px] txt-sec">Saved locally in your browser — triggers a live gold alert banner whenever refreshed price crosses your target.</p>
           </div>
         </div>
+
+        ${sameSectorPeers.length ? `<div class="sa-card p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-serif font-extrabold text-base txt-main">Similar ${escHtml(a.sector)} Sector Peers</h2>
+            <button type="button" onclick="selectStockSector('${escHtml(a.sector)}')" class="px-2.5 py-1 rounded-lg badge-gold text-[10.5px] font-bold">Open Full ${escHtml(a.sector)} Sector →</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${sameSectorPeers.map(p => `<div role="button" tabindex="0" onclick="openAssetDeepDive('${escHtml(p.sym)}')" onkeydown="if(event.key==='Enter'||event.key===' ')openAssetDeepDive('${escHtml(p.sym)}')" class="sa-card-2 sa-tile p-2.5 text-left cursor-pointer space-y-1">
+              <div class="flex items-center justify-between gap-1">
+                <b class="text-xs txt-main truncate">${escHtml(p.sym)}</b>
+                <span class="font-mono text-[9.5px] font-bold ${hubPctColor(p.chgPct)} shrink-0">${hubFmtPct(p.chgPct)}</span>
+              </div>
+              <div class="text-[10px] txt-mut truncate">${escHtml(p.name)}</div>
+              <div class="flex items-center justify-between text-[10px] font-mono pt-0.5">
+                <b class="txt-main">${fmtRs(p.price, p.cur)}</b>
+                <button type="button" onclick="event.stopPropagation(); selectStockCap('${escHtml(p.cap)}')" class="txt-indigo font-bold hover:underline">${escHtml(p.cap)}</button>
+              </div>
+            </div>`).join('')}
+          </div>
+        </div>` : ''}
       </div>`;
     }
 
@@ -1783,8 +2732,8 @@
       const ctx = c.getContext('2d');
       ctx.scale(dpr, dpr);
 
-      const bgCol = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || '#0B0E20';
-      const isLight = document.body.classList.contains('theme-euro') || document.body.classList.contains('mode-light');
+      const bgCol = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || '#FFFDF8';
+      const isLight = document.body.classList.contains('theme-euro');
       ctx.fillStyle = bgCol; ctx.fillRect(0, 0, W, H);
 
       const a = ASSETS[state.activeSym] || ASSETS.RELIANCE;
@@ -1804,18 +2753,18 @@
       const yOf = v => padT + (1 - (v - minP) / (maxP - minP)) * pH;
 
       // Grid lines
-      ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(255,255,255,0.06)';
+      ctx.strokeStyle = isLight ? 'rgba(10,54,42,0.10)' : 'rgba(255,255,255,0.06)';
       ctx.font = '10px "JetBrains Mono", monospace';
       for (let i = 0; i <= 4; i++) {
         const y = padT + (pH / 4) * i;
         const val = maxP - ((maxP - minP) / 4) * i;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-        ctx.fillStyle = isLight ? '#475569' : '#94A3B8'; ctx.textAlign = 'left';
+        ctx.fillStyle = isLight ? '#2F453E' : '#94A3B8'; ctx.textAlign = 'left';
         ctx.fillText(val.toFixed(val >= 1000 ? 0 : 1), W - padR + 5, y + 3);
       }
 
       // Main price candles or line
-      const gain = isLight ? '#059669' : '#34D399', loss = isLight ? '#DC2626' : '#FB7185';
+      const gain = isLight ? '#047857' : '#34D399', loss = isLight ? '#BE123C' : '#FB7185';
       if (state.chartStyle === 'line') {
         ctx.strokeStyle = gain; ctx.lineWidth = 2.2; ctx.beginPath();
         bars.forEach((b, i) => i ? ctx.lineTo(xOf(i), yOf(b.c)) : ctx.moveTo(xOf(i), yOf(b.c)));
@@ -1840,12 +2789,12 @@
       };
 
       const act = state.activeIndicators;
-      if (act.includes('SMA20')) drawOverlay(calcSMA(closes, 20), '#F5B731', 1.5);
-      if (act.includes('SMA50')) drawOverlay(calcSMA(closes, 50), '#38BDF8', 1.5);
-      if (act.includes('SMA200')) drawOverlay(calcSMA(closes, 200), '#C084FC', 1.6);
-      if (act.includes('EMA9')) drawOverlay(calcEMA(closes, 9), '#2DD4BF', 1.2);
-      if (act.includes('EMA21')) drawOverlay(calcEMA(closes, 21), '#FB923C', 1.2);
-      if (act.includes('EMA50')) drawOverlay(calcEMA(closes, 50), '#818CF8', 1.4);
+      if (act.includes('SMA20')) drawOverlay(calcSMA(closes, 20), isLight ? '#B45309' : '#F5B731', 1.6);
+      if (act.includes('SMA50')) drawOverlay(calcSMA(closes, 50), isLight ? '#0369A1' : '#38BDF8', 1.6);
+      if (act.includes('SMA200')) drawOverlay(calcSMA(closes, 200), isLight ? '#7E22CE' : '#C084FC', 1.6);
+      if (act.includes('EMA9')) drawOverlay(calcEMA(closes, 9), isLight ? '#0F766E' : '#2DD4BF', 1.3);
+      if (act.includes('EMA21')) drawOverlay(calcEMA(closes, 21), isLight ? '#C2410C' : '#FB923C', 1.3);
+      if (act.includes('EMA50')) drawOverlay(calcEMA(closes, 50), isLight ? '#4338CA' : '#818CF8', 1.5);
       if (act.includes('BB')) {
         const sma = calcSMA(closes, 20);
         const up = [], dn = [];
@@ -1854,11 +2803,11 @@
           let sq = 0; for (let j = i - 19; j <= i; j++) sq += Math.pow(closes[j] - sma[i], 2);
           const sd = Math.sqrt(sq / 20); up.push(sma[i] + 2 * sd); dn.push(sma[i] - 2 * sd);
         }
-        drawOverlay(up, 'rgba(56,189,248,0.65)', 1, [3, 3]); drawOverlay(dn, 'rgba(56,189,248,0.65)', 1, [3, 3]);
+        drawOverlay(up, isLight ? 'rgba(3,105,161,0.65)' : 'rgba(56,189,248,0.65)', 1.1, [3, 3]); drawOverlay(dn, isLight ? 'rgba(3,105,161,0.65)' : 'rgba(56,189,248,0.65)', 1.1, [3, 3]);
       }
       if (act.includes('VWAP')) {
         let pv = 0, vv = 0;
-        drawOverlay(allBars.map(b => { const tp = (b.h + b.l + b.c) / 3; pv += tp * b.v; vv += b.v; return vv ? pv / vv : b.c; }), '#FDE047', 1.3, [4, 2]);
+        drawOverlay(allBars.map(b => { const tp = (b.h + b.l + b.c) / 3; pv += tp * b.v; vv += b.v; return vv ? pv / vv : b.c; }), isLight ? '#A16207' : '#FDE047', 1.4, [4, 2]);
       }
       if (act.includes('DC')) {
         const hi = [], lo = [];
@@ -1866,30 +2815,30 @@
           const sl = allBars.slice(Math.max(0, i - 19), i + 1);
           hi.push(Math.max(...sl.map(x => x.h))); lo.push(Math.min(...sl.map(x => x.l)));
         }
-        drawOverlay(hi, 'rgba(52,211,153,0.65)', 1, [2, 2]); drawOverlay(lo, 'rgba(251,113,133,0.65)', 1, [2, 2]);
+        drawOverlay(hi, isLight ? 'rgba(4,120,87,0.68)' : 'rgba(52,211,153,0.65)', 1.1, [2, 2]); drawOverlay(lo, isLight ? 'rgba(190,18,60,0.68)' : 'rgba(251,113,133,0.65)', 1.1, [2, 2]);
       }
       if (act.includes('KC')) {
         const ema20 = calcEMA(closes, 20);
         const up = ema20.map((e, i) => e + Math.abs(allBars[i].h - allBars[i].l) * 1.5);
         const dn = ema20.map((e, i) => e - Math.abs(allBars[i].h - allBars[i].l) * 1.5);
-        drawOverlay(up, 'rgba(251,146,60,0.6)', 1); drawOverlay(dn, 'rgba(251,146,60,0.6)', 1);
+        drawOverlay(up, isLight ? 'rgba(194,65,12,0.65)' : 'rgba(251,146,60,0.6)', 1.1); drawOverlay(dn, isLight ? 'rgba(194,65,12,0.65)' : 'rgba(251,146,60,0.6)', 1.1);
       }
       if (act.includes('ST')) {
-        drawOverlay(calcEMA(closes, 10).map((e, i) => closes[i] >= e ? allBars[i].l * 0.992 : allBars[i].h * 1.008), '#F472B6', 1.6);
+        drawOverlay(calcEMA(closes, 10).map((e, i) => closes[i] >= e ? allBars[i].l * 0.992 : allBars[i].h * 1.008), isLight ? '#BE185D' : '#F472B6', 1.6);
       }
       if (act.includes('PSAR')) {
         const vis = bars.map((b, i) => b.c >= b.o ? b.l * 0.99 : b.h * 1.01);
-        ctx.fillStyle = '#FDE047';
+        ctx.fillStyle = isLight ? '#B45309' : '#FDE047';
         vis.forEach((v, i) => { ctx.beginPath(); ctx.arc(xOf(i), yOf(v), 1.6, 0, Math.PI * 2); ctx.fill(); });
       }
       if (act.includes('ICH')) {
-        drawOverlay(calcSMA(closes, 9), '#38BDF8', 1.1);
-        drawOverlay(calcSMA(closes, 26), '#FB7185', 1.1);
+        drawOverlay(calcSMA(closes, 9), isLight ? '#0369A1' : '#38BDF8', 1.2);
+        drawOverlay(calcSMA(closes, 26), isLight ? '#BE123C' : '#FB7185', 1.2);
       }
       if (act.includes('PIVOT') || act.includes('SR')) {
         const hi = Math.max(...bars.map(b => b.h)), lo = Math.min(...bars.map(b => b.l)), cl = bars[n - 1].c;
         const P = (hi + lo + cl) / 3, R1 = 2 * P - lo, S1 = 2 * P - hi;
-        [[P, '#F5B731', 'P'], [R1, '#FB7185', 'R1'], [S1, '#34D399', 'S1']].forEach(([val, col, lb]) => {
+        [[P, isLight ? '#B45309' : '#F5B731', 'P'], [R1, isLight ? '#BE123C' : '#FB7185', 'R1'], [S1, isLight ? '#047857' : '#34D399', 'S1']].forEach(([val, col, lb]) => {
           const y = yOf(val); if (y < padT || y > padT + pH) return;
           ctx.save(); ctx.strokeStyle = col; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke(); ctx.restore();
           ctx.fillStyle = col; ctx.fillText(lb, padL + 4, y - 3);
@@ -1900,38 +2849,42 @@
         bars.forEach((b, i) => { sx += i; sy += b.c; sxy += i * b.c; sxx += i * i; });
         const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1);
         const intercept = (sy - slope * sx) / n;
-        ctx.save(); ctx.strokeStyle = '#A78BFA'; ctx.lineWidth = 1.6;
+        ctx.save(); ctx.strokeStyle = isLight ? '#6D28D9' : '#A78BFA'; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(xOf(0), yOf(intercept)); ctx.lineTo(xOf(n - 1), yOf(intercept + slope * (n - 1))); ctx.stroke(); ctx.restore();
       }
 
       // Sub-Panel (Volume / RSI / MACD etc.)
       if (hasSub) {
         const sTop = padT + pH + 14, sH = H - sTop - 16;
-        ctx.strokeStyle = isLight ? 'rgba(15,23,42,0.12)' : 'rgba(255,255,255,0.10)';
+        ctx.strokeStyle = isLight ? 'rgba(10,54,42,0.14)' : 'rgba(255,255,255,0.10)';
         ctx.strokeRect(padL, sTop, pW, sH);
         if (act.includes('VOL')) {
           const maxV = Math.max(...bars.map(b => b.v)) || 1;
           const cw = Math.max(2, (pW / n) * 0.58);
           bars.forEach((b, i) => {
             const bh = (b.v / maxV) * (sH - 4);
-            ctx.fillStyle = b.c >= b.o ? 'rgba(52,211,153,0.38)' : 'rgba(251,113,133,0.38)';
+            ctx.fillStyle = b.c >= b.o
+              ? (isLight ? 'rgba(4,120,87,0.34)' : 'rgba(52,211,153,0.38)')
+              : (isLight ? 'rgba(190,18,60,0.34)' : 'rgba(251,113,133,0.38)');
             ctx.fillRect(xOf(i) - cw / 2, sTop + sH - bh, cw, bh);
           });
         }
         if (act.includes('RSI')) {
           const rsi = calcRSI(closes, 14).slice(-n);
-          ctx.strokeStyle = '#F5B731'; ctx.lineWidth = 1.5; ctx.beginPath(); let st = false;
+          const rsiCol = isLight ? '#B45309' : '#F5B731';
+          ctx.strokeStyle = rsiCol; ctx.lineWidth = 1.5; ctx.beginPath(); let st = false;
           rsi.forEach((v, i) => { if (v == null) return; const y = sTop + (1 - v / 100) * sH; if (!st) { ctx.moveTo(xOf(i), y); st = true; } else ctx.lineTo(xOf(i), y); });
           ctx.stroke();
-          ctx.fillStyle = '#F5B731'; ctx.fillText(`RSI ${rsi[n - 1] ? rsi[n - 1].toFixed(1) : '50'}`, padL + 5, sTop + 12);
+          ctx.fillStyle = rsiCol; ctx.fillText(`RSI ${rsi[n - 1] ? rsi[n - 1].toFixed(1) : '50'}`, padL + 5, sTop + 12);
         } else if (act.includes('MACD')) {
           const e12 = calcEMA(closes, 12), e26 = calcEMA(closes, 26);
           const macd = e12.map((v, i) => v - e26[i]).slice(-n);
           const mMin = Math.min(...macd), mMax = Math.max(...macd), mr = (mMax - mMin) || 1;
-          ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 1.4; ctx.beginPath();
+          const mCol = isLight ? '#0369A1' : '#38BDF8';
+          ctx.strokeStyle = mCol; ctx.lineWidth = 1.4; ctx.beginPath();
           macd.forEach((v, i) => { const y = sTop + (1 - (v - mMin) / mr) * sH; i ? ctx.lineTo(xOf(i), y) : ctx.moveTo(xOf(i), y); });
           ctx.stroke();
-          ctx.fillStyle = '#38BDF8'; ctx.fillText('MACD', padL + 5, sTop + 12);
+          ctx.fillStyle = mCol; ctx.fillText('MACD', padL + 5, sTop + 12);
         }
       }
     }
@@ -1962,11 +2915,14 @@
 
     function setFnoUnd(key) {
       state.fnoUnd = key;
+      state.fnoIndexNotice = '';
+      state.fnoNoticeIdx = '';
       const u = FNO_UNDERLYINGS[key];
       state.fnoIv = u.iv;
       const atm = Math.round(u.spot / u.step) * u.step;
       state.fnoLegs = [{ side: 'BUY', type: 'CE', strike: atm, lots: 1, prem: bsCalc(u.spot, atm, state.fnoDte, state.fnoIv, 'CE').p }];
       state.selectedStrike = { type: 'CE', strike: atm, lots: 1, movePts: u.step * 3, dteLeft: Math.max(1, Math.floor(state.fnoDte / 2)) };
+      renderLeftRail();
       renderMainStage();
       requestAnimationFrame(drawPayoffChart);
     }
@@ -1988,6 +2944,11 @@
       if (id === 'bull_call') state.fnoLegs = [{ side: 'BUY', type: 'CE', strike: atm, lots: 1, prem: p(atm,'CE') }, { side: 'SELL', type: 'CE', strike: atm + u.step*2, lots: 1, prem: p(atm+u.step*2,'CE') }];
       else if (id === 'bear_put') state.fnoLegs = [{ side: 'BUY', type: 'PE', strike: atm, lots: 1, prem: p(atm,'PE') }, { side: 'SELL', type: 'PE', strike: atm - u.step*2, lots: 1, prem: p(atm-u.step*2,'PE') }];
       else if (id === 'straddle') state.fnoLegs = [{ side: 'BUY', type: 'CE', strike: atm, lots: 1, prem: p(atm,'CE') }, { side: 'BUY', type: 'PE', strike: atm, lots: 1, prem: p(atm,'PE') }];
+      else if (id === 'long_call') state.fnoLegs = [{ side: 'BUY', type: 'CE', strike: atm, lots: 1, prem: p(atm,'CE') }];
+      else if (id === 'short_strangle') state.fnoLegs = [
+        { side: 'SELL', type: 'CE', strike: atm + u.step*3, lots: 1, prem: p(atm+u.step*3,'CE') },
+        { side: 'SELL', type: 'PE', strike: atm - u.step*3, lots: 1, prem: p(atm-u.step*3,'PE') }
+      ];
       else if (id === 'iron_condor') state.fnoLegs = [
         { side: 'SELL', type: 'CE', strike: atm + u.step*2, lots: 1, prem: p(atm+u.step*2,'CE') },
         { side: 'BUY',  type: 'CE', strike: atm + u.step*4, lots: 1, prem: p(atm+u.step*4,'CE') },
@@ -2015,6 +2976,15 @@
 
       const legStats = computeLegPayoffStats();
 
+      const noticeBanner = state.fnoIndexNotice ? `
+        <div class="sa-card p-3 flex flex-wrap items-center justify-between gap-2 text-xs" style="border:1px solid var(--border-gold);">
+          <span class="txt-sec"><b class="txt-gold">ℹ️ Index Note:</b> ${escHtml(state.fnoIndexNotice)}</span>
+          <div class="flex gap-1.5 shrink-0">
+            ${state.fnoNoticeIdx ? `<button onclick="selectStockIndex('${escHtml(state.fnoNoticeIdx)}')" class="px-2.5 py-1 rounded-lg badge-gold text-[10px] font-bold">View ${escHtml(INDEX_CONFIG[state.fnoNoticeIdx]?.name || '')} Stocks →</button>` : ''}
+            <button onclick="state.fnoIndexNotice=''; state.fnoNoticeIdx=''; renderMainStage();" class="px-2 py-1 rounded-lg sa-card-2 text-[10px] font-bold txt-mut">✕</button>
+          </div>
+        </div>` : '';
+
       return `<div class="space-y-4">
         <div class="sa-card p-4 sm:p-5 space-y-3" style="border:1px solid var(--border-gold);">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2027,16 +2997,29 @@
               <button onclick="openView('guard')" class="px-3 py-1.5 rounded-xl badge-loss font-bold">🛡️ Risk Guard</button>
             </div>
           </div>
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${Object.keys(FNO_UNDERLYINGS).map(k => `<button onclick="setFnoUnd('${k}')" class="px-3 py-1 rounded-xl text-[10.5px] font-bold shrink-0 ${state.fnoUnd===k?'sa-btn-gold':'sa-card-2 txt-sec'}">${k} (Lot ${FNO_UNDERLYINGS[k].lot})</button>`).join('')}</div>
+
+          <!-- Context-Aware Index Filter Bar (Stays strictly inside Options F&O) -->
+          <div class="space-y-1">
+            <div class="text-[9.5px] font-mono txt-indigo font-bold uppercase">Indices (Shows Only That Index’s Options)</div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              ${INDICES.map(ix => {
+                const act = (state.fnoUnd === ix.id && !state.fnoIndexNotice) || state.fnoNoticeIdx === ix.id;
+                return `<button onclick="selectFnoIndex('${ix.id}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${act ? 'sa-btn-gold' : 'sa-card-2 txt-sec'}">${ix.name}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${Object.keys(FNO_UNDERLYINGS).map(k => `<button onclick="setFnoUnd('${k}')" class="px-3 py-1 rounded-xl text-[10.5px] font-bold shrink-0 ${state.fnoUnd===k?'badge-gold':'sa-card-2 txt-sec'}">${k} (Lot ${FNO_UNDERLYINGS[k].lot})</button>`).join('')}</div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-[11px] font-mono txt-sec items-center">
             <label>DTE: <b class="txt-main">${state.fnoDte}d</b><input type="range" min="1" max="45" value="${state.fnoDte}" oninput="state.fnoDte=+this.value; renderMainStage();" class="w-full mt-1 accent-amber-500" /></label>
             <label>IV: <b class="txt-main">${state.fnoIv.toFixed(1)}%</b><input type="range" min="8" max="45" step="0.5" value="${state.fnoIv}" oninput="state.fnoIv=+this.value; renderMainStage();" class="w-full mt-1 accent-cyan-500" /></label>
             <div class="col-span-2 flex flex-wrap gap-1.5">${[['bull_call','Bull Call'],['bear_put','Bear Put'],['straddle','Long Straddle'],['iron_condor','Iron Condor']].map(([id,l]) => `<button onclick="applyFnoPreset('${id}')" class="px-2.5 py-1.5 rounded-lg badge-indigo text-[10px] font-bold">${l}</button>`).join('')}</div>
           </div>
         </div>
+        ${noticeBanner}
 
         <!-- Option Chain Table (Click any CALL / PUT LTP to open Selected Strike Analysis Space!) -->
-        <div class="sa-card p-4 overflow-x-auto space-y-2">
+        <div id="fnoChainCard" class="sa-card p-4 overflow-x-auto space-y-2">
           <div class="flex justify-between items-center text-xs"><h2 class="font-serif font-extrabold text-base txt-main">Option Chain — Tap Any Call/Put LTP 🔬 to Analyze</h2><span class="text-[10px] font-mono txt-gold">ATM: ${atm}</span></div>
           <table class="w-full text-[11px] font-mono text-center border-collapse">
             <thead><tr class="txt-mut border-b" style="border-color:var(--border-main);"><th class="py-1.5">CE Δ</th><th>CALL LTP 🔬</th><th>+Leg</th><th class="txt-gold">STRIKE</th><th>+Leg</th><th>PUT LTP 🔬</th><th>PE Δ</th></tr></thead>
@@ -2074,7 +3057,7 @@
           </div>
           <div class="space-y-1">
             <div class="flex justify-between text-[10px] font-mono"><span class="txt-sec">Theta Decay Daily Risk Meter</span><b class="${thetaRiskPct>20?'txt-loss':'txt-gold'}">${thetaRiskPct}% of premium/day</b></div>
-            <div class="w-full h-2 rounded-full bg-black/20 overflow-hidden"><div class="h-full rounded-full" style="width:${thetaRiskPct}%; background:${thetaRiskPct>20?'#FB7185':'#F5B731'};"></div></div>
+            <div class="w-full h-2 rounded-full sa-track overflow-hidden"><div class="h-full rounded-full" style="width:${thetaRiskPct}%; background:${thetaRiskPct>20?'var(--txt-loss)':'var(--txt-gold)'};"></div></div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono">
             <label class="sa-card-2 p-2.5"><span class="text-[9px] txt-mut block">Spot Move (${sel.type==='CE'?'+':'−'} pts)</span><input type="number" value="${sel.movePts}" onchange="state.selectedStrike.movePts=Number(this.value||0); renderMainStage();" class="w-full bg-transparent txt-main font-bold focus:outline-none mt-0.5" /></label>
@@ -2095,7 +3078,7 @@
         </div>
 
         <!-- Strategy Payoff Chart -->
-        <div class="sa-card p-4 space-y-3">
+        <div id="fnoPayoffCard" class="sa-card p-4 space-y-3">
           <div class="flex justify-between items-center"><h2 class="font-serif font-extrabold text-base txt-main">Strategy Payoff Diagram (${state.fnoLegs.length} Legs)</h2><button onclick="state.fnoLegs=[]; renderMainStage();" class="px-2.5 py-1 rounded-lg badge-loss text-[10px] font-bold">Clear Legs</button></div>
           <div class="w-full rounded-2xl overflow-hidden border" style="border-color:var(--border-main);"><canvas id="fnoPayoffCanvas" class="w-full block" style="height:220px;"></canvas></div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
@@ -2141,10 +3124,11 @@
       c.width = W * dpr; c.height = H * dpr; c.style.height = H + 'px';
       const ctx = c.getContext('2d');
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || '#0B0E20';
+      const isLight = document.body.classList.contains('theme-euro');
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || (isLight ? '#FFFDF8' : '#07090D');
       ctx.fillRect(0, 0, W, H);
       if (!state.fnoLegs.length) {
-        ctx.fillStyle = '#94A3B8'; ctx.font = '12px Inter, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = isLight ? '#4A5F55' : '#94A3B8'; ctx.font = '12px Inter, sans-serif'; ctx.textAlign = 'center';
         ctx.fillText('Tap a preset or +B on any strike to plot payoff', W / 2, H / 2); return;
       }
       const { pts } = computeLegPayoffStats();
@@ -2157,27 +3141,91 @@
       const xOf = s => padL + ((s - minX) / (maxX - minX)) * pW;
       const yOf = y => padT + (1 - (y - minY) / (maxY - minY)) * pH;
       const zY = yOf(0);
-      ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.font = '9.5px "JetBrains Mono", monospace';
+      ctx.strokeStyle = isLight ? 'rgba(11,51,39,0.12)' : 'rgba(255,255,255,0.12)'; ctx.font = '9.5px "JetBrains Mono", monospace';
       [minY, 0, maxY].forEach(v => {
         const y = yOf(v); ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-        ctx.fillStyle = '#94A3B8'; ctx.textAlign = 'right'; ctx.fillText(hubFmtCompact(v), padL - 6, y + 3);
+        ctx.fillStyle = isLight ? '#3D5248' : '#94A3B8'; ctx.textAlign = 'right'; ctx.fillText(hubFmtCompact(v), padL - 6, y + 3);
       });
-      ctx.save(); ctx.beginPath(); ctx.rect(padL, padT, pW, Math.max(0, zY - padT)); ctx.clip();
-      ctx.fillStyle = 'rgba(52,211,153,0.22)'; ctx.beginPath(); ctx.moveTo(xOf(pts[0].S), zY); pts.forEach(p => ctx.lineTo(xOf(p.S), yOf(p.pnl))); ctx.lineTo(xOf(pts[pts.length-1].S), zY); ctx.closePath(); ctx.fill(); ctx.restore();
-      ctx.save(); ctx.beginPath(); ctx.rect(padL, zY, pW, Math.max(0, padT + pH - zY)); ctx.clip();
-      ctx.fillStyle = 'rgba(251,113,133,0.22)'; ctx.beginPath(); ctx.moveTo(xOf(pts[0].S), zY); pts.forEach(p => ctx.lineTo(xOf(p.S), yOf(p.pnl))); ctx.lineTo(xOf(pts[pts.length-1].S), zY); ctx.closePath(); ctx.fill(); ctx.restore();
-      ctx.strokeStyle = '#34D399'; ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(xOf(p.S), yOf(p.pnl)) : ctx.moveTo(xOf(p.S), yOf(p.pnl))); ctx.stroke();
+      ctx.strokeStyle = isLight ? '#0E7A56' : '#34D399'; ctx.lineWidth = 2.2; ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(xOf(p.S), yOf(p.pnl)) : ctx.moveTo(xOf(p.S), yOf(p.pnl))); ctx.stroke();
       const sx = xOf(FNO_UNDERLYINGS[state.fnoUnd].spot);
-      ctx.save(); ctx.strokeStyle = '#F5B731'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + pH); ctx.stroke(); ctx.restore();
-      ctx.fillStyle = '#F5B731'; ctx.textAlign = 'center'; ctx.fillText(Math.round(FNO_UNDERLYINGS[state.fnoUnd].spot), sx, H - 6);
+      ctx.save(); ctx.strokeStyle = isLight ? '#9E6E14' : '#F5B731'; ctx.setLineDash([4, 3]); ctx.beginPath(); ctx.moveTo(sx, padT); ctx.lineTo(sx, padT + pH); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = isLight ? '#9E6E14' : '#F5B731'; ctx.textAlign = 'center'; ctx.fillText(Math.round(FNO_UNDERLYINGS[state.fnoUnd].spot), sx, H - 6);
     }
 
     /* =========================================================================
-       VIEW: MUTUAL FUNDS (ALL 30 + LIVE 10,000+ AMFI ANALYZE SPACE)
+       VIEW: MUTUAL FUNDS (Strict Index Filtering + Live AMFI Index Schemes)
        ========================================================================= */
+    function getFilteredMutualFunds() {
+      const idxCfg = state.mfIndexFilter !== 'ALL' ? INDEX_CONFIG[state.mfIndexFilter] : null;
+      if (idxCfg) {
+        return MUTUAL_FUNDS.filter(f => idxCfg.mfIds.includes(f.id));
+      }
+      return MUTUAL_FUNDS.filter(f => {
+        if (state.mfCat !== 'ALL' && f.cat !== state.mfCat) return false;
+        if (state.mfAmc !== 'ALL' && f.amc !== state.mfAmc) return false;
+        if (state.mfQuick === 'lowter' && f.ter > 0.50) return false;
+        if (state.mfQuick === 'highalpha' && f.alpha < 3.5) return false;
+        if (state.mfQuick === 'review' && f.alpha >= 0) return false;
+        if (state.mfQuick === 'live' && !_liveSet.has('MF_' + f.code)) return false;
+        return true;
+      });
+    }
+
+    async function loadLiveAmfiForIndex(idxId) {
+      const cfg = INDEX_CONFIG[idxId];
+      const zone = document.getElementById('mfLiveIndexZone');
+      if (!cfg || !zone) return;
+      if (_mfIndexCache[idxId]) {
+        renderLiveAmfiIndexZone(idxId, _mfIndexCache[idxId]);
+        return;
+      }
+      zone.innerHTML = `<div class="sa-card p-3 text-xs font-mono txt-sec">⏳ Fetching live AMFI ${escHtml(cfg.name)} schemes...</div>`;
+      try {
+        const arr = await fetchJsonSafe(`https://api.mfapi.in/mf/search?q=${encodeURIComponent(cfg.mfQuery)}`, 6500);
+        const clean = Array.isArray(arr)
+          ? arr.filter(r => r && r.schemeCode && /direct/i.test(r.schemeName || '') && /growth/i.test(r.schemeName || ''))
+          : [];
+        const list = (clean.length ? clean : (Array.isArray(arr) ? arr : [])).slice(0, 12);
+        _mfIndexCache[idxId] = list;
+        if (state.view === 'mf' && state.mfIndexFilter === idxId) {
+          renderLiveAmfiIndexZone(idxId, list);
+        }
+      } catch (e) {
+        if (state.view === 'mf' && state.mfIndexFilter === idxId) {
+          const z2 = document.getElementById('mfLiveIndexZone');
+          if (z2) z2.innerHTML = `<div class="sa-card p-3 text-[11px] font-mono txt-mut">Live AMFI search temporarily unavailable — try ↻ Refresh or search manually above.</div>`;
+        }
+      }
+    }
+
+    function renderLiveAmfiIndexZone(idxId, list) {
+      const cfg = INDEX_CONFIG[idxId];
+      const zone = document.getElementById('mfLiveIndexZone');
+      if (!cfg || !zone) return;
+      if (!list.length) {
+        zone.innerHTML = `<div class="sa-card p-3 text-[11px] txt-mut">No additional live AMFI schemes returned for <b>${escHtml(cfg.name)}</b>.</div>`;
+        return;
+      }
+      zone.innerHTML = `<div class="sa-card p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-[10px] font-mono txt-gain font-bold uppercase">● Live AMFI ${escHtml(cfg.name)} Direct Schemes (${list.length})</div>
+          <span class="text-[9.5px] font-mono txt-mut">Click any scheme to view live NAV chart</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          ${list.map(r => `<button type="button" onclick="openMfAnalyze(${Number(r.schemeCode)})" class="sa-card-2 sa-tile px-3 py-2 text-left flex items-center justify-between gap-2 cursor-pointer">
+            <span class="text-[11px] font-bold txt-main truncate">${escHtml(r.schemeName)}</span>
+            <span class="badge-gain px-1.5 py-0.5 rounded font-mono text-[9px] font-bold shrink-0">🔬 Analyze</span>
+          </button>`).join('')}
+        </div>
+      </div>`;
+    }
+
     function renderMfView() {
       const cats = ['ALL', 'Flexi Cap', 'Large Cap', 'Mid Cap', 'Small Cap', 'Value', 'Hybrid', 'ELSS', 'Index', 'Sectoral', 'Debt/Gold'];
-      const list = MUTUAL_FUNDS.filter(f => state.mfCat === 'ALL' || f.cat === state.mfCat);
+      const list = getFilteredMutualFunds();
+      const activeIdx = state.mfIndexFilter !== 'ALL' && INDEX_CONFIG[state.mfIndexFilter] ? state.mfIndexFilter : 'ALL';
+      const idxCfg = activeIdx !== 'ALL' ? INDEX_CONFIG[activeIdx] : null;
+      const idxQuote = activeIdx !== 'ALL' ? INDICES.find(x => x.id === activeIdx) : null;
       const ovMap = {};
       state.mfOverlapPick.forEach(id => {
         const f = MUTUAL_FUNDS.find(x => x.id === id);
@@ -2185,68 +3233,103 @@
       });
       const overlaps = Object.entries(ovMap).filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]);
 
+      const idxBanner = idxCfg && idxQuote ? `
+        <div class="sa-card p-4 space-y-2.5" style="border:1.5px solid var(--border-gold);">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded-lg badge-gold font-mono text-[9.5px] font-bold">INDEX MUTUAL FUNDS ONLY</span>
+                <span class="font-mono text-xs font-extrabold txt-main">${idxQuote.price.toLocaleString('en-IN',{maximumFractionDigits:2})} <span class="${hubPctColor(idxQuote.chgPct)}">${hubFmtPct(idxQuote.chgPct)}</span></span>
+              </div>
+              <h2 class="font-serif font-extrabold text-lg txt-main">${escHtml(idxCfg.name)} — ${escHtml(idxCfg.mfLabel)} (${list.length} Curated)</h2>
+              <p class="text-[11px] txt-sec">Showing strictly mutual funds linked to <b>${escHtml(idxCfg.name)}</b> (curated list + live AMFI lookup below).</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 text-[10.5px] font-bold shrink-0">
+              <button onclick="selectMfIndex('ALL')" class="px-2.5 py-1.5 rounded-xl badge-loss">✕ All Funds</button>
+              <button onclick="selectStockIndex('${activeIdx}')" class="px-2.5 py-1.5 rounded-xl badge-indigo">📈 ${escHtml(idxCfg.name)} Stocks →</button>
+              ${idxCfg.fnoUnd ? `<button onclick="selectFnoIndex('${activeIdx}')" class="px-2.5 py-1.5 rounded-xl badge-gold">⚡ ${escHtml(idxCfg.name)} Options →</button>` : ''}
+            </div>
+          </div>
+        </div>` : '';
+
+      const toolsCardHtml = `<div id="mfToolsCard" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="sa-card p-4 space-y-2.5">
+          <h2 class="font-serif font-extrabold text-base txt-main">💸 Direct vs Regular 15Y Commission Saver</h2>
+          <div class="grid grid-cols-3 gap-2 text-xs font-mono">
+            <label><span class="text-[9.5px] txt-mut block">SIP ₹/mo</span><input id="mfSipM" type="number" step="500" value="${state.mfSipM}" oninput="updateMfSipCalc()" class="w-full px-2 py-1.5 rounded-lg sa-card-2 txt-main" /></label>
+            <label><span class="text-[9.5px] txt-mut block">Years</span><input id="mfSipY" type="number" min="1" max="40" value="${state.mfSipY}" oninput="updateMfSipCalc()" class="w-full px-2 py-1.5 rounded-lg sa-card-2 txt-main" /></label>
+            <label><span class="text-[9.5px] txt-mut block">Return %</span><input id="mfSipR" type="number" step="0.5" value="${state.mfSipR}" oninput="updateMfSipCalc()" class="w-full px-2 py-1.5 rounded-lg sa-card-2 txt-main" /></label>
+          </div>
+          <div id="mfSipOut" class="grid grid-cols-2 gap-2 text-center font-mono text-xs"></div>
+        </div>
+        <div class="sa-card p-4 space-y-2.5">
+          <h2 class="font-serif font-extrabold text-base txt-main">🧬 Portfolio Overlap X-Ray</h2>
+          <p class="text-[10.5px] txt-sec">Common stocks held across your selected funds (${state.mfOverlapPick.map(id => MUTUAL_FUNDS.find(x=>x.id===id)?.amc).filter(Boolean).join(', ')}):</p>
+          <div class="flex flex-wrap gap-1.5">
+            ${overlaps.length ? overlaps.map(([sym, c]) => `<button onclick="openAssetDeepDive('${escHtml(sym)}')" class="px-2.5 py-1 rounded-lg badge-loss text-[10.5px] font-mono font-bold">${escHtml(sym)} (${c} funds)</button>`).join('') : '<span class="text-xs txt-gain">Low overlap detected!</span>'}
+          </div>
+        </div>
+      </div>`;
+
+      const fundsGridHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        ${list.map(f => `<div role="button" tabindex="0" onclick="openMfAnalyze(${f.code})" onkeydown="if(event.key==='Enter'||event.key===' ')openMfAnalyze(${f.code})" class="sa-card sa-tile p-3.5 space-y-2.5 cursor-pointer">
+          <div class="flex justify-between items-start gap-2">
+            <div class="text-left min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button type="button" onclick="event.stopPropagation(); selectMfCat('${escHtml(f.cat)}')" class="px-1.5 py-0.5 rounded badge-indigo text-[8.5px] font-mono font-bold hover:opacity-85" title="Show all ${escHtml(f.cat)} funds">${escHtml(f.cat)}</button>
+                <button type="button" onclick="event.stopPropagation(); selectMfAmc('${escHtml(f.amc)}')" class="px-1.5 py-0.5 rounded sa-card-2 text-[8.5px] font-mono font-bold txt-sec hover:txt-gold" title="Show all ${escHtml(f.amc)} funds">${escHtml(f.amc)}</button>
+                <span class="px-1.5 py-0.5 rounded ${f.alpha<0?'badge-loss':'badge-gain'} text-[8.5px] font-mono font-bold">${f.alpha<0?'Review Switch':'Direct Growth'}</span>
+                ${_liveSet.has('MF_'+f.code)?'<span class="text-[8.5px] font-mono txt-gain font-bold">● LIVE</span>':''}
+              </div>
+              <div class="font-bold text-xs txt-main mt-1 hover:underline">${escHtml(f.name)}</div>
+            </div>
+            <div class="text-right font-mono shrink-0"><div class="text-xs font-extrabold txt-main">₹${f.nav.toFixed(2)}</div><div class="text-[9px] txt-mut">${escHtml(f.navDate || 'Ref NAV')}</div></div>
+          </div>
+          <div class="grid grid-cols-4 gap-1 text-center font-mono text-[10px]">
+            <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">3Y</span><b class="txt-main">${f.c3}%</b></div>
+            <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">5Y</span><b class="txt-gain">${f.c5}%</b></div>
+            <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">TER</span><b class="txt-gold">${f.ter}%</b></div>
+            <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">Alpha</span><b class="${hubPctColor(f.alpha)}">${f.alpha>=0?'+':''}${f.alpha}</b></div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="event.stopPropagation(); openMfAnalyze(${f.code})" class="flex-1 py-1.5 rounded-lg sa-btn-gold text-[10.5px]">🔬 Analyze</button>
+            <button type="button" onclick="event.stopPropagation(); openHoldingModal(-1, 'mf', '${escHtml(f.id)}', ${f.nav})" class="px-3 py-1.5 rounded-lg badge-gain text-[10.5px] font-bold">＋ Add</button>
+          </div>
+        </div>`).join('') || (idxCfg ? `<div class="md:col-span-2 sa-card p-4 text-xs txt-sec">No curated ${escHtml(idxCfg.name)} tracker is pinned in the 30-fund starter list — browse live AMFI <b>${escHtml(idxCfg.name)}</b> Direct schemes loaded right below!</div>` : `<div class="md:col-span-2 sa-card p-4 text-xs txt-mut">No mutual funds match this filter.</div>`)}
+      </div>`;
+
       return `<div class="space-y-4">
-        <div class="sa-card p-4 sm:p-5 space-y-3" style="border:1px solid var(--border-gold);">
+        <div class="sa-card sa-hero-card p-4 sm:p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-[10px] font-mono txt-gain font-bold uppercase">● LIVE AMFI FEEDS (api.mfapi.in) — 10,000+ SCHEMES</div>
-              <h1 class="font-serif font-extrabold text-xl txt-main">💰 Mutual Funds Hub &amp; Direct Fee Saver</h1>
-              <p class="text-[11px] txt-sec">Tap <b>any fund name or 🔬 Analyze</b> for Health Verdict, top holdings (clickable!), fee drag &amp; real daily NAV history.</p>
+              <h1 class="font-serif font-extrabold text-xl txt-main mt-0.5">💰 Mutual Funds Hub &amp; Direct Fee Saver</h1>
+              <p class="text-[11px] txt-sec">Click any index to show <b>that index’s mutual funds only</b>, or tap any fund for live NAV analysis.</p>
             </div>
             <button onclick="refreshCurrentView()" class="px-3 py-1.5 rounded-xl sa-card-2 txt-main text-xs font-bold">↻ Refresh</button>
           </div>
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${cats.map(c => `<button onclick="state.mfCat='${c}'; renderMainStage();" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${state.mfCat===c?'sa-btn-gold':'sa-card-2 txt-sec'}">${c}</button>`).join('')}</div>
+
+          <!-- Filter Mutual Funds by Index -->
+          <div class="space-y-1">
+            <div class="text-[9.5px] font-mono txt-gold font-bold uppercase">Filter by Index (Mutual Funds Only)</div>
+            <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+              <button onclick="selectMfIndex('ALL')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${activeIdx==='ALL'?'sa-btn-gold':'sa-card-2 txt-sec'}">All Funds</button>
+              ${INDICES.map(ix => `<button onclick="selectMfIndex('${ix.id}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${activeIdx===ix.id?'sa-btn-gold':'sa-card-2 txt-sec'}">${ix.name}</button>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${cats.map(c => `<button onclick="selectMfCat('${c}')" class="px-2.5 py-1 rounded-xl text-[10px] font-bold shrink-0 ${activeIdx==='ALL'&&state.mfCat===c?'sa-btn-gold':'sa-card-2 txt-sec'}">${c}</button>`).join('')}</div>
+          ${(state.mfAmc!=='ALL'||state.mfQuick!=='ALL') ? `<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+            ${state.mfAmc!=='ALL'?`<span class="px-2 py-0.5 rounded badge-gold font-bold">AMC: ${escHtml(state.mfAmc)}</span>`:''}
+            ${state.mfQuick!=='ALL'?`<span class="px-2 py-0.5 rounded badge-indigo font-bold">Filter: ${escHtml(state.mfQuick.toUpperCase())}</span>`:''}
+            <button onclick="state.mfIndexFilter='ALL';state.mfCat='ALL';state.mfAmc='ALL';state.mfQuick='ALL';renderLeftRail();renderMainStage();" class="px-2 py-0.5 rounded badge-loss font-bold">Clear Filters ✕</button>
+          </div>` : ''}
         </div>
 
         <!-- Live Selected Fund Full Analysis Space -->
         <div id="mfAnalyzeSpace" class="${state.mfActiveCode ? '' : 'hidden'} sa-card p-4 sm:p-5 space-y-3" style="border:1px solid var(--border-gold);"></div>
 
-        <!-- Direct vs Regular Saver + Overlap X-Ray -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="sa-card p-4 space-y-2.5">
-            <h2 class="font-serif font-extrabold text-base txt-main">💸 Direct vs Regular 15Y Commission Saver</h2>
-            <div class="grid grid-cols-3 gap-2 text-xs font-mono">
-              <label><span class="text-[9.5px] txt-mut block">SIP ₹/mo</span><input id="mfSipM" type="number" step="500" value="${state.mfSipM}" oninput="updateMfSipCalc()" class="w-full px-2 py-1.5 rounded-lg sa-card-2 txt-main" /></label>
-              <label><span class="text-[9.5px] txt-mut block">Years</span><input id="mfSipY" type="number" min="1" max="40" value="${state.mfSipY}" oninput="updateMfSipCalc()" class="w-full px-2 py-1.5 rounded-lg sa-card-2 txt-main" /></label>
-              <label><span class="text-[9.5px] txt-mut block">Return %</span><input id="mfSipR" type="number" step="0.5" value="${state.mfSipR}" oninput="updateMfSipCalc()" class="w-full px-2 py-1.5 rounded-lg sa-card-2 txt-main" /></label>
-            </div>
-            <div id="mfSipOut" class="grid grid-cols-2 gap-2 text-center font-mono text-xs"></div>
-          </div>
-          <div class="sa-card p-4 space-y-2.5">
-            <h2 class="font-serif font-extrabold text-base txt-main">🧬 Portfolio Overlap X-Ray</h2>
-            <p class="text-[10.5px] txt-sec">Common stocks held across your selected funds (${state.mfOverlapPick.map(id => MUTUAL_FUNDS.find(x=>x.id===id)?.amc).filter(Boolean).join(', ')}):</p>
-            <div class="flex flex-wrap gap-1.5">
-              ${overlaps.length ? overlaps.map(([sym, c]) => `<button onclick="openAssetDeepDive('${escHtml(sym)}')" class="px-2.5 py-1 rounded-lg badge-loss text-[10.5px] font-mono font-bold">${escHtml(sym)} (${c} funds)</button>`).join('') : '<span class="text-xs txt-gain">Low overlap detected!</span>'}
-            </div>
-          </div>
-        </div>
-
-        <!-- All 30 Curated Funds (EVERY Card Opens Full Analyze Space!) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          ${list.map(f => `<div class="sa-card p-3.5 space-y-2.5">
-            <div class="flex justify-between items-start gap-2">
-              <button onclick="openMfAnalyze(${f.code})" class="text-left min-w-0 flex-1">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded badge-indigo text-[8.5px] font-mono font-bold">${escHtml(f.cat)}</span>
-                  <span class="px-1.5 py-0.5 rounded ${f.alpha<0?'badge-loss':'badge-gain'} text-[8.5px] font-mono font-bold">${f.alpha<0?'Review Switch':'Direct Growth'}</span>
-                  ${_liveSet.has('MF_'+f.code)?'<span class="text-[8.5px] font-mono txt-gain font-bold">● LIVE</span>':''}
-                </div>
-                <div class="font-bold text-xs txt-main mt-1 hover:underline">${escHtml(f.name)}</div>
-              </button>
-              <div class="text-right font-mono shrink-0"><div class="text-xs font-extrabold txt-main">₹${f.nav.toFixed(2)}</div><div class="text-[9px] txt-mut">${escHtml(f.navDate || 'Ref NAV')}</div></div>
-            </div>
-            <div class="grid grid-cols-4 gap-1 text-center font-mono text-[10px]">
-              <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">3Y</span><b class="txt-main">${f.c3}%</b></div>
-              <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">5Y</span><b class="txt-gain">${f.c5}%</b></div>
-              <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">TER</span><b class="txt-gold">${f.ter}%</b></div>
-              <div class="sa-card-2 py-1"><span class="txt-mut block text-[8px]">Alpha</span><b class="${hubPctColor(f.alpha)}">${f.alpha>=0?'+':''}${f.alpha}</b></div>
-            </div>
-            <div class="flex gap-2">
-              <button onclick="openMfAnalyze(${f.code})" class="flex-1 py-1.5 rounded-lg sa-btn-gold text-[10.5px]">🔬 Analyze</button>
-              <button onclick="openHoldingModal(-1, 'mf', '${escHtml(f.id)}', ${f.nav})" class="px-3 py-1.5 rounded-lg badge-gain text-[10.5px] font-bold">＋ Add</button>
-            </div>
-          </div>`).join('')}
-        </div>
+        ${idxCfg ? `${idxBanner}${fundsGridHtml}<div id="mfLiveIndexZone" class="space-y-3"></div>${toolsCardHtml}` : `${toolsCardHtml}${fundsGridHtml}`}
       </div>`;
     }
 
@@ -2284,11 +3367,14 @@
         const name = meta.scheme_name || (curated ? curated.name : `AMFI #${code}`);
         const latestNav = json.data && json.data[0] ? parseFloat(json.data[0].nav) : (curated ? curated.nav : 0);
         const verdict = curated ? (curated.alpha < 0 ? ['Underperforming Peers — Review Switch', 'badge-loss'] : ['Strong Category Leader', 'badge-gain']) : ['Live AMFI Verified Scheme', 'badge-indigo'];
+        const simFunds = curated ? MUTUAL_FUNDS.filter(x => x.code !== curated.code && x.cat === curated.cat).slice(0, 3) : [];
         panel.innerHTML = `
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded ${verdict[1]} font-mono text-[9.5px] font-bold">${verdict[0]}</span>
+                ${curated ? `<button type="button" onclick="selectMfCat('${escHtml(curated.cat)}')" class="px-2 py-0.5 rounded badge-indigo font-mono text-[9.5px] font-bold">${escHtml(curated.cat)} →</button>` : ''}
+                ${curated ? `<button type="button" onclick="selectMfAmc('${escHtml(curated.amc)}')" class="px-2 py-0.5 rounded sa-card-2 font-mono text-[9.5px] font-bold txt-gold">${escHtml(curated.amc)} →</button>` : ''}
                 <span class="text-[10px] font-mono txt-mut">AMFI #${code}</span>
               </div>
               <h2 class="font-serif font-extrabold text-lg txt-main mt-1">${escHtml(name)}</h2>
@@ -2296,15 +3382,16 @@
             </div>
             <div class="flex gap-1.5">
               <button onclick="openHoldingModal(-1, 'mf', '${curated?curated.id:'amfi_'+code}', ${latestNav})" class="px-3 py-1.5 rounded-xl sa-btn-gold text-xs">＋ Add to Wealth</button>
-              <button onclick="state.mfActiveCode=null; renderMainStage();" class="px-2.5 py-1.5 rounded-xl badge-loss text-xs font-bold">✕</button>
+              <button onclick="state.mfActiveCode=null; renderMainStage(); if(state.mfIndexFilter!=='ALL') loadLiveAmfiForIndex(state.mfIndexFilter);" class="px-2.5 py-1.5 rounded-xl badge-loss text-xs font-bold">✕</button>
             </div>
           </div>
           <div class="flex gap-1">${['6M','1Y','3Y','5Y','MAX'].map(r => `<button onclick="openMfAnalyze(${code}, '${r}')" class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold ${range===r?'sa-btn-gold':'sa-card-2 txt-sec'}">${r}</button>`).join('')}</div>
           <div class="w-full rounded-2xl overflow-hidden border" style="border-color:var(--border-main);"><canvas id="mfNavCanvas" class="w-full block" style="height:220px;"></canvas></div>
-          <div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[10px] font-mono txt-gold font-bold uppercase mr-1">Top Holdings (Click):</span>${holdHtml}</div>`;
+          <div class="flex flex-wrap items-center gap-1.5 text-xs"><span class="text-[10px] font-mono txt-gold font-bold uppercase mr-1">Top Holdings (Click):</span>${holdHtml}</div>
+          ${simFunds.length ? `<div class="pt-2 border-t flex flex-wrap items-center gap-1.5 text-xs" style="border-color:var(--border-main);"><span class="text-[10px] font-mono txt-indigo font-bold uppercase mr-1">Similar ${escHtml(curated.cat)} Funds:</span>${simFunds.map(sf => `<button type="button" onclick="openMfAnalyze(${sf.code}, '${range}')" class="px-2 py-1 rounded-lg sa-card-2 text-[10.5px] font-bold txt-main hover:txt-gold">${escHtml(sf.name.replace(' Direct Growth',''))} (${sf.c5}% 5Y)</button>`).join('')}</div>` : ''}`;
         requestAnimationFrame(() => drawMfNavCanvas(json));
       } catch (e) {
-        panel.innerHTML = `<div class="flex justify-between items-center"><span class="text-xs txt-loss">Live AMFI history temporarily unavailable for #${code}.</span><button onclick="state.mfActiveCode=null; renderMainStage();" class="px-2.5 py-1 rounded-lg badge-loss text-xs">✕</button></div>`;
+        panel.innerHTML = `<div class="flex justify-between items-center"><span class="text-xs txt-loss">Live AMFI history temporarily unavailable for #${code}.</span><button onclick="state.mfActiveCode=null; renderMainStage(); if(state.mfIndexFilter!=='ALL') loadLiveAmfiForIndex(state.mfIndexFilter);" class="px-2.5 py-1 rounded-lg badge-loss text-xs">✕</button></div>`;
       }
     }
 
@@ -2319,7 +3406,8 @@
       c.width = W * dpr; c.height = H * dpr; c.style.height = H + 'px';
       const ctx = c.getContext('2d');
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || '#0B0E20';
+      const isLight = document.body.classList.contains('theme-euro');
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || (isLight ? '#FFFDF8' : '#07090D');
       ctx.fillRect(0, 0, W, H);
       const all = json.data.map(x => ({ d: x.date, dt: parseAmfiDate(x.date), v: parseFloat(x.nav) })).filter(x => isFinite(x.v) && x.v > 0).reverse();
       if (all.length < 2) return;
@@ -2332,46 +3420,139 @@
       const minV = Math.min(...vis.map(x => x.v)) * 0.98, maxV = Math.max(...vis.map(x => x.v)) * 1.02;
       const xOf = i => padL + (i / (vis.length - 1)) * pW;
       const yOf = v => padT + (1 - (v - minV) / ((maxV - minV) || 1)) * pH;
-      ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.font = '9.5px "JetBrains Mono", monospace';
+      ctx.strokeStyle = isLight ? 'rgba(11,51,39,0.10)' : 'rgba(255,255,255,0.08)'; ctx.font = '9.5px "JetBrains Mono", monospace';
       for (let i = 0; i <= 3; i++) {
         const y = padT + (pH / 3) * i, val = maxV - ((maxV - minV) / 3) * i;
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
-        ctx.fillStyle = '#94A3B8'; ctx.textAlign = 'left'; ctx.fillText('₹' + val.toFixed(0), W - padR + 5, y + 3);
+        ctx.fillStyle = isLight ? '#3D5248' : '#94A3B8'; ctx.textAlign = 'left'; ctx.fillText('₹' + val.toFixed(0), W - padR + 5, y + 3);
       }
       const up = vis[vis.length - 1].v >= vis[0].v;
-      ctx.strokeStyle = up ? '#34D399' : '#FB7185'; ctx.lineWidth = 2;
+      ctx.strokeStyle = up ? (isLight ? '#0E7A56' : '#34D399') : (isLight ? '#C0392B' : '#FB7185'); ctx.lineWidth = 2;
       ctx.beginPath(); vis.forEach((p, i) => i ? ctx.lineTo(xOf(i), yOf(p.v)) : ctx.moveTo(xOf(i), yOf(p.v))); ctx.stroke();
-      ctx.fillStyle = '#94A3B8'; ctx.textAlign = 'center';
+      ctx.fillStyle = isLight ? '#3D5248' : '#94A3B8'; ctx.textAlign = 'center';
       ctx.fillText(vis[0].d, xOf(0) + 32, H - 5);
       ctx.fillText(vis[vis.length - 1].d, xOf(vis.length - 1) - 32, H - 5);
     }
 
     /* =========================================================================
-       VIEW: MULTI-BROKER WEALTH MANAGER & TAX X-RAY
+       VIEW: MULTI-BROKER WEALTH MANAGER, REAL-TIME TOP BAR & TAX X-RAY
        ========================================================================= */
-    function computePortfolioStats() {
-      let inv = 0, cur = 0, ltcg = 0, stcg = 0;
+    function pfMaskVal(str) {
+      return state.pfHidden ? '₹••••' : str;
+    }
+
+    function togglePfHidden(ev) {
+      if (ev && ev.stopPropagation) ev.stopPropagation();
+      state.pfHidden = !state.pfHidden;
+      saveLS('sa_pf_hidden_v1', state.pfHidden);
+      renderTopPortfolioBar();
+      if (state.view === 'pulse' || state.view === 'portfolio') renderMainStage();
+      if (state.view === 'portfolio') renderLeftRail();
+      showToast(state.pfHidden ? '🙈 Portfolio values hidden (Privacy Mode)' : '👁 Portfolio values visible');
+    }
+    window.togglePfHidden = togglePfHidden;
+
+    function calcHoldingMetrics(h) {
+      const isMf = h.type === 'mf';
+      const mf = isMf ? MUTUAL_FUNDS.find(x => x.id === h.mfId || (h.code && Number(x.code) === Number(h.code))) : null;
+      const st = !isMf ? (ASSETS[h.sym] || { price: h.avg, chgPct: 0, sector: 'Other', cap: 'Custom' }) : null;
+      const ltp = Number(isMf ? (mf ? mf.nav : h.avg) : st.price);
+      const dayPct = Number(isMf ? (mf && typeof mf.dayPct === 'number' ? mf.dayPct : 0) : (st.chgPct || 0));
+      const qty = Number(h.qty || 0);
+      const avg = Number(h.avg || 0);
+      const iv = qty * avg;
+      const cv = qty * ltp;
+      const denom = 1 + dayPct / 100;
+      const prevVal = denom > 0 ? cv / denom : cv;
+      const dayPnl = cv - prevVal;
+      return { isMf, mf, st, ltp, dayPct, qty, avg, iv, cv, prevVal, dayPnl };
+    }
+
+    function computePortfolioStats(ignoreBrokerFilter = false) {
+      let inv = 0, cur = 0, prevCur = 0, dayPnl = 0, ltcg = 0, stcg = 0;
       const secs = {};
       state.holdings.forEach(h => {
         if (!h) return;
-        const isMf = h.type === 'mf';
-        const mf = isMf ? MUTUAL_FUNDS.find(x => x.id === h.mfId || (h.code && Number(x.code) === Number(h.code))) : null;
-        const st = !isMf ? (ASSETS[h.sym] || { price: h.avg, sector: 'Other' }) : null;
-        const ltp = isMf ? (mf ? mf.nav : h.avg) : st.price;
-        const iv = Number(h.qty) * Number(h.avg), cv = Number(h.qty) * Number(ltp);
-        if (state.activeBrokerTab !== 'ALL' && h.broker !== state.activeBrokerTab) return;
-        inv += iv; cur += cv;
+        if (!ignoreBrokerFilter && state.activeBrokerTab !== 'ALL' && h.broker !== state.activeBrokerTab) return;
+        const m = calcHoldingMetrics(h);
+        inv += m.iv;
+        cur += m.cv;
+        prevCur += m.prevVal;
+        dayPnl += m.dayPnl;
         if (hubDaysSince(h.buyDate) >= 365) ltcg++; else stcg++;
-        const sk = isMf ? (mf ? mf.cat : 'Mutual Fund') : (st.sector || 'Other');
-        secs[sk] = (secs[sk] || 0) + cv;
+        const sk = m.isMf ? (m.mf ? m.mf.cat : 'Mutual Fund') : (m.st.sector || 'Other');
+        secs[sk] = (secs[sk] || 0) + m.cv;
       });
-      return { inv, cur, pnl: cur - inv, pct: inv ? ((cur - inv) / inv) * 100 : 0, ltcg, stcg, secs };
+      return {
+        inv,
+        cur,
+        prevCur,
+        dayPnl,
+        dayPct: prevCur > 0 ? (dayPnl / prevCur) * 100 : 0,
+        pnl: cur - inv,
+        pct: inv > 0 ? ((cur - inv) / inv) * 100 : 0,
+        ltcg,
+        stcg,
+        secs
+      };
     }
+
+    function renderTopPortfolioBar() {
+      const bar = document.getElementById('topPortfolioBar');
+      if (!bar) return;
+      const pt = computePortfolioStats(true);
+      const hid = !!state.pfHidden;
+      const dayUp = pt.dayPnl >= 0;
+      const totUp = pt.pnl >= 0;
+      const dayTxt = hid ? '••••' : `${dayUp ? '+' : '−'}${hubFmtCompact(Math.abs(pt.dayPnl))} (${hubFmtPct(pt.dayPct)})`;
+      const curTxt = hid ? '₹••••' : hubFmtCompact(pt.cur);
+      const invTxt = hid ? '₹••••' : hubFmtCompact(pt.inv);
+      const totTxt = hid ? '••••' : `${totUp ? '+' : '−'}${hubFmtCompact(Math.abs(pt.pnl))} (${hubFmtPct(pt.pct)})`;
+      const hasLive = state.holdings.some(h => h && (h.type === 'mf' ? _liveSet.has('MF_' + (h.code || '')) : _liveSet.has(h.sym)));
+
+      bar.innerHTML = `<div class="max-w-[1440px] mx-auto flex items-center justify-between gap-2 text-[10.5px] font-mono">
+        <div role="button" tabindex="0" onclick="openView('portfolio')" onkeydown="if(event.key==='Enter'||event.key===' ')openView('portfolio')" class="flex items-center gap-2.5 sm:gap-3.5 overflow-x-auto no-scrollbar cursor-pointer min-w-0 flex-1 py-0.5" title="Open My Wealth &amp; Portfolio Ledger">
+          <span class="inline-flex items-center gap-1.5 font-extrabold txt-gold shrink-0 uppercase tracking-wide text-[9.5px]">
+            <span class="w-1.5 h-1.5 rounded-full ${hasLive ? 'bg-emerald-400' : 'bg-amber-400'}"></span>
+            <span>Portfolio</span>
+          </span>
+          <span class="inline-flex items-center gap-1 shrink-0">
+            <span class="txt-mut text-[9px] uppercase">Today</span>
+            <b class="${hid ? 'txt-sec' : (dayUp ? 'txt-gain' : 'txt-loss')}">${dayTxt}</b>
+          </span>
+          <span class="txt-mut opacity-40 shrink-0">|</span>
+          <span class="inline-flex items-center gap-1 shrink-0">
+            <span class="txt-mut text-[9px] uppercase">Current</span>
+            <b class="txt-main">${curTxt}</b>
+          </span>
+          <span class="txt-mut opacity-40 shrink-0">|</span>
+          <span class="inline-flex items-center gap-1 shrink-0">
+            <span class="txt-mut text-[9px] uppercase">Invested</span>
+            <b class="txt-sec">${invTxt}</b>
+          </span>
+          <span class="hidden md:inline txt-mut opacity-40 shrink-0">|</span>
+          <span class="hidden md:inline-flex items-center gap-1 shrink-0">
+            <span class="txt-mut text-[9px] uppercase">Total P&amp;L</span>
+            <b class="${hid ? 'txt-sec' : (totUp ? 'txt-gain' : 'txt-loss')}">${totTxt}</b>
+          </span>
+        </div>
+        <button type="button" onclick="togglePfHidden(event)" class="px-2 py-0.5 rounded-lg sa-card text-[9.5px] font-bold txt-main hover:opacity-90 shrink-0 flex items-center gap-1 cursor-pointer" title="${hid ? 'Show Portfolio Values (Alt+P)' : 'Hide Portfolio Values (Alt+P)'}">
+          <span>${hid ? '👁' : '🙈'}</span>
+          <span>${hid ? 'Show' : 'Hide'}</span>
+        </button>
+      </div>`;
+    }
+    window.renderTopPortfolioBar = renderTopPortfolioBar;
 
     function renderPortfolioView() {
       const brokers = ['ALL', ...Array.from(new Set(state.holdings.map(h => h.broker).filter(Boolean)))];
       const pt = computePortfolioStats();
-      const rows = state.holdings.map((h, idx) => ({ h, idx })).filter(({ h }) => state.activeBrokerTab === 'ALL' || h.broker === state.activeBrokerTab);
+      const rows = state.holdings.map((h, idx) => ({ h, idx })).filter(({ h }) => {
+        if (state.activeBrokerTab !== 'ALL' && h.broker !== state.activeBrokerTab) return false;
+        if (state.wealthAssetFilter === 'stock' && h.type === 'mf') return false;
+        if (state.wealthAssetFilter === 'mf' && h.type !== 'mf') return false;
+        return true;
+      });
       const secs = Object.entries(pt.secs).sort((a, b) => b[1] - a[1]);
 
       return `<div class="space-y-4">
@@ -2379,6 +3560,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div><div class="text-[10px] font-mono txt-gold font-bold uppercase">PART 5 — MULTI-BROKER WEALTH MANAGER &amp; TAX X-RAY</div><h1 class="font-serif font-extrabold text-xl sm:text-2xl txt-main">🏛️ Combined Portfolio (${escHtml(state.activeBrokerTab)})</h1></div>
             <div class="flex flex-wrap gap-1.5 text-xs">
+              <button type="button" onclick="togglePfHidden(event)" class="px-3 py-1.5 rounded-xl sa-card-2 txt-main font-bold">${state.pfHidden ? '👁 Show Values' : '🙈 Hide Values'}</button>
               <button onclick="refreshCurrentView()" class="px-3 py-1.5 rounded-xl badge-gold font-bold">↻ Refresh</button>
               <button onclick="openHoldingModal(-1)" class="px-3 py-1.5 rounded-xl sa-btn-gold">＋ Add Holding</button>
               <button onclick="openHubTab('networth')" class="px-3 py-1.5 rounded-xl sa-card-2 txt-main font-bold">💼 Net Worth</button>
@@ -2388,18 +3570,19 @@
               <button onclick="openAiDesk('Audit my combined portfolio sector risk and STCG/LTCG tax alerts', true)" class="px-3 py-1.5 rounded-xl badge-indigo font-bold">✨ AI Audit</button>
             </div>
           </div>
-          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${brokers.map(b => `<button onclick="state.activeBrokerTab='${escHtml(b)}'; renderMainStage();" class="px-3 py-1 rounded-xl text-[10.5px] font-bold shrink-0 ${state.activeBrokerTab===b?'sa-btn-gold':'sa-card-2 txt-sec'}">${escHtml(b)}</button>`).join('')}</div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-mono text-xs">
-            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Current Value</div><div class="font-black text-base txt-gold">${hubFmtCompact(pt.cur)}</div></div>
-            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Invested</div><div class="font-bold text-sm txt-main">${hubFmtCompact(pt.inv)}</div></div>
-            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Unrealized P&amp;L</div><div class="font-extrabold text-sm ${hubPctColor(pt.pnl)}">${pt.pnl>=0?'+':''}${hubFmtCompact(pt.pnl)} (${hubFmtPct(pt.pct)})</div></div>
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar">${brokers.map(b => `<button onclick="selectWealthBroker('${escHtml(b)}')" class="px-3 py-1 rounded-xl text-[10.5px] font-bold shrink-0 ${state.activeBrokerTab===b?'sa-btn-gold':'sa-card-2 txt-sec'}">${escHtml(b)}</button>`).join('')}</div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center font-mono text-xs">
+            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Today P&amp;L</div><div class="font-extrabold text-sm ${state.pfHidden?'txt-sec':hubPctColor(pt.dayPnl)}">${state.pfHidden?'••••':((pt.dayPnl>=0?'+':'')+hubFmtCompact(pt.dayPnl)+' ('+hubFmtPct(pt.dayPct)+')')}</div></div>
+            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Current Value</div><div class="font-black text-base txt-gold">${pfMaskVal(hubFmtCompact(pt.cur))}</div></div>
+            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Invested</div><div class="font-bold text-sm txt-main">${pfMaskVal(hubFmtCompact(pt.inv))}</div></div>
+            <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Unrealized P&amp;L</div><div class="font-extrabold text-sm ${state.pfHidden?'txt-sec':hubPctColor(pt.pnl)}">${state.pfHidden?'••••':((pt.pnl>=0?'+':'')+hubFmtCompact(pt.pnl)+' ('+hubFmtPct(pt.pct)+')')}</div></div>
             <div class="sa-card-2 p-3"><div class="text-[9px] txt-mut">Tax Split</div><div class="text-[11px] font-bold"><span class="txt-gain">${pt.ltcg} LTCG</span> / <span class="txt-gold">${pt.stcg} STCG</span></div></div>
           </div>
         </div>
 
         <div class="sa-card p-4 space-y-2">
           <h2 class="font-serif font-extrabold text-base txt-main">Sector Risk Concentration X-Ray</h2>
-          ${secs.map(([sk, v]) => { const pct = pt.cur ? (v / pt.cur) * 100 : 0; const hi = pct >= 35; return `<div class="space-y-1 text-[11px] font-mono"><div class="flex justify-between"><span class="txt-main font-bold">${escHtml(sk)} ${hi?'<span class="badge-loss px-1 rounded text-[8.5px]">HIGH RISK</span>':''}</span><span class="txt-sec">${pct.toFixed(1)}% (${hubFmtCompact(v)})</span></div><div class="w-full h-2 rounded-full bg-black/20 overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100,pct)}%; background:${hi?'#FB7185':'#34D399'};"></div></div></div>`; }).join('') || '<p class="text-xs txt-mut">Add holdings to inspect sector concentration.</p>'}
+          ${secs.map(([sk, v]) => { const pct = pt.cur ? (v / pt.cur) * 100 : 0; const hi = pct >= 35; return `<div class="space-y-1 text-[11px] font-mono"><div class="flex justify-between"><span class="txt-main font-bold">${escHtml(sk)} ${hi?'<span class="badge-loss px-1 rounded text-[8.5px]">HIGH RISK</span>':''}</span><span class="txt-sec">${pct.toFixed(1)}% (${hubFmtCompact(v)})</span></div><div class="w-full h-2 rounded-full sa-track overflow-hidden"><div class="h-full rounded-full" style="width:${Math.min(100,pct)}%; background:${hi?'var(--txt-loss)':'var(--txt-gain)'};"></div></div></div>`; }).join('') || '<p class="text-xs txt-mut">Add holdings to inspect sector concentration.</p>'}
         </div>
 
         <div class="sa-card p-4 overflow-x-auto space-y-2">
@@ -2407,18 +3590,17 @@
           <table class="w-full text-[11px] font-mono text-left border-collapse">
             <thead><tr class="txt-mut border-b" style="border-color:var(--border-main);"><th class="py-1.5 pr-2">Holding</th><th class="pr-2">Broker</th><th class="pr-2 text-right">Qty × Avg</th><th class="pr-2 text-right">LTP / Value</th><th class="pr-2 text-right">P&amp;L</th><th class="pr-2">Tax</th><th class="text-right">Edit</th></tr></thead>
             <tbody>${rows.map(({ h, idx }) => {
-              const isMf = h.type === 'mf';
-              const mf = isMf ? MUTUAL_FUNDS.find(x => x.id === h.mfId || (h.code && Number(x.code) === Number(h.code))) : null;
-              const ltp = isMf ? (mf ? mf.nav : h.avg) : ((ASSETS[h.sym]?.price) || h.avg);
-              const val = ltp * h.qty, pnl = (ltp - h.avg) * h.qty, days = hubDaysSince(h.buyDate), ltcg = days >= 365;
-              return `<tr class="border-b" style="border-color:var(--border-main);">
-                <td class="py-2 pr-2 font-bold txt-main">${isMf ? '💰 ' + escHtml(mf?.name || h.sym) : `<button onclick="openAssetDeepDive('${escHtml(h.sym)}')" class="hover:underline">${escHtml(h.sym)}</button>`}</td>
-                <td class="pr-2 txt-sec">${escHtml(h.broker)}</td>
-                <td class="pr-2 text-right">${h.qty} @ ₹${Number(h.avg).toFixed(1)}</td>
-                <td class="pr-2 text-right"><b class="txt-main">${hubFmtCompact(val)}</b><div class="text-[9px] txt-mut">₹${Number(ltp).toFixed(2)}</div></td>
-                <td class="pr-2 text-right font-bold ${hubPctColor(pnl)}">${pnl>=0?'+':''}₹${Math.round(pnl).toLocaleString('en-IN')}</td>
+              const m = calcHoldingMetrics(h);
+              const val = m.cv, pnl = m.cv - m.iv, days = hubDaysSince(h.buyDate), ltcg = days >= 365;
+              const rowClick = m.isMf ? (m.mf ? `openMfAnalyze(${m.mf.code})` : (h.code ? `openMfAnalyze(${Number(h.code)})` : '')) : `openAssetDeepDive('${escHtml(h.sym)}')`;
+              return `<tr onclick="${rowClick}" class="border-b sa-row-hover ${rowClick?'cursor-pointer':''} transition" style="border-color:var(--border-main);">
+                <td class="py-2 pr-2 font-bold txt-main">${m.isMf ? '💰 ' + escHtml(m.mf?.name || h.sym) : `<span class="hover:underline">${escHtml(h.sym)}</span>`}</td>
+                <td class="pr-2 txt-sec"><button type="button" onclick="event.stopPropagation(); selectWealthBroker('${escHtml(h.broker)}')" class="hover:underline txt-sec font-bold">${escHtml(h.broker)}</button></td>
+                <td class="pr-2 text-right">${state.pfHidden ? '••••' : (h.qty + ' @ ₹' + Number(h.avg).toFixed(1))}</td>
+                <td class="pr-2 text-right"><b class="txt-main">${pfMaskVal(hubFmtCompact(val))}</b><div class="text-[9px] txt-mut">₹${Number(m.ltp).toFixed(2)}</div></td>
+                <td class="pr-2 text-right font-bold ${state.pfHidden?'txt-sec':hubPctColor(pnl)}">${state.pfHidden?'••••':((pnl>=0?'+':'')+'₹'+Math.round(pnl).toLocaleString('en-IN'))}</td>
                 <td class="pr-2"><span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${ltcg?'badge-gain':'badge-gold'}">${ltcg?`LTCG ${days}d`:`STCG ${days}d`}</span></td>
-                <td class="text-right whitespace-nowrap"><button onclick="openHoldingModal(${idx})" class="px-2 py-0.5 rounded sa-card-2 text-[9.5px] txt-main">✎</button> <button onclick="deleteHoldingRow(${idx})" class="px-2 py-0.5 rounded badge-loss text-[9.5px]">${state.pendingDelHoldingIdx===idx?'Del?':'✕'}</button></td>
+                <td class="text-right whitespace-nowrap"><button type="button" onclick="event.stopPropagation(); openHoldingModal(${idx})" class="px-2 py-0.5 rounded sa-card-2 text-[9.5px] txt-main">✎</button> <button type="button" onclick="event.stopPropagation(); deleteHoldingRow(${idx})" class="px-2 py-0.5 rounded badge-loss text-[9.5px]">${state.pendingDelHoldingIdx===idx?'Del?':'✕'}</button></td>
               </tr>`;
             }).join('')}</tbody>
           </table>
@@ -2479,6 +3661,7 @@
       if (idx >= 0 && state.holdings[idx]) state.holdings[idx] = row; else state.holdings.push(row);
       saveLS('sa_holdings_v3', state.holdings);
       closeModal('holdingModal');
+      renderTopPortfolioBar();
       showToast('Holding saved!');
       renderMainStage();
     }
@@ -2487,6 +3670,7 @@
         state.holdings.splice(idx, 1);
         state.pendingDelHoldingIdx = -1;
         saveLS('sa_holdings_v3', state.holdings);
+        renderTopPortfolioBar();
         showToast('Holding deleted.');
       } else {
         state.pendingDelHoldingIdx = idx;
@@ -2526,6 +3710,7 @@
       });
       saveLS('sa_holdings_v3', state.holdings);
       closeModal('csvImportModal');
+      renderTopPortfolioBar();
       showToast(`Imported ${added} rows into Wealth Manager!`);
       renderMainStage();
     }
@@ -2601,17 +3786,18 @@
       const W = Math.floor(rect.width), H = 180;
       c.width = W * dpr; c.height = H * dpr; c.style.height = H + 'px';
       const ctx = c.getContext('2d'); ctx.scale(dpr, dpr);
-      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || '#0B0E20';
+      const isLight = document.body.classList.contains('theme-euro');
+      ctx.fillStyle = getComputedStyle(document.body).getPropertyValue('--chart-bg').trim() || (isLight ? '#FFFDF8' : '#07090D');
       ctx.fillRect(0, 0, W, H);
       let eq = 0; const pts = [0];
       state.journal.forEach(t => { eq += Number(t.net || 0); pts.push(eq); });
       const minY = Math.min(0, ...pts) - 500, maxY = Math.max(500, ...pts) + 500;
       const xOf = i => 48 + (i / Math.max(1, pts.length - 1)) * (W - 64);
       const yOf = v => 16 + (1 - (v - minY) / (maxY - minY)) * (H - 36);
-      ctx.strokeStyle = 'rgba(255,255,255,0.1)'; ctx.beginPath(); ctx.moveTo(48, yOf(0)); ctx.lineTo(W - 16, yOf(0)); ctx.stroke();
-      ctx.strokeStyle = eq >= 0 ? '#34D399' : '#FB7185'; ctx.lineWidth = 2.4; ctx.beginPath();
+      ctx.strokeStyle = isLight ? 'rgba(11,51,39,0.12)' : 'rgba(255,255,255,0.1)'; ctx.beginPath(); ctx.moveTo(48, yOf(0)); ctx.lineTo(W - 16, yOf(0)); ctx.stroke();
+      ctx.strokeStyle = eq >= 0 ? (isLight ? '#0E7A56' : '#34D399') : (isLight ? '#C0392B' : '#FB7185'); ctx.lineWidth = 2.4; ctx.beginPath();
       pts.forEach((v, i) => i ? ctx.lineTo(xOf(i), yOf(v)) : ctx.moveTo(xOf(i), yOf(v))); ctx.stroke();
-      ctx.fillStyle = '#94A3B8'; ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
+      ctx.fillStyle = isLight ? '#3D5248' : '#94A3B8'; ctx.font = '10px "JetBrains Mono", monospace'; ctx.textAlign = 'right';
       ctx.fillText(hubFmtCompact(maxY), 44, 22); ctx.fillText(hubFmtCompact(minY), 44, H - 18);
     }
 
@@ -2827,16 +4013,19 @@
       const dpr = Math.min(2, window.devicePixelRatio || 1), W = Math.floor(rect.width), H = 228;
       c.width = W*dpr; c.height = H*dpr; c.style.height = H+'px';
       const ctx = c.getContext('2d'); ctx.scale(dpr, dpr); ctx.clearRect(0,0,W,H);
-      const isLight = document.body.classList.contains('theme-euro') || document.body.classList.contains('mode-light');
+      const isLight = document.body.classList.contains('theme-euro');
       const padL = 112, padR = 56, pW = Math.max(40, W-padL-padR), rowH = (H-16)/rows.length, maxV = Math.max(10, ...rows.map(r=>r.total));
       ctx.font = '10px "JetBrains Mono", monospace';
       rows.forEach((r, i) => {
         const y = 8 + i*rowH, bh = Math.max(10, rowH-6), bw = (r.total/maxV)*pW;
-        ctx.fillStyle = isLight?'#1E293B':'#CBD5E1'; ctx.textAlign = 'right';
+        ctx.fillStyle = isLight?'#2F453E':'#CBD5E1'; ctx.textAlign = 'right';
         ctx.fillText(r.name.length>15?r.name.slice(0,14)+'…':r.name, padL-8, y+bh/2+4);
-        ctx.fillStyle = isLight?'rgba(15,23,42,0.08)':'rgba(255,255,255,0.06)'; ctx.fillRect(padL, y+3, pW, bh);
-        ctx.fillStyle = i===0?'#34D399':(i<4?'#38BDF8':(i<8?'#F5B731':'#FB7185')); ctx.fillRect(padL, y+3, Math.max(2,bw), bh);
-        ctx.fillStyle = isLight?'#0F172A':'#F8FAFC'; ctx.textAlign = 'left'; ctx.fillText('₹'+r.total.toFixed(0), padL+bw+6, y+bh/2+4);
+        ctx.fillStyle = isLight?'#DCE5E1':'rgba(255,255,255,0.06)'; ctx.fillRect(padL, y+3, pW, bh);
+        ctx.fillStyle = isLight
+          ? (i===0?'#047857':(i<4?'#1D4ED8':(i<8?'#B45309':'#BE123C')))
+          : (i===0?'#34D399':(i<4?'#38BDF8':(i<8?'#F5B731':'#FB7185')));
+        ctx.fillRect(padL, y+3, Math.max(2,bw), bh);
+        ctx.fillStyle = isLight?'#0D1E19':'#F8FAFC'; ctx.textAlign = 'left'; ctx.fillText('₹'+r.total.toFixed(0), padL+bw+6, y+bh/2+4);
       });
     }
     function applyBrokerPreset(id) {
@@ -2965,14 +4154,17 @@
       const top = computed.slice(0,8), dpr = Math.min(2,window.devicePixelRatio||1), W = Math.floor(rect.width), H = 200;
       c.width = W*dpr; c.height = H*dpr; c.style.height = H+'px';
       const ctx = c.getContext('2d'); ctx.scale(dpr,dpr); ctx.clearRect(0,0,W,H);
-      const isLight = document.body.classList.contains('theme-euro')||document.body.classList.contains('mode-light');
+      const isLight = document.body.classList.contains('theme-euro');
       const padL=122, padR=52, pW=Math.max(40,W-padL-padR), rowH=(H-16)/top.length, maxV=Math.max(4,...top.map(r=>r.postPct))*1.08;
       ctx.font='10px "JetBrains Mono", monospace';
       top.forEach((r,i)=>{ const y=8+i*rowH, bh=Math.max(11,rowH-6), bw=(Math.max(0,r.postPct)/maxV)*pW, s=r.name.split('(')[0].trim();
-        ctx.fillStyle=isLight?'#1E293B':'#CBD5E1'; ctx.textAlign='right'; ctx.fillText(s.length>16?s.slice(0,15)+'…':s, padL-8, y+bh/2+4);
-        ctx.fillStyle=isLight?'rgba(15,23,42,0.08)':'rgba(255,255,255,0.06)'; ctx.fillRect(padL,y+3,pW,bh);
-        ctx.fillStyle=r.mode==='eee'?'#34D399':(r.mode==='sgb'?'#F5B731':'#38BDF8'); ctx.fillRect(padL,y+3,Math.max(2,bw),bh);
-        ctx.fillStyle=isLight?'#0F172A':'#F8FAFC'; ctx.textAlign='left'; ctx.fillText(r.postPct.toFixed(2)+'%', padL+bw+6, y+bh/2+4);
+        ctx.fillStyle=isLight?'#2F453E':'#CBD5E1'; ctx.textAlign='right'; ctx.fillText(s.length>16?s.slice(0,15)+'…':s, padL-8, y+bh/2+4);
+        ctx.fillStyle=isLight?'#DCE5E1':'rgba(255,255,255,0.06)'; ctx.fillRect(padL,y+3,pW,bh);
+        ctx.fillStyle=isLight
+          ? (r.mode==='eee'?'#047857':(r.mode==='sgb'?'#B45309':'#1D4ED8'))
+          : (r.mode==='eee'?'#34D399':(r.mode==='sgb'?'#F5B731':'#38BDF8'));
+        ctx.fillRect(padL,y+3,Math.max(2,bw),bh);
+        ctx.fillStyle=isLight?'#0D1E19':'#F8FAFC'; ctx.textAlign='left'; ctx.fillText(r.postPct.toFixed(2)+'%', padL+bw+6, y+bh/2+4);
       });
     }
     function updateIncomeCalcInPlace() {
@@ -2996,13 +4188,15 @@
       const wm = computePortfolioLiveTotal(), map = { 'Stocks': wm.stockVal, 'Mutual Funds': wm.mfVal };
       state.netWorthItems.filter(x=>x.kind==='asset').forEach(x=>{ map[x.category]=(map[x.category]||0)+Number(x.value||0); });
       const ent = Object.entries(map).filter(([,v])=>v>0), total = ent.reduce((s,[,v])=>s+v,0);
-      const cols = ['#F5B731','#34D399','#38BDF8','#818CF8','#FB7185','#A78BFA'];
+      const isLight = document.body.classList.contains('theme-euro');
+      const cols = isLight
+        ? ['#B45309','#047857','#1D4ED8','#4338CA','#BE123C','#7E22CE']
+        : ['#F5B731','#34D399','#38BDF8','#818CF8','#FB7185','#A78BFA'];
       let ang = -Math.PI/2;
       if (total<=0) { ctx.strokeStyle='rgba(148,163,184,0.28)'; ctx.lineWidth=22; ctx.beginPath(); ctx.arc(S/2,S/2,64,0,Math.PI*2); ctx.stroke(); }
       else ent.forEach(([,v],i)=>{ const sp=(v/total)*Math.PI*2; ctx.strokeStyle=cols[i%cols.length]; ctx.lineWidth=22; ctx.beginPath(); ctx.arc(S/2,S/2,64,ang,ang+sp); ctx.stroke(); ang+=sp; });
-      const isLight = document.body.classList.contains('theme-euro')||document.body.classList.contains('mode-light');
-      ctx.fillStyle=isLight?'#475569':'#94A3B8'; ctx.font='bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign='center'; ctx.fillText('TOTAL ASSETS',S/2,S/2-6);
-      ctx.fillStyle=isLight?'#0F172A':'#F8FAFC'; ctx.font='800 13px "JetBrains Mono", monospace'; ctx.fillText(hubFmtCompact(total),S/2,S/2+12);
+      ctx.fillStyle=isLight?'#526961':'#94A3B8'; ctx.font='bold 9.5px "JetBrains Mono", monospace'; ctx.textAlign='center'; ctx.fillText('TOTAL ASSETS',S/2,S/2-6);
+      ctx.fillStyle=isLight?'#0D1E19':'#F8FAFC'; ctx.font='800 13px "JetBrains Mono", monospace'; ctx.fillText(hubFmtCompact(total),S/2,S/2+12);
     }
     function saveNwItem() {
       const kind=document.getElementById('nwKind')?.value||'asset', category=document.getElementById('nwCat')?.value||'EPF / PPF / NPS';
@@ -3046,13 +4240,13 @@
     }
     function buildScreenerRowsHtml(list){
       if(!list.length) return `<tr><td colspan="7" class="py-6 text-center txt-mut text-xs">No matches — loosen sliders.</td></tr>`;
-      return list.map(a=>`<tr class="border-b" style="border-color:var(--border-main);">
-        <td class="py-2 pr-2 font-bold"><button onclick="openAssetDeepDive('${hubEsc(a.sym)}')" class="txt-main hover:underline">${hubEsc(a.sym)}</button><div class="text-[9px] txt-mut font-normal truncate max-w-[140px]">${hubEsc(a.name)}</div></td>
+      return list.map(a=>`<tr onclick="openAssetDeepDive('${hubEsc(a.sym)}')" class="border-b sa-row-hover cursor-pointer transition" style="border-color:var(--border-main);">
+        <td class="py-2 pr-2 font-bold"><div class="flex items-center gap-1.5 flex-wrap"><span class="txt-main hover:underline">${hubEsc(a.sym)}</span><button type="button" onclick="event.stopPropagation(); selectStockSector('${hubEsc(a.sector)}')" class="px-1.5 py-0.5 rounded badge-indigo text-[8.5px] font-mono font-bold">${hubEsc(a.sector)}</button></div><div class="text-[9px] txt-mut font-normal truncate max-w-[140px]">${hubEsc(a.name)}</div></td>
         <td class="pr-2 text-right font-mono txt-main">₹${a.price.toFixed(1)}<div class="text-[9px] ${hubPctColor(a.chgPct)}">${hubFmtPct(a.chgPct)}</div></td>
         <td class="pr-2 text-right">${a.pe>0?a.pe.toFixed(1):'—'}</td><td class="pr-2 text-right txt-gain">${a.roe?a.roe.toFixed(1)+'%':'—'}</td>
         <td class="pr-2 text-right">${Number(a.de||0).toFixed(2)}</td>
         <td class="pr-2 text-center"><span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold ${a._score>=78?'badge-gain':a._score>=62?'badge-gold':'badge-loss'}">${a._score}</span></td>
-        <td class="text-right"><button onclick="openPaperTradeFor('${hubEsc(a.sym)}')" class="px-2 py-0.5 rounded badge-gold text-[9px] font-bold">Paper</button></td>
+        <td class="text-right"><button type="button" onclick="event.stopPropagation(); openPaperTradeFor('${hubEsc(a.sym)}')" class="px-2 py-0.5 rounded badge-gold text-[9px] font-bold">Paper</button></td>
       </tr>`).join('');
     }
     function updateScreenerInPlace(){
@@ -3096,10 +4290,11 @@
       const data=computeGoalSeries(), pts=data.pts, padL=56, padR=14, padT=16, padB=24, pW=W-padL-padR, pH=H-padT-padB;
       const maxY=Math.max(10000,...(data.mode==='swp'?pts.map(p=>p.bal):pts.map(p=>Math.max(p.step,p.flat,p.inv))))*1.1;
       const xOf=i=>padL+(i/(pts.length-1))*pW, yOf=v=>padT+(1-v/maxY)*pH;
-      ctx.strokeStyle='rgba(255,255,255,0.08)'; ctx.font='9.5px "JetBrains Mono", monospace';
-      for(let i=0;i<=3;i++){const y=padT+(pH/3)*i; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke(); ctx.fillStyle='#94A3B8'; ctx.textAlign='right'; ctx.fillText(hubFmtCompact(maxY-(maxY/3)*i).replace('₹',''),padL-6,y+3);}
-      if(data.mode==='swp'){ctx.strokeStyle=data.depletedYr?'#FB7185':'#34D399';ctx.lineWidth=2.4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xOf(i),yOf(p.bal)):ctx.moveTo(xOf(i),yOf(p.bal)));ctx.stroke();}
-      else{ctx.strokeStyle='#38BDF8';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xOf(i),yOf(p.flat)):ctx.moveTo(xOf(i),yOf(p.flat)));ctx.stroke();ctx.strokeStyle='#34D399';ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xOf(i),yOf(p.step)):ctx.moveTo(xOf(i),yOf(p.step)));ctx.stroke();}
+      const isLight = document.body.classList.contains('theme-euro');
+      ctx.strokeStyle=isLight?'rgba(11,51,39,0.12)':'rgba(255,255,255,0.08)'; ctx.font='9.5px "JetBrains Mono", monospace';
+      for(let i=0;i<=3;i++){const y=padT+(pH/3)*i; ctx.beginPath(); ctx.moveTo(padL,y); ctx.lineTo(W-padR,y); ctx.stroke(); ctx.fillStyle=isLight?'#3D5248':'#94A3B8'; ctx.textAlign='right'; ctx.fillText(hubFmtCompact(maxY-(maxY/3)*i).replace('₹',''),padL-6,y+3);}
+      if(data.mode==='swp'){ctx.strokeStyle=data.depletedYr?(isLight?'#C0392B':'#FB7185'):(isLight?'#0E7A56':'#34D399');ctx.lineWidth=2.4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xOf(i),yOf(p.bal)):ctx.moveTo(xOf(i),yOf(p.bal)));ctx.stroke();}
+      else{ctx.strokeStyle=isLight?'#1E3A8A':'#38BDF8';ctx.lineWidth=2;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xOf(i),yOf(p.flat)):ctx.moveTo(xOf(i),yOf(p.flat)));ctx.stroke();ctx.strokeStyle=isLight?'#0E7A56':'#34D399';ctx.lineWidth=2.5;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(xOf(i),yOf(p.step)):ctx.moveTo(xOf(i),yOf(p.step)));ctx.stroke();}
     }
     function updateGoalCalcInPlace(){
       const g=state.goalCalc;
@@ -3337,6 +4532,9 @@
       setTheme(state.theme);
       updateNavBadges();
       renderLeftRail();
+      applyRailVisibility();
+      renderTopPortfolioBar();
+      renderTickerTape();
       renderMainStage();
       updateIstClock();
       setInterval(updateIstClock, 1000);
@@ -3347,9 +4545,29 @@
         const dd = document.getElementById('globalSearchDrop'), inp = document.getElementById('globalSearchInput');
         if (dd && inp && !dd.contains(ev.target) && ev.target !== inp) dd.classList.add('hidden');
       });
-      document.addEventListener('keydown', ev => { if (ev.key === 'Escape') closeAllOverlays(); });
+      document.addEventListener('keydown', ev => {
+        const tag = (ev.target && ev.target.tagName) ? ev.target.tagName.toUpperCase() : '';
+        const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+        if (ev.key === 'Escape') { closeAllOverlays(); return; }
+        if (typing) return;
+        if (ev.key === '/') {
+          ev.preventDefault();
+          const inp = document.getElementById('globalSearchInput');
+          if (inp) inp.focus();
+        } else if (ev.altKey && (ev.key === 'h' || ev.key === 'H')) {
+          ev.preventDefault();
+          goHome();
+        } else if (ev.altKey && (ev.key === 'd' || ev.key === 'D')) {
+          ev.preventDefault();
+          setTheme(state.theme === 'euro' ? 'tokyo' : 'euro');
+          showToast(state.theme === 'euro' ? '☀️ Day Theme (Royal Emerald)' : '🌙 Night Theme (Tokyo Pro)');
+        } else if (ev.altKey && (ev.key === 'p' || ev.key === 'P')) {
+          ev.preventDefault();
+          togglePfHidden();
+        }
+      });
       let rt = null;
-      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redrawAllVisibleCharts, 180); });
+      window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { applyRailVisibility(); redrawAllVisibleCharts(); }, 180); });
       syncAllLiveApis(false);
     }
 
