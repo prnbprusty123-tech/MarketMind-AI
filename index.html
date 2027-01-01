@@ -397,6 +397,7 @@
             <button type="button" onclick="setTheme('tokyo')" id="thBtn_night" class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-white/15 bg-white/10" title="Night Mode — Tokyo Pro Dark">🌙 Night</button>
           </div>
           <button onclick="refreshCurrentView()" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 font-bold" title="Refresh Current View &amp; Live Feeds">↻ Refresh</button>
+          <button type="button" id="installPwaBtn" onclick="installSubharthaApp()" class="hidden px-2 py-0.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-400/50 text-emerald-200 font-bold" title="Install Subhartha on your Phone or Laptop">📲 Install</button>
           <button onclick="openDbModal()" id="dbTopBtn" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-cyan-200 font-bold" title="Free Google Sheets / Supabase Analytics">📊 DB</button>
           <button onclick="openLegalModal('privacy')" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15" title="Step 1: Privacy Policy, Terms, SEBI Disclaimer, Data Sources &amp; Contact">⚖️ Legal</button>
           <button onclick="openView('hub')" id="hubTopBtn" class="px-2 py-0.5 rounded-lg bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/45 text-amber-200 font-bold" title="Step 2: Complete 12-Tab Investor Power Suite">🚀 Hub</button>
@@ -1316,21 +1317,47 @@
         tasks.push((async () => {
           try {
             const data = await fetchJsonSafe(`./data/live-market.json?t=${Date.now()}`, 4000);
-            if (data && data.indices) {
+        if (data && data.indices) {
               Object.entries(data.indices).forEach(([k, v]) => {
                 const ix = INDICES.find(x => x.id === k);
-                if (ix && v && typeof v.price === 'number') { ix.price = Number(v.price.toFixed(2)); ix.chgPct = Number((v.chgPct || 0).toFixed(2)); okCount++; }
+                if (ix && v && typeof v.price === 'number') { ix.price = Number(v.price.toFixed(2)); ix.chgPct = Number((v.chgPct || 0).toFixed(2)); _liveSet.add(k); okCount++; }
                 if (FNO_UNDERLYINGS[k] && v && typeof v.price === 'number') FNO_UNDERLYINGS[k].spot = Number(v.price.toFixed(2));
               });
+              if (data.indices.NIFTY) { HUB_REAL_SNAPSHOT.items[0].val = data.indices.NIFTY.price.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); HUB_REAL_SNAPSHOT.items[0].chg = data.indices.NIFTY.chgPct; }
+              if (data.indices.SENSEX) { HUB_REAL_SNAPSHOT.items[1].val = data.indices.SENSEX.price.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); HUB_REAL_SNAPSHOT.items[1].chg = data.indices.SENSEX.chgPct; }
             }
             if (data && data.stocks) {
               Object.entries(data.stocks).forEach(([k, v]) => {
                 if (ASSETS[k] && v && typeof v.price === 'number') { ASSETS[k].price = Number(v.price.toFixed(2)); ASSETS[k].chgPct = Number((v.chgPct || 0).toFixed(2)); _liveSet.add(k); okCount++; }
+                if (FNO_UNDERLYINGS[k] && v && typeof v.price === 'number') FNO_UNDERLYINGS[k].spot = Number(v.price.toFixed(2));
               });
             }
+            ['commodities', 'fx', 'world'].forEach(grp => {
+              if (data && data[grp]) {
+                Object.entries(data[grp]).forEach(([k, v]) => {
+                  if (ASSETS[k] && v && typeof v.price === 'number') { ASSETS[k].price = Number(v.price.toFixed(2)); ASSETS[k].chgPct = Number((v.chgPct || 0).toFixed(2)); _liveSet.add(k); okCount++; }
+                });
+              }
+            });
+            if (data && data.commodities && data.commodities.BRENT) {
+              HUB_REAL_SNAPSHOT.items[2].val = `$${data.commodities.BRENT.price.toFixed(2)}`;
+              HUB_REAL_SNAPSHOT.items[2].chg = data.commodities.BRENT.chgPct;
+            }
+            if (data && data.fx && data.fx.USDINR) {
+              const inr = data.fx.USDINR.price.toFixed(2);
+              HUB_REAL_SNAPSHOT.items[4].val = `₹${inr}`;
+              HUB_REAL_SNAPSHOT.items[4].chg = data.fx.USDINR.chgPct;
+              const topFx = document.getElementById('feedUsdInrTop');
+              if (topFx) topFx.textContent = `USD/INR ₹${inr}`;
+            }
             if (data && data.updated_ist) {
+              HUB_REAL_SNAPSHOT.asOf = data.updated_ist;
               const stTxt = document.getElementById('liveStatusTxt');
               if (stTxt) stTxt.textContent = `LIVE • ${data.updated_ist}`;
+            }
+            renderLeftRail();
+            if (['pulse', 'sectors', 'watchlist', 'portfolio'].includes(state.view) && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
+              renderMainStage();
             }
           } catch (e) {}
         })());
