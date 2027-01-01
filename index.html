@@ -1031,7 +1031,11 @@
       aiLang: 'EN',
       aiMsgs: [],
       aiVault: loadObjLS('sa_ai_vault_v1', { provider: 'builtin', keys: { groq: '', openrouter: '', gemini: '', cerebras: '', mistral: '', custom: '' } }),
-      dbConfig: loadObjLS('sa_db_config_v1', { sheetUrl: '' }),
+     dbConfig: (() => {
+        const cfg = loadObjLS('sa_db_config_v1', { sheetUrl: '' });
+        if (!cfg.sheetUrl) cfg.sheetUrl = 'https://script.google.com/macros/s/AKfycbzxze5eA-i8LesEnXrd8eXACcHVvidTdKS-X6RK9sTgV9B6ooOTDrP7yYnhHPPBPA5k/exec';
+        return cfg;
+      })(),
       analyticsLog: loadArrayLS('sa_analytics_log_v1', [])
     };
     saveLS('sa_sid_v2', state.sid);
