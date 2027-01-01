@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://prnbprusty123-tech.github.io/Subhartha/sitemap.xml
